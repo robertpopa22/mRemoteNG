@@ -545,17 +545,32 @@ namespace mRemoteNG.App
             RuntimeDiagnostics.SafeException("ui_thread", e.Exception);
 
             CloseSplash();
-            if (FrmMain.Default.IsDisposed) return;
-            FrmUnhandledException window = new(e.Exception, false);
-            window.ShowDialog(FrmMain.Default);
+            ShowExceptionDialog(e.Exception, false);
         }
 
         private static void CurrentDomainOnUnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             Exception exception = e.ExceptionObject as Exception ?? new InvalidOperationException("Non-Exception object raised");
             RuntimeDiagnostics.SafeException("app_domain", exception, e.IsTerminating);
-            FrmUnhandledException window = new(exception, e.IsTerminating);
-            window.ShowDialog(FrmMain.Default);
+            ShowExceptionDialog(exception, e.IsTerminating);
+        }
+
+        // #255: an exception raised while FrmMain is still being constructed reaches the handlers
+        // from inside its Lazy factory. Reading FrmMain.Default there re-enters the factory, and the
+        // resulting InvalidOperationException escaped OnThreadException and killed the process.
+        private static void ShowExceptionDialog(Exception exception, bool fatal)
+        {
+            try
+            {
+                FrmMain? main = FrmMain.IsCreated ? FrmMain.Default : null;
+                if (main is { IsDisposed: true }) return;
+                FrmUnhandledException window = new(exception, fatal);
+                window.ShowDialog(main is { IsHandleCreated: true, InvokeRequired: false } ? main : null);
+            }
+            catch (Exception dialogFailure)
+            {
+                RuntimeDiagnostics.SafeException("exception_dialog", dialogFailure, fatal);
+            }
         }
 
         private static void TaskSchedulerOnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)

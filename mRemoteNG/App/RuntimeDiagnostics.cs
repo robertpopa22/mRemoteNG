@@ -756,21 +756,37 @@ namespace mRemoteNG.App
             if (exception is AggregateException aggregate)
                 exception = aggregate.Flatten().InnerException ?? exception;
 
+            WriteError("exception", ExceptionFields(source, exception, fatal));
+
+            if (fatal)
+                LogManager.Flush(2_000);
+        }
+
+        internal static string FormatException(string source, Exception exception, bool fatal) =>
+            string.Join(" ", ExceptionFields(source, exception, fatal).Select(field => $"{field.Key}={field.Value}"));
+
+        private static FieldValue[] ExceptionFields(string source, Exception exception, bool fatal)
+        {
             string frames = BuildSafeFrames(exception);
             string signatureInput = $"{exception.GetType().FullName}|{exception.HResult:X8}|{frames}";
             byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(signatureInput));
             string signature = Convert.ToHexString(hash)[..12].ToLowerInvariant();
 
-            WriteError("exception",
+            FieldValue[] fields =
+            [
                 Field("source", SafeToken(source)),
                 Field("type", SafeTypeName(exception.GetType())),
                 Field("hresult", $"0x{exception.HResult:X8}"),
                 Field("signature", signature),
                 Boolean("fatal", fatal),
-                Quoted("frames", frames));
+                Quoted("frames", frames)
+            ];
+            // #255: a Win32Exception's HResult is always 0x80004005; only the native code tells a
+            // refused CreateWindowEx (quota, desktop heap, bad parent) apart.
+            if (exception is System.ComponentModel.Win32Exception win32)
+                fields = [.. fields, Field("native_error", win32.NativeErrorCode.ToString(CultureInfo.InvariantCulture))];
 
-            if (fatal)
-                LogManager.Flush(2_000);
+            return fields;
         }
 
         private static void WriteHeartbeat()

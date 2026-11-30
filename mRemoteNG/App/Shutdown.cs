@@ -19,7 +19,9 @@ namespace mRemoteNG.App
     {
         public static void Quit()
         {
-            FrmMain.Default.Close();
+            // #255: the fatal crash dialog can be shown before FrmMain exists, or from another thread.
+            if (FrmMain.IsCreated && FrmMain.Default is { IsDisposed: false, InvokeRequired: false } main)
+                main.Close();
             ProgramRoot.CloseSingletonInstanceMutex();
         }
 
