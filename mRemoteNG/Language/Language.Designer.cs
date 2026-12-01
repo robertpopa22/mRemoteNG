@@ -8415,5 +8415,509 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("DoNotRestoreOnRdpMinimize", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Log connection open/close events to file (for auditing/billing).
+        /// </summary>
+        internal static string ConnectionLoggingEnabled {
+            get {
+                return ResourceManager.GetString("ConnectionLoggingEnabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show port scan tool in Tools menu.
+        /// </summary>
+        internal static string ShowPortScanInToolsMenu {
+            get {
+                return ResourceManager.GetString("ShowPortScanInToolsMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show PuTTY saved sessions in connection tree.
+        /// </summary>
+        internal static string ShowPuttySavedSessionsInTree {
+            get {
+                return ResourceManager.GetString("ShowPuttySavedSessionsInTree", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replace connection icon when connected (instead of overlay).
+        /// </summary>
+        internal static string ReplaceIconOnConnect {
+            get {
+                return ResourceManager.GetString("ReplaceIconOnConnect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bold active connections in tree.
+        /// </summary>
+        internal static string BoldActiveConnectionsInTree {
+            get {
+                return ResourceManager.GetString("BoldActiveConnectionsInTree", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable.
+        /// </summary>
+        internal static string BackupEnableOption {
+            get {
+                return ResourceManager.GetString("BackupEnableOption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable.
+        /// </summary>
+        internal static string BackupDisableOption {
+            get {
+                return ResourceManager.GetString("BackupDisableOption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to to DB.
+        /// </summary>
+        internal static string BackupToDatabase {
+            get {
+                return ResourceManager.GetString("BackupToDatabase", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to to File.
+        /// </summary>
+        internal static string BackupToFile {
+            get {
+                return ResourceManager.GetString("BackupToFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to On save.
+        /// </summary>
+        internal static string ConnectionsBackupFrequencyOnSave {
+            get {
+                return ResourceManager.GetString("ConnectionsBackupFrequencyOnSave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Configuration directory:.
+        /// </summary>
+        internal static string ConfigurationDirectoryLabel {
+            get {
+                return ResourceManager.GetString("ConfigurationDirectoryLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to External apps file:.
+        /// </summary>
+        internal static string ExternalAppsFileLabel {
+            get {
+                return ResourceManager.GetString("ExternalAppsFileLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} must be restarted before configuration directory changes take effect..
+        /// </summary>
+        internal static string ConfigurationRestartRequired {
+            get {
+                return ResourceManager.GetString("ConfigurationRestartRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Portable edition always uses the application folder and does not support a custom configuration directory..
+        /// </summary>
+        internal static string ConfigurationPortableInfoPortable {
+            get {
+                return ResourceManager.GetString("ConfigurationPortableInfoPortable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This installed copy keeps its configuration in your per-user application data folder and does not support a custom configuration directory..
+        /// </summary>
+        internal static string ConfigurationPortableInfoInstalled {
+            get {
+                return ResourceManager.GetString("ConfigurationPortableInfoInstalled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leave these values empty to use the default per-user configuration directory..
+        /// </summary>
+        internal static string ConfigurationPortableInfoDefault {
+            get {
+                return ResourceManager.GetString("ConfigurationPortableInfoDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Configuration Directory.
+        /// </summary>
+        internal static string ConfigurationDirectoryCaption {
+            get {
+                return ResourceManager.GetString("ConfigurationDirectoryCaption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to External Apps File.
+        /// </summary>
+        internal static string ExternalAppsFileCaption {
+            get {
+                return ResourceManager.GetString("ExternalAppsFileCaption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The configuration directory will change from:{0}{1}{0}{0}to:{0}{2}{0}{0}Copy existing configuration files to the new directory?.
+        /// </summary>
+        internal static string ConfigurationDirectoryChangeMigrate {
+            get {
+                return ResourceManager.GetString("ConfigurationDirectoryChangeMigrate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to copy configuration files to the new directory.{0}{0}{1}.
+        /// </summary>
+        internal static string ConfigurationCopyFailed {
+            get {
+                return ResourceManager.GetString("ConfigurationCopyFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} must be restarted before the configuration directory change takes effect..
+        /// </summary>
+        internal static string ConfigurationRestartRequiredAfterChange {
+            get {
+                return ResourceManager.GetString("ConfigurationRestartRequiredAfterChange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The external apps file path is not valid:{0}{1}.
+        /// </summary>
+        internal static string ExternalAppsFilePathInvalid {
+            get {
+                return ResourceManager.GetString("ExternalAppsFilePathInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The path is not valid:{0}{1}.
+        /// </summary>
+        internal static string ConfigurationPathInvalid {
+            get {
+                return ResourceManager.GetString("ConfigurationPathInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select configuration directory.
+        /// </summary>
+        internal static string SelectConfigurationDirectory {
+            get {
+                return ResourceManager.GetString("SelectConfigurationDirectory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select external apps file.
+        /// </summary>
+        internal static string SelectExternalAppsFile {
+            get {
+                return ResourceManager.GetString("SelectExternalAppsFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to XML files (*.xml)|*.xml|All files (*.*)|*.*.
+        /// </summary>
+        internal static string XmlAllFilesFilter {
+            get {
+                return ResourceManager.GetString("XmlAllFilesFilter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Watch connection file for external changes.
+        /// </summary>
+        internal static string WatchConnectionFile {
+            get {
+                return ResourceManager.GetString("WatchConnectionFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Double click opens duplicate connection.
+        /// </summary>
+        internal static string DoubleClickOpensNewConnection {
+            get {
+                return ResourceManager.GetString("DoubleClickOpensNewConnection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to New connections inherit all properties from parent by default.
+        /// </summary>
+        internal static string NewConnectionsInheritAllByDefault {
+            get {
+                return ResourceManager.GetString("NewConnectionsInheritAllByDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable drag and drop in the connection tree.
+        /// </summary>
+        internal static string DisableTreeDragAndDrop {
+            get {
+                return ResourceManager.GetString("DisableTreeDragAndDrop", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show host reachability status in connection tree.
+        /// </summary>
+        internal static string ShowHostReachabilityStatus {
+            get {
+                return ResourceManager.GetString("ShowHostReachabilityStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Host counts as reachable only if it also answers a ping (ICMP echo).
+        /// </summary>
+        internal static string RequireIcmpEchoForHostStatus {
+            get {
+                return ResourceManager.GetString("RequireIcmpEchoForHostStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset connections-file picker (Remember).
+        /// </summary>
+        internal static string ResetConnectionsFilePicker {
+            get {
+                return ResourceManager.GetString("ResetConnectionsFilePicker", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connections-file picker state cleared.  The picker will appear the next time you start mRemoteNG so you can reselect a confCons.xml file (or confirm the only one found)..
+        /// </summary>
+        internal static string ConnectionsFilePickerCleared {
+            get {
+                return ResourceManager.GetString("ConnectionsFilePickerCleared", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to User via API ID:.
+        /// </summary>
+        internal static string CredentialsUserViaApi {
+            get {
+                return ResourceManager.GetString("CredentialsUserViaApi", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Secure Key Generator.
+        /// </summary>
+        internal static string PasswordGeneratorGroup {
+            get {
+                return ResourceManager.GetString("PasswordGeneratorGroup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Copy to Clipboard.
+        /// </summary>
+        internal static string CopyToClipboard {
+            get {
+                return ResourceManager.GetString("CopyToClipboard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Generate an encrypted password suitable for registry settings..
+        /// </summary>
+        internal static string PasswordGeneratorDescription {
+            get {
+                return ResourceManager.GetString("PasswordGeneratorDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to set clipboard content. Please try again..
+        /// </summary>
+        internal static string ClipboardSetFailed {
+            get {
+                return ResourceManager.GetString("ClipboardSetFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to clear clipboard..
+        /// </summary>
+        internal static string ClipboardClearFailed {
+            get {
+                return ResourceManager.GetString("ClipboardClearFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Refocus.
+        /// </summary>
+        internal static string DisableRefocus {
+            get {
+                return ResourceManager.GetString("DisableRefocus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bind Connections and Config panels together when auto-hidden.
+        /// </summary>
+        internal static string BindConnectionsAndConfigPanels {
+            get {
+                return ResourceManager.GetString("BindConnectionsAndConfigPanels", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lock panels.
+        /// </summary>
+        internal static string LockPanels {
+            get {
+                return ResourceManager.GetString("LockPanels", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto close panel after closing the last tab.
+        /// </summary>
+        internal static string AutoClosePanelOnLastTabClose {
+            get {
+                return ResourceManager.GetString("AutoClosePanelOnLastTabClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-hide Connections/Config panels when a connection opens.
+        /// </summary>
+        internal static string MinimizePanelsOnConnect {
+            get {
+                return ResourceManager.GetString("MinimizePanelsOnConnect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keep tabs open after disconnecting.
+        /// </summary>
+        internal static string KeepTabsOpenAfterDisconnect {
+            get {
+                return ResourceManager.GetString("KeepTabsOpenAfterDisconnect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use custom connection tab color.
+        /// </summary>
+        internal static string UseCustomConnectionTabColor {
+            get {
+                return ResourceManager.GetString("UseCustomConnectionTabColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use custom connection tab font.
+        /// </summary>
+        internal static string UseCustomConnectionTabFont {
+            get {
+                return ResourceManager.GetString("UseCustomConnectionTabFont", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select....
+        /// </summary>
+        internal static string SelectButton {
+            get {
+                return ResourceManager.GetString("SelectButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Splitter size:.
+        /// </summary>
+        internal static string SplitterSizeLabel {
+            get {
+                return ResourceManager.GetString("SplitterSizeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Border size:.
+        /// </summary>
+        internal static string BorderSizeLabel {
+            get {
+                return ResourceManager.GetString("BorderSizeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Element.
+        /// </summary>
+        internal static string ThemeElementColumn {
+            get {
+                return ResourceManager.GetString("ThemeElementColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Color Name.
+        /// </summary>
+        internal static string ThemeColorNameColumn {
+            get {
+                return ResourceManager.GetString("ThemeColorNameColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This theme has no editable colors. Choose an NG theme to customize the palette..
+        /// </summary>
+        internal static string ThemeNoEditableColors {
+            get {
+                return ResourceManager.GetString("ThemeNoEditableColors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Theme changes are applied live. Docked window frames and some buttons keep their previous colors until a restart..
+        /// </summary>
+        internal static string ThemeChangesAppliedLive {
+            get {
+                return ResourceManager.GetString("ThemeChangesAppliedLive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Log file|*.log.
+        /// </summary>
+        internal static string LogFileFilter {
+            get {
+                return ResourceManager.GetString("LogFileFilter", resourceCulture);
+            }
+        }
     }
 }

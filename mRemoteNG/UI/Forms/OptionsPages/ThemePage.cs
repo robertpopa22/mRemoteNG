@@ -29,7 +29,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private readonly Label _paletteHint = new()
         {
             AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(8),
-            Text = "This theme has no editable colors. Choose an NG theme to customize the palette."
+            Text = Language.ThemeNoEditableColors
         };
         private bool _followOsChanging;
 
@@ -60,7 +60,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             btnThemeDelete.Text = Language._Delete;
             btnThemeNew.Text = Language._New;
-            labelRestart.Text = "Theme changes are applied live.";
+            labelRestart.Text = Language.ThemeChangesAppliedLive;
+            keyCol.Text = Language.ThemeElementColumn;
+            ColorCol.Text = Language.Color;
+            ColorNameCol.Text = Language.ThemeColorNameColumn;
+            _paletteHint.Text = Language.ThemeNoEditableColors;
             if (chkFollowOsTheme != null)
                 chkFollowOsTheme.Text = Language.MatchWindowsAppTheme;
         }
@@ -205,7 +209,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 Name = "chkFollowOsTheme",
                 AutoSize = true,
                 Dock = DockStyle.Fill,
-                Text = "Match the Windows app theme"
+                Text = Language.MatchWindowsAppTheme
             };
             tableLayoutPanel1.RowCount = 2;
             tableLayoutPanel1.RowStyles[0].SizeType = SizeType.AutoSize;

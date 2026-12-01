@@ -52,6 +52,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             labelKdfIterations.Text = Language.EncryptionKeyDerivationIterations;
             groupAdvancedSecurityOptions.Text = Language.AdvancedSecurityOptions;
             btnTestSettings.Text = Language.TestSettings;
+            groupPasswordGenerator.Text = Language.PasswordGeneratorGroup;
+            btnPasswdGenerator.Text = Language.CopyToClipboard;
+            lblPasswdGenDescription.Text = Language.PasswordGeneratorDescription;
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
         }
 
@@ -180,7 +183,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
             catch (System.Runtime.InteropServices.COMException)
             {
-                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg, "Failed to set clipboard content. Please try again.");
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg, Language.ClipboardSetFailed);
                 return;
             }
 
@@ -246,7 +249,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
             catch (System.Runtime.InteropServices.COMException)
             {
-                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg, "Failed to clear clipboard.");
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg, Language.ClipboardClearFailed);
             }
         }
 

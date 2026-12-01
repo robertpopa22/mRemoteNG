@@ -3000,4 +3000,172 @@ Loader: {3}</value>
   <data name="WindowedFullscreenReturn" xml:space="preserve">
     <value>Return to tab (Ctrl+Alt+Enter)</value>
   </data>
+  <data name="ConnectionLoggingEnabled" xml:space="preserve">
+    <value>Log connection open/close events to file (for auditing/billing)</value>
+  </data>
+  <data name="ShowPortScanInToolsMenu" xml:space="preserve">
+    <value>Show port scan tool in Tools menu</value>
+  </data>
+  <data name="ShowPuttySavedSessionsInTree" xml:space="preserve">
+    <value>Show PuTTY saved sessions in connection tree</value>
+  </data>
+  <data name="ReplaceIconOnConnect" xml:space="preserve">
+    <value>Replace connection icon when connected (instead of overlay)</value>
+  </data>
+  <data name="BoldActiveConnectionsInTree" xml:space="preserve">
+    <value>Bold active connections in tree</value>
+  </data>
+  <data name="BackupEnableOption" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="BackupDisableOption" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="BackupToDatabase" xml:space="preserve">
+    <value>to DB</value>
+  </data>
+  <data name="BackupToFile" xml:space="preserve">
+    <value>to File</value>
+  </data>
+  <data name="ConnectionsBackupFrequencyOnSave" xml:space="preserve">
+    <value>On save</value>
+  </data>
+  <data name="ConfigurationDirectoryLabel" xml:space="preserve">
+    <value>Configuration directory:</value>
+  </data>
+  <data name="ExternalAppsFileLabel" xml:space="preserve">
+    <value>External apps file:</value>
+  </data>
+  <data name="ConfigurationRestartRequired" xml:space="preserve">
+    <value>{0} must be restarted before configuration directory changes take effect.</value>
+  </data>
+  <data name="ConfigurationPortableInfoPortable" xml:space="preserve">
+    <value>Portable edition always uses the application folder and does not support a custom configuration directory.</value>
+  </data>
+  <data name="ConfigurationPortableInfoInstalled" xml:space="preserve">
+    <value>This installed copy keeps its configuration in your per-user application data folder and does not support a custom configuration directory.</value>
+  </data>
+  <data name="ConfigurationPortableInfoDefault" xml:space="preserve">
+    <value>Leave these values empty to use the default per-user configuration directory.</value>
+  </data>
+  <data name="ConfigurationDirectoryCaption" xml:space="preserve">
+    <value>Configuration Directory</value>
+  </data>
+  <data name="ExternalAppsFileCaption" xml:space="preserve">
+    <value>External Apps File</value>
+  </data>
+  <data name="ConfigurationDirectoryChangeMigrate" xml:space="preserve">
+    <value>The configuration directory will change from:{0}{1}{0}{0}to:{0}{2}{0}{0}Copy existing configuration files to the new directory?</value>
+  </data>
+  <data name="ConfigurationCopyFailed" xml:space="preserve">
+    <value>Failed to copy configuration files to the new directory.{0}{0}{1}</value>
+  </data>
+  <data name="ConfigurationRestartRequiredAfterChange" xml:space="preserve">
+    <value>{0} must be restarted before the configuration directory change takes effect.</value>
+  </data>
+  <data name="ExternalAppsFilePathInvalid" xml:space="preserve">
+    <value>The external apps file path is not valid:{0}{1}</value>
+  </data>
+  <data name="ConfigurationPathInvalid" xml:space="preserve">
+    <value>The path is not valid:{0}{1}</value>
+  </data>
+  <data name="SelectConfigurationDirectory" xml:space="preserve">
+    <value>Select configuration directory</value>
+  </data>
+  <data name="SelectExternalAppsFile" xml:space="preserve">
+    <value>Select external apps file</value>
+  </data>
+  <data name="XmlAllFilesFilter" xml:space="preserve">
+    <value>XML files (*.xml)|*.xml|All files (*.*)|*.*</value>
+  </data>
+  <data name="WatchConnectionFile" xml:space="preserve">
+    <value>Watch connection file for external changes</value>
+  </data>
+  <data name="DoubleClickOpensNewConnection" xml:space="preserve">
+    <value>Double click opens duplicate connection</value>
+  </data>
+  <data name="NewConnectionsInheritAllByDefault" xml:space="preserve">
+    <value>New connections inherit all properties from parent by default</value>
+  </data>
+  <data name="DisableTreeDragAndDrop" xml:space="preserve">
+    <value>Disable drag and drop in the connection tree</value>
+  </data>
+  <data name="ShowHostReachabilityStatus" xml:space="preserve">
+    <value>Show host reachability status in connection tree</value>
+  </data>
+  <data name="RequireIcmpEchoForHostStatus" xml:space="preserve">
+    <value>Host counts as reachable only if it also answers a ping (ICMP echo)</value>
+  </data>
+  <data name="ResetConnectionsFilePicker" xml:space="preserve">
+    <value>Reset connections-file picker (Remember)</value>
+  </data>
+  <data name="ConnectionsFilePickerCleared" xml:space="preserve">
+    <value>Connections-file picker state cleared.&#10;&#10;The picker will appear the next time you start mRemoteNG so you can reselect a confCons.xml file (or confirm the only one found).</value>
+  </data>
+  <data name="CredentialsUserViaApi" xml:space="preserve">
+    <value>User via API ID:</value>
+  </data>
+  <data name="PasswordGeneratorGroup" xml:space="preserve">
+    <value>Secure Key Generator</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Copy to Clipboard</value>
+  </data>
+  <data name="PasswordGeneratorDescription" xml:space="preserve">
+    <value>Generate an encrypted password suitable for registry settings.</value>
+  </data>
+  <data name="ClipboardSetFailed" xml:space="preserve">
+    <value>Failed to set clipboard content. Please try again.</value>
+  </data>
+  <data name="ClipboardClearFailed" xml:space="preserve">
+    <value>Failed to clear clipboard.</value>
+  </data>
+  <data name="DisableRefocus" xml:space="preserve">
+    <value>Disable Refocus</value>
+  </data>
+  <data name="BindConnectionsAndConfigPanels" xml:space="preserve">
+    <value>Bind Connections and Config panels together when auto-hidden</value>
+  </data>
+  <data name="LockPanels" xml:space="preserve">
+    <value>Lock panels</value>
+  </data>
+  <data name="AutoClosePanelOnLastTabClose" xml:space="preserve">
+    <value>Auto close panel after closing the last tab</value>
+  </data>
+  <data name="MinimizePanelsOnConnect" xml:space="preserve">
+    <value>Auto-hide Connections/Config panels when a connection opens</value>
+  </data>
+  <data name="KeepTabsOpenAfterDisconnect" xml:space="preserve">
+    <value>Keep tabs open after disconnecting</value>
+  </data>
+  <data name="UseCustomConnectionTabColor" xml:space="preserve">
+    <value>Use custom connection tab color</value>
+  </data>
+  <data name="UseCustomConnectionTabFont" xml:space="preserve">
+    <value>Use custom connection tab font</value>
+  </data>
+  <data name="SelectButton" xml:space="preserve">
+    <value>Select...</value>
+  </data>
+  <data name="SplitterSizeLabel" xml:space="preserve">
+    <value>Splitter size:</value>
+  </data>
+  <data name="BorderSizeLabel" xml:space="preserve">
+    <value>Border size:</value>
+  </data>
+  <data name="ThemeElementColumn" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="ThemeColorNameColumn" xml:space="preserve">
+    <value>Color Name</value>
+  </data>
+  <data name="ThemeNoEditableColors" xml:space="preserve">
+    <value>This theme has no editable colors. Choose an NG theme to customize the palette.</value>
+  </data>
+  <data name="ThemeChangesAppliedLive" xml:space="preserve">
+    <value>Theme changes are applied live. Docked window frames and some buttons keep their previous colors until a restart.</value>
+  </data>
+  <data name="LogFileFilter" xml:space="preserve">
+    <value>Log file|*.log</value>
+  </data>
 </root>

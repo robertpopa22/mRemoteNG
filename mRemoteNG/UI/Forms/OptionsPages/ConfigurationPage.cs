@@ -29,18 +29,18 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             base.ApplyLanguage();
 
-            lblConfigurationDirectory.Text = "Configuration directory:";
+            lblConfigurationDirectory.Text = Language.ConfigurationDirectoryLabel;
             btnBrowseConfigurationDirectory.Text = Language.strBrowse;
-            lblExtAppsFile.Text = "External apps file:";
+            lblExtAppsFile.Text = Language.ExternalAppsFileLabel;
             btnBrowseExtAppsFile.Text = Language.strBrowse;
             lblConfigurationRestartRequired.Text =
-                $"{Application.ProductName ?? "mRemoteNG"} must be restarted before configuration directory changes take effect.";
+                string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ConfigurationRestartRequired, Application.ProductName ?? "mRemoteNG");
 
             lblPortableInfo.Text = Runtime.ShowsAsPortable
-                ? "Portable edition always uses the application folder and does not support a custom configuration directory."
+                ? Language.ConfigurationPortableInfoPortable
                 : Runtime.IsPortableEdition
-                    ? "This installed copy keeps its configuration in your per-user application data folder and does not support a custom configuration directory."
-                    : "Leave these values empty to use the default per-user configuration directory.";
+                    ? Language.ConfigurationPortableInfoInstalled
+                    : Language.ConfigurationPortableInfoDefault;
         }
 
         public override void LoadSettings()
@@ -94,10 +94,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             {
                 DialogResult migrateResult = MessageBox.Show(
                     this,
-                    $"The configuration directory will change from:{Environment.NewLine}{currentPath}{Environment.NewLine}{Environment.NewLine}" +
-                    $"to:{Environment.NewLine}{targetPath}{Environment.NewLine}{Environment.NewLine}" +
-                    "Copy existing configuration files to the new directory?",
-                    "Configuration Directory",
+                    string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ConfigurationDirectoryChangeMigrate, Environment.NewLine, currentPath, targetPath),
+                    Language.ConfigurationDirectoryCaption,
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
 
@@ -120,8 +118,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 {
                     MessageBox.Show(
                         this,
-                        $"Failed to copy configuration files to the new directory.{Environment.NewLine}{Environment.NewLine}{ex.Message}",
-                        "Configuration Directory",
+                        string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ConfigurationCopyFailed, Environment.NewLine, ex.Message),
+                        Language.ConfigurationDirectoryCaption,
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -133,8 +131,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             MessageBox.Show(
                 this,
-                $"{Application.ProductName ?? "mRemoteNG"} must be restarted before the configuration directory change takes effect.",
-                "Configuration Directory",
+                string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ConfigurationRestartRequiredAfterChange, Application.ProductName ?? "mRemoteNG"),
+                Language.ConfigurationDirectoryCaption,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
@@ -161,8 +159,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             {
                 MessageBox.Show(
                     this,
-                    $"The external apps file path is not valid:{Environment.NewLine}{rawInput}",
-                    "External Apps File",
+                    string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ExternalAppsFilePathInvalid, Environment.NewLine, rawInput),
+                    Language.ExternalAppsFileCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 txtExtAppsFilePath.Text = Properties.Settings.Default.CustomExtAppsFilePath;
@@ -177,7 +175,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             using FolderBrowserDialog dialog = new()
             {
-                Description = "Select configuration directory"
+                Description = Language.SelectConfigurationDirectory
             };
 
             string selectedPath = txtConfigurationDirectory.Text?.Trim() ?? string.Empty;
@@ -196,8 +194,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             using OpenFileDialog dialog = new()
             {
-                Title = "Select external apps file",
-                Filter = "XML files (*.xml)|*.xml|All files (*.*)|*.*",
+                Title = Language.SelectExternalAppsFile,
+                Filter = Language.XmlAllFilesFilter,
                 DefaultExt = "xml",
                 CheckFileExists = false
             };
@@ -250,8 +248,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private static void ShowInvalidPathMessage(string path)
         {
             MessageBox.Show(
-                $"The path is not valid:{Environment.NewLine}{path}",
-                "Configuration Directory",
+                string.Format(System.Globalization.CultureInfo.CurrentCulture, Language.ConfigurationPathInvalid, Environment.NewLine, path),
+                Language.ConfigurationDirectoryCaption,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
         }

@@ -47,19 +47,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkDoubleClickClosesTab.Text = Language.DoubleClickTabClosesIt;
             chkAlwaysShowPanelSelectionDlg.Text = Language.AlwaysShowPanelSelection;
             chkCreateEmptyPanelOnStart.Text = Language.CreateEmptyPanelOnStartUp;
-            chkBindConnectionsAndConfigPanels.Text = "Bind Connections and Config panels together when auto-hidden";
-            chkLockPanels.Text = "Lock panels";
+            chkBindConnectionsAndConfigPanels.Text = Language.BindConnectionsAndConfigPanels;
+            chkLockPanels.Text = Language.LockPanels;
             chkDoNotRestoreOnRdpMinimize.Text = Language.DoNotRestoreOnRdpMinimize;
-            chkAutoClosePanelOnLastTabClose.Text = "Auto close panel after closing the last tab";
-            chkMinimizePanelsOnConnect.Text = "Auto-hide Connections/Config panels when a connection opens";
-            chkKeepTabsOpenAfterDisconnect.Text = "Keep tabs open after disconnecting";
-            chkUseCustomConnectionTabColor.Text = "Use custom connection tab color";
-            chkUseCustomConnectionTabFont.Text = "Use custom connection tab font";
-            btnSelectConnectionTabColor.Text = "Select...";
-            btnSelectConnectionTabFont.Text = "Select...";
+            chkAutoClosePanelOnLastTabClose.Text = Language.AutoClosePanelOnLastTabClose;
+            chkMinimizePanelsOnConnect.Text = Language.MinimizePanelsOnConnect;
+            chkKeepTabsOpenAfterDisconnect.Text = Language.KeepTabsOpenAfterDisconnect;
+            chkUseCustomConnectionTabColor.Text = Language.UseCustomConnectionTabColor;
+            chkUseCustomConnectionTabFont.Text = Language.UseCustomConnectionTabFont;
+            btnSelectConnectionTabColor.Text = Language.SelectButton;
+            btnSelectConnectionTabFont.Text = Language.SelectButton;
             lblPanelName.Text = $@"{Language.PanelName}:";
-            lblSplitterSize.Text = "Splitter size:";
-            lblDockPadding.Text = "Border size:";
+            lblSplitterSize.Text = Language.SplitterSizeLabel;
+            lblDockPadding.Text = Language.BorderSizeLabel;
 
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
         }

@@ -2152,4 +2152,268 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
   <data name="Wsl" xml:space="preserve">
     <value>WSL</value>
   </data>
+  <data name="CheckboxNoReconnect" xml:space="preserve">
+    <value>Tenter de se reconnecter automatiquement en cas de déconnexion du serveur (RDP &amp;&amp; ICA uniquement)</value>
+  </data>
+  <data name="CheckboxRdpNetworkAutoDetect" xml:space="preserve">
+    <value>Laisser RDP détecter la vitesse du réseau et adapter la qualité d'image (recommandé sur mobile ou liaison instable)</value>
+  </data>
+  <data name="DetectedPutty" xml:space="preserve">
+    <value>PuTTY détecté :</value>
+  </data>
+  <data name="PuttyNotDetected" xml:space="preserve">
+    <value>(non détecté - configurez un chemin personnalisé ci-dessous ou installez PuTTY)</value>
+  </data>
+  <data name="LockWindowSize" xml:space="preserve">
+    <value>Verrouiller la taille de la fenêtre</value>
+  </data>
+  <data name="ChooseInterfaceFont" xml:space="preserve">
+    <value>Choisir la police...</value>
+  </data>
+  <data name="InterfaceFont" xml:space="preserve">
+    <value>Police de l'interface</value>
+  </data>
+  <data name="strBackup" xml:space="preserve">
+    <value>Sauvegarde</value>
+  </data>
+  <data name="ACLPermissionsHidden" xml:space="preserve">
+    <value>Masqué</value>
+  </data>
+  <data name="ACLPermissionsReadOnly" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+  <data name="ACLPermissionsWriteAllow" xml:space="preserve">
+    <value>Écriture autorisée</value>
+  </data>
+  <data name="strBrowse" xml:space="preserve">
+    <value>Parcourir...</value>
+  </data>
+  <data name="PageСontrolInOptionsMenu" xml:space="preserve">
+    <value>Contrôle de la page dans le menu Options</value>
+  </data>
+  <data name="ShowForUser" xml:space="preserve">
+    <value>Afficher pour l'utilisateur</value>
+  </data>
+  <data name="strConnectionBackupFrequency" xml:space="preserve">
+    <value>Fréquence de sauvegarde des connexions</value>
+  </data>
+  <data name="strConnectionsBackupMaxCount" xml:space="preserve">
+    <value>Nombre maximal de sauvegardes</value>
+  </data>
+  <data name="strConnectionsBackupPath" xml:space="preserve">
+    <value>Emplacement de la sauvegarde du fichier de connexions</value>
+  </data>
+  <data name="lblConnectionsBackupPath" xml:space="preserve">
+    <value>Sélectionner l'emplacement du dossier de sauvegarde des données de connexion</value>
+  </data>
+  <data name="SlowClickRenameEnabled" xml:space="preserve">
+    <value>Renommer les éléments par double-clic lent (style Explorateur)</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Démarrer automatiquement avec Windows</value>
+  </data>
+  <data name="ShowFolderPathOnTabs" xml:space="preserve">
+    <value>Afficher le chemin du dossier dans les noms d'onglets</value>
+  </data>
+  <data name="DoNotRestoreOnRdpMinimize" xml:space="preserve">
+    <value>Ne pas ancrer dans l'onglet lors de la réduction depuis le mode plein écran</value>
+  </data>
+  <data name="MatchWindowsAppTheme" xml:space="preserve">
+    <value>Utiliser le thème d'application de Windows</value>
+  </data>
+  <data name="OptionsCompanyPolicyMessage" xml:space="preserve">
+    <value>*Certains paramètres sont définis par votre entreprise. Pour plus d'informations, veuillez contacter votre administrateur</value>
+  </data>
+  <data name="StartFullScreen" xml:space="preserve">
+    <value>Démarrer en plein écran</value>
+  </data>
+  <data name="lblBackupType" xml:space="preserve">
+    <value>Type de sauvegarde</value>
+  </data>
+  <data name="lblBackupEnable" xml:space="preserve">
+    <value>Sauvegardes des données de connexion</value>
+  </data>
+  <data name="lblBackupNameFormat" xml:space="preserve">
+    <value>Format du nom de fichier de sauvegarde</value>
+  </data>
+  <data name="lblACL" xml:space="preserve">
+    <value>ACL pour l'utilisateur</value>
+  </data>
+  <data name="ConnectionsBackupFrequencyOnEdit" xml:space="preserve">
+    <value>À la modification</value>
+  </data>
+  <data name="ConnectionsBackupFrequencyOnExit" xml:space="preserve">
+    <value>À la fermeture</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Couleur</value>
+  </data>
+  <data name="ConnectionLoggingEnabled" xml:space="preserve">
+    <value>Journaliser l'ouverture et la fermeture des connexions dans un fichier (audit/facturation)</value>
+  </data>
+  <data name="ShowPortScanInToolsMenu" xml:space="preserve">
+    <value>Afficher l'outil de scan de ports dans le menu Outils</value>
+  </data>
+  <data name="ShowPuttySavedSessionsInTree" xml:space="preserve">
+    <value>Afficher les sessions PuTTY enregistrées dans l'arborescence des connexions</value>
+  </data>
+  <data name="ReplaceIconOnConnect" xml:space="preserve">
+    <value>Remplacer l'icône de la connexion lorsqu'elle est connectée (au lieu d'une superposition)</value>
+  </data>
+  <data name="BoldActiveConnectionsInTree" xml:space="preserve">
+    <value>Afficher les connexions actives en gras dans l'arborescence</value>
+  </data>
+  <data name="BackupEnableOption" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="BackupDisableOption" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="BackupToDatabase" xml:space="preserve">
+    <value>vers la BD</value>
+  </data>
+  <data name="BackupToFile" xml:space="preserve">
+    <value>vers un fichier</value>
+  </data>
+  <data name="ConnectionsBackupFrequencyOnSave" xml:space="preserve">
+    <value>À l'enregistrement</value>
+  </data>
+  <data name="ConfigurationDirectoryLabel" xml:space="preserve">
+    <value>Dossier de configuration :</value>
+  </data>
+  <data name="ExternalAppsFileLabel" xml:space="preserve">
+    <value>Fichier des applications externes :</value>
+  </data>
+  <data name="ConfigurationRestartRequired" xml:space="preserve">
+    <value>{0} doit être redémarré avant que les modifications du dossier de configuration ne prennent effet.</value>
+  </data>
+  <data name="ConfigurationPortableInfoPortable" xml:space="preserve">
+    <value>L'édition portable utilise toujours le dossier de l'application et ne prend pas en charge de dossier de configuration personnalisé.</value>
+  </data>
+  <data name="ConfigurationPortableInfoInstalled" xml:space="preserve">
+    <value>Cette copie installée conserve sa configuration dans le dossier de données d'application de l'utilisateur et ne prend pas en charge de dossier de configuration personnalisé.</value>
+  </data>
+  <data name="ConfigurationPortableInfoDefault" xml:space="preserve">
+    <value>Laissez ces valeurs vides pour utiliser le dossier de configuration par défaut de l'utilisateur.</value>
+  </data>
+  <data name="ConfigurationDirectoryCaption" xml:space="preserve">
+    <value>Dossier de configuration</value>
+  </data>
+  <data name="ExternalAppsFileCaption" xml:space="preserve">
+    <value>Fichier des applications externes</value>
+  </data>
+  <data name="ConfigurationDirectoryChangeMigrate" xml:space="preserve">
+    <value>Le dossier de configuration va changer de :{0}{1}{0}{0}vers :{0}{2}{0}{0}Copier les fichiers de configuration existants dans le nouveau dossier ?</value>
+  </data>
+  <data name="ConfigurationCopyFailed" xml:space="preserve">
+    <value>Échec de la copie des fichiers de configuration vers le nouveau dossier.{0}{0}{1}</value>
+  </data>
+  <data name="ConfigurationRestartRequiredAfterChange" xml:space="preserve">
+    <value>{0} doit être redémarré avant que la modification du dossier de configuration ne prenne effet.</value>
+  </data>
+  <data name="ExternalAppsFilePathInvalid" xml:space="preserve">
+    <value>Le chemin du fichier des applications externes n'est pas valide :{0}{1}</value>
+  </data>
+  <data name="ConfigurationPathInvalid" xml:space="preserve">
+    <value>Le chemin n'est pas valide :{0}{1}</value>
+  </data>
+  <data name="SelectConfigurationDirectory" xml:space="preserve">
+    <value>Sélectionner le dossier de configuration</value>
+  </data>
+  <data name="SelectExternalAppsFile" xml:space="preserve">
+    <value>Sélectionner le fichier des applications externes</value>
+  </data>
+  <data name="XmlAllFilesFilter" xml:space="preserve">
+    <value>Fichiers XML (*.xml)|*.xml|Tous les fichiers (*.*)|*.*</value>
+  </data>
+  <data name="WatchConnectionFile" xml:space="preserve">
+    <value>Surveiller les modifications externes du fichier de connexions</value>
+  </data>
+  <data name="DoubleClickOpensNewConnection" xml:space="preserve">
+    <value>Le double-clic ouvre une copie de la connexion</value>
+  </data>
+  <data name="NewConnectionsInheritAllByDefault" xml:space="preserve">
+    <value>Les nouvelles connexions héritent par défaut de toutes les propriétés du parent</value>
+  </data>
+  <data name="DisableTreeDragAndDrop" xml:space="preserve">
+    <value>Désactiver le glisser-déposer dans l'arborescence des connexions</value>
+  </data>
+  <data name="ShowHostReachabilityStatus" xml:space="preserve">
+    <value>Afficher l'état d'accessibilité de l'hôte dans l'arborescence des connexions</value>
+  </data>
+  <data name="RequireIcmpEchoForHostStatus" xml:space="preserve">
+    <value>L'hôte n'est considéré comme accessible que s'il répond aussi à un ping (écho ICMP)</value>
+  </data>
+  <data name="ResetConnectionsFilePicker" xml:space="preserve">
+    <value>Réinitialiser le sélecteur de fichier de connexions (Mémoriser)</value>
+  </data>
+  <data name="ConnectionsFilePickerCleared" xml:space="preserve">
+    <value>L'état du sélecteur de fichier de connexions a été effacé.&#10;&#10;Le sélecteur s'affichera au prochain démarrage de mRemoteNG afin que vous puissiez resélectionner un fichier confCons.xml (ou confirmer le seul fichier trouvé).</value>
+  </data>
+  <data name="CredentialsUserViaApi" xml:space="preserve">
+    <value>Utilisateur via l'ID d'API :</value>
+  </data>
+  <data name="PasswordGeneratorGroup" xml:space="preserve">
+    <value>Générateur de clés sécurisé</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Copier dans le presse-papiers</value>
+  </data>
+  <data name="PasswordGeneratorDescription" xml:space="preserve">
+    <value>Génère un mot de passe chiffré utilisable dans les paramètres du registre.</value>
+  </data>
+  <data name="ClipboardSetFailed" xml:space="preserve">
+    <value>Impossible de définir le contenu du presse-papiers. Veuillez réessayer.</value>
+  </data>
+  <data name="ClipboardClearFailed" xml:space="preserve">
+    <value>Impossible d'effacer le presse-papiers.</value>
+  </data>
+  <data name="DisableRefocus" xml:space="preserve">
+    <value>Désactiver la reprise du focus</value>
+  </data>
+  <data name="BindConnectionsAndConfigPanels" xml:space="preserve">
+    <value>Lier les panneaux Connexions et Configuration lorsqu'ils sont masqués automatiquement</value>
+  </data>
+  <data name="LockPanels" xml:space="preserve">
+    <value>Verrouiller les panneaux</value>
+  </data>
+  <data name="AutoClosePanelOnLastTabClose" xml:space="preserve">
+    <value>Fermer automatiquement le panneau après la fermeture du dernier onglet</value>
+  </data>
+  <data name="MinimizePanelsOnConnect" xml:space="preserve">
+    <value>Masquer automatiquement les panneaux Connexions/Configuration à l'ouverture d'une connexion</value>
+  </data>
+  <data name="KeepTabsOpenAfterDisconnect" xml:space="preserve">
+    <value>Garder les onglets ouverts après la déconnexion</value>
+  </data>
+  <data name="UseCustomConnectionTabColor" xml:space="preserve">
+    <value>Utiliser une couleur d'onglet de connexion personnalisée</value>
+  </data>
+  <data name="UseCustomConnectionTabFont" xml:space="preserve">
+    <value>Utiliser une police d'onglet de connexion personnalisée</value>
+  </data>
+  <data name="SelectButton" xml:space="preserve">
+    <value>Sélectionner...</value>
+  </data>
+  <data name="SplitterSizeLabel" xml:space="preserve">
+    <value>Taille du séparateur :</value>
+  </data>
+  <data name="BorderSizeLabel" xml:space="preserve">
+    <value>Taille de la bordure :</value>
+  </data>
+  <data name="ThemeElementColumn" xml:space="preserve">
+    <value>Élément</value>
+  </data>
+  <data name="ThemeColorNameColumn" xml:space="preserve">
+    <value>Nom de la couleur</value>
+  </data>
+  <data name="ThemeNoEditableColors" xml:space="preserve">
+    <value>Ce thème n'a aucune couleur modifiable. Choisissez un thème NG pour personnaliser la palette.</value>
+  </data>
+  <data name="ThemeChangesAppliedLive" xml:space="preserve">
+    <value>Les changements de thème s'appliquent immédiatement. Les cadres des fenêtres ancrées et certains boutons gardent leurs anciennes couleurs jusqu'au redémarrage.</value>
+  </data>
+  <data name="LogFileFilter" xml:space="preserve">
+    <value>Fichier de log|*.log</value>
+  </data>
 </root>

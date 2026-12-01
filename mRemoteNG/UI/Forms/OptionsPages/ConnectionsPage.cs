@@ -55,7 +55,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _btnResetResolver = new MrngButton
             {
                 Name = "btnResetResolver",
-                Text = "Reset connections-file picker (Remember)",
+                Text = Language.ResetConnectionsFilePicker,
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(8, 4, 8, 4),
@@ -78,7 +78,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             OptionsConnectionsPage.Default.ForceConnectionsFilePickerOnNextStart = true;
             OptionsConnectionsPage.Default.Save();
             MessageBox.Show(
-                "Connections-file picker state cleared.\n\nThe picker will appear the next time you start mRemoteNG so you can reselect a confCons.xml file (or confirm the only one found).",
+                Language.ConnectionsFilePickerCleared,
                 "mRemoteNG",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
@@ -118,7 +118,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkPlaceSearchBarAboveConnectionTree.Text = Language.PlaceSearchBarAboveConnectionTree;
             chkDoNotTrimUsername.Text = Language.DoNotTrimUsername;
             chkSlowClickRename.Text = Language.SlowClickRenameEnabled;
-            chkWatchConnectionFile.Text = "Watch connection file for external changes";
+            chkWatchConnectionFile.Text = Language.WatchConnectionFile;
+            chkSaveConnectionsAfterEveryEdit.Text = Language.SaveConnectionsAfterEveryEdit;
+            chkDoubleClickOpensNewConnection.Text = Language.DoubleClickOpensNewConnection;
+            chkDefaultInheritance.Text = Language.NewConnectionsInheritAllByDefault;
+            chkDisableTreeDragAndDrop.Text = Language.DisableTreeDragAndDrop;
+            chkShowHostStatus.Text = Language.ShowHostReachabilityStatus;
+            chkRequireIcmpEchoForHostStatus.Text = Language.RequireIcmpEchoForHostStatus;
+            if (_btnResetResolver != null)
+                _btnResetResolver.Text = Language.ResetConnectionsFilePicker;
 
             lblRdpReconnectionCount.Text = Language.RdpReconnectCount;
             lblRDPConTimeout.Text = Language.RdpOverallConnectionTimeout;

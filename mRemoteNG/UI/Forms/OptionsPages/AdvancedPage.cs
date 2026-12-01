@@ -47,6 +47,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             btnBrowseCustomPuttyPath.Text = Language._Browse;
             chkUseCustomPuttyPath.Text = Language.CheckboxPuttyPath;
             chkRdpNetworkAutoDetect.Text = Language.CheckboxRdpNetworkAutoDetect;
+            chkConnectionLogging.Text = Language.ConnectionLoggingEnabled;
+            chkShowPortScan.Text = Language.ShowPortScanInToolsMenu;
+            chkShowPuttySavedSessions.Text = Language.ShowPuttySavedSessionsInTree;
             ShowDetectedPutty();
         }
 

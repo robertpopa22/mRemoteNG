@@ -175,6 +175,17 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblMakeBackup.Text = Language.strConnectionBackupFrequency;
             lblConnectionsBackupMaxCount.Text = Language.strConnectionsBackupMaxCount;
             lblConnectionsBackupPath.Text = Language.strConnectionsBackupPath;
+            lblBackupType.Text = Language.lblBackupType;
+            lblBackupEnable.Text = Language.lblBackupEnable;
+            lblBackupNameFormat.Text = Language.lblBackupNameFormat;
+            lblACL.Text = Language.lblACL;
+            rbBackupEnableEnable.Text = Language.BackupEnableOption;
+            rbBackupEnableDisable.Text = Language.BackupDisableOption;
+            radioButton2.Text = Language.BackupToDatabase;
+            radioButton1.Text = Language.BackupToFile;
+            cbMakeBackupOnSave.Text = Language.ConnectionsBackupFrequencyOnSave;
+            cbMakeBackupOnEdit.Text = Language.ConnectionsBackupFrequencyOnEdit;
+            cbMakeBackupOnExit.Text = Language.ConnectionsBackupFrequencyOnExit;
         }
 
         public override void LoadSettings()

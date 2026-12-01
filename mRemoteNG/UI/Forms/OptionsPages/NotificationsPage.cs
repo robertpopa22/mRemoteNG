@@ -308,7 +308,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             string currentFile = textBoxLogPath.Text;
             string currentDirectory = Path.GetDirectoryName(currentFile) ?? string.Empty;
             saveFileDialogLogging.Title = Language.ChooseLogPath;
-            saveFileDialogLogging.Filter = @"Log file|*.log";
+            saveFileDialogLogging.Filter = Language.LogFileFilter;
             saveFileDialogLogging.InitialDirectory = currentDirectory;
             saveFileDialogLogging.FileName = currentFile;
             DialogResult dialogResult = saveFileDialogLogging.ShowDialog();

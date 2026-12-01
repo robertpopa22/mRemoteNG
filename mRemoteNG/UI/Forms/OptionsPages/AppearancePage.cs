@@ -51,6 +51,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkCloseToSystemTray.Text = Language.CloseToSysTray;
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
             btnChooseInterfaceFont.Text = Language.ChooseInterfaceFont;
+            chkReplaceIconOnConnect.Text = Language.ReplaceIconOnConnect;
+            chkBoldActiveConnections.Text = Language.BoldActiveConnectionsInTree;
             ShowInterfaceFont();
         }
 
