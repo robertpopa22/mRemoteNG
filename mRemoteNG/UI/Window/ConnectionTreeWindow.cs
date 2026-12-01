@@ -105,6 +105,8 @@ namespace mRemoteNG.UI.Window
         {
             if (e.PropertyName == nameof(OptionsConnectionsPage.Default.WatchConnectionFile))
                 UpdateSyncStatusLabel();
+            else if (e.PropertyName == nameof(OptionsConnectionsPage.Default.PinSmartGroupsToTop))
+                ConnectionTree.ApplyRootNodeOrder();
         }
 
         private void InitializeSyncStatusLabel()
@@ -156,13 +158,13 @@ namespace mRemoteNG.UI.Window
                 if (sync.LastExternalSync.HasValue)
                 {
                     string time = sync.LastExternalSync.Value.ToLocalTime().ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-                    _syncStatusLabel.Text = $"Synced {time}";
-                    _syncStatusLabel.ToolTipText = $"Connection file sync is active. Last external update: {time}";
+                    _syncStatusLabel.Text = string.Format(CultureInfo.CurrentCulture, Language.SyncedAt, time);
+                    _syncStatusLabel.ToolTipText = string.Format(CultureInfo.CurrentCulture, Language.SyncedAtToolTip, time);
                 }
                 else
                 {
-                    _syncStatusLabel.Text = "Sync on";
-                    _syncStatusLabel.ToolTipText = "Connection file sync is active. Watching for external changes.";
+                    _syncStatusLabel.Text = Language.SyncOn;
+                    _syncStatusLabel.ToolTipText = Language.SyncOnToolTip;
                 }
                 _syncStatusLabel.ForeColor = Color.Green;
                 _syncStatusLabel.Visible = true;
@@ -210,6 +212,7 @@ namespace mRemoteNG.UI.Window
             mMenFavorites.ToolTipText = Language.Favorites;
 
             txtSearch.Text = Language.SearchPrompt;
+            UpdateSyncStatusLabel();
         }
 
         private new void ApplyTheme()
@@ -405,6 +408,8 @@ namespace mRemoteNG.UI.Window
             {
                 ConnectionTree.CollapseAll();
                 ConnectionTree.Expand(ConnectionTree.GetRootConnectionNode());
+                if (OptionsConnectionsPage.Default.PinSmartGroupsToTop && ConnectionTree.GetItemCount() > 0)
+                    ConnectionTree.TopItemIndex = 0;
             };
             mMenSort.Click += (sender, args) =>
             {

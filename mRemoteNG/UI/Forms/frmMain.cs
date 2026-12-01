@@ -497,6 +497,9 @@ namespace mRemoteNG.UI.Forms
             connectionsMenu.ApplyLanguage();
             toolsMenu.ApplyLanguage();
             helpMenu.ApplyLanguage();
+            _quickConnectToolStrip.ApplyLanguage();
+            _externalToolsToolStrip.ApplyLanguage();
+            _multiSshToolStrip.ApplyLanguage();
         }
 
         private void OnApplicationSettingChanged(object sender, PropertyChangedEventArgs propertyChangedEventArgs)

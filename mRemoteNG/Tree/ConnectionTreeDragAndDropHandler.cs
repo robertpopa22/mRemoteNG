@@ -6,6 +6,7 @@ using BrightIdeasSoftware;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Tree.Root;
+using mRemoteNG.Tree.Smart;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -150,7 +151,7 @@ namespace mRemoteNG.Tree
         private DragDropEffects HandleCanDropOnItem(ConnectionInfo dropSource, ConnectionInfo dropTarget)
         {
             DragDropEffects dragDropEffect = DragDropEffects.None;
-            if (dropTarget is ContainerInfo && !(dropTarget is RootPuttySessionsNodeInfo))
+            if (dropTarget is ContainerInfo && !(dropTarget is RootPuttySessionsNodeInfo) && !IsSmartGroupNode(dropTarget))
             {
                 if (!IsValidDrag(dropSource, dropTarget)) return dragDropEffect;
                 dragDropEffect = DragDropEffects.Move;
@@ -169,7 +170,7 @@ namespace mRemoteNG.Tree
             DragDropEffects dragDropEffect = DragDropEffects.None;
             if (AncestorDraggingOntoChild(dropSource, dropTarget))
                 _infoMessage = Language.NodeCannotDragParentOnChild;
-            else if (dropTarget is PuttySessionInfo || dropTarget is RootNodeInfo)
+            else if (dropTarget is PuttySessionInfo || dropTarget is RootNodeInfo || IsSmartGroupNode(dropTarget))
                 _enableFeedback = false;
             else
             {
@@ -196,7 +197,12 @@ namespace mRemoteNG.Tree
 
         private static bool NodeIsDraggable(ConnectionInfo node)
         {
-            return node != null && !(node is RootNodeInfo) && !(node is PuttySessionInfo);
+            return node != null && !(node is RootNodeInfo) && !(node is PuttySessionInfo) && !IsSmartGroupNode(node);
+        }
+
+        private static bool IsSmartGroupNode(ConnectionInfo node)
+        {
+            return node is SmartGroupRoot || node is ConnectedGroupNode || node is RecentGroupNode || node is SmartConnectionInfo;
         }
 
         private static bool NodeDraggingOntoSelf(ConnectionInfo source, ConnectionInfo target)

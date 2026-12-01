@@ -51,12 +51,15 @@ public class ConnectionsOptionsLayoutAcceptanceTests : UiAcceptanceTestBase
             TestContext.AddTestAttachment(screenshot);
             TestContext.Out.WriteLine($"size={size}; reset={button.BoundingRectangle}; offscreen={button.IsOffscreen}");
             Assert.That(button.IsOffscreen, Is.False, "Reset picker should be reachable at the tested size");
-            var lastCheckbox = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkSlowClickRename"), "last checkbox");
+            var slowRenameCheckbox = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkSlowClickRename"), "slow rename checkbox");
+            var pinSmartGroupsCheckbox = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkPinSmartGroupsToTop"), "pin Smart Groups checkbox");
             var firstNumber = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("numRdpReconnectionCount"), "RDP reconnect count");
             Assert.Multiple(() =>
             {
-                Assert.That(button.BoundingRectangle.Top, Is.GreaterThanOrEqualTo(lastCheckbox.BoundingRectangle.Bottom),
-                    $"Reset picker overlaps the checkbox list at {size}");
+                Assert.That(button.BoundingRectangle.Top, Is.GreaterThanOrEqualTo(slowRenameCheckbox.BoundingRectangle.Bottom),
+                    $"Reset picker overlaps chkSlowClickRename at {size}");
+                Assert.That(button.BoundingRectangle.Top, Is.GreaterThanOrEqualTo(pinSmartGroupsCheckbox.BoundingRectangle.Bottom),
+                    $"Reset picker overlaps chkPinSmartGroupsToTop at {size}");
                 Assert.That(button.BoundingRectangle.Bottom, Is.LessThanOrEqualTo(firstNumber.BoundingRectangle.Top),
                     $"Reset picker overlaps the numeric settings at {size}");
             });

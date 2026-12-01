@@ -4,6 +4,7 @@ using System.Runtime.Versioning;
 using mRemoteNG.App;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
+using mRemoteNG.Resources.Language;
 using mRemoteNG.Tree;
 
 namespace mRemoteNG.Tree.Smart
@@ -13,7 +14,7 @@ namespace mRemoteNG.Tree.Smart
     {
         public ConnectedGroupNode()
         {
-            Name = "Connected";
+            Name = Language.SmartGroupConnected;
             IsExpanded = true;
         }
 

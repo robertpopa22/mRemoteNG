@@ -1494,7 +1494,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>Captures d'écran</value>
   </data>
   <data name="SearchPrompt" xml:space="preserve">
-    <value>Invite de recherche</value>
+    <value>Rechercher</value>
   </data>
   <data name="SendTo" xml:space="preserve">
     <value>Envoyer à...</value>
@@ -2415,5 +2415,305 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
   </data>
   <data name="LogFileFilter" xml:space="preserve">
     <value>Fichier journal|*.log</value>
+  </data>
+  <data name="OptionsMenuItem" xml:space="preserve">
+    <value>Options...</value>
+  </data>
+  <data name="_Sessions" xml:space="preserve">
+    <value>&amp;Sessions</value>
+  </data>
+  <data name="NextSession" xml:space="preserve">
+    <value>Session suivante</value>
+  </data>
+  <data name="PreviousSession" xml:space="preserve">
+    <value>Session précédente</value>
+  </data>
+  <data name="JumpToSession" xml:space="preserve">
+    <value>Aller à la session {0}</value>
+  </data>
+  <data name="FileMenu" xml:space="preserve">
+    <value>Menu Fichier</value>
+  </data>
+  <data name="FileMenuWillBeHiddenNow" xml:space="preserve">
+    <value>La barre de menus est maintenant masquée. Appuyez sur Alt pour l'afficher temporairement.</value>
+  </data>
+  <data name="SshFileTransferMenuItem" xml:space="preserve">
+    <value>Transfert de fichiers SSH...</value>
+  </data>
+  <data name="ExternalToolsMenuItem" xml:space="preserve">
+    <value>Outils externes...</value>
+  </data>
+  <data name="PortScanMenuItem" xml:space="preserve">
+    <value>Scan de ports...</value>
+  </data>
+  <data name="MenuItem_ForkGitHub" xml:space="preserve">
+    <value>Fork : page GitHub</value>
+  </data>
+  <data name="MenuItem_ForkReleases" xml:space="preserve">
+    <value>Fork : versions et téléchargements</value>
+  </data>
+  <data name="MenuItem_ForkReportIssue" xml:space="preserve">
+    <value>Fork : signaler un problème</value>
+  </data>
+  <data name="MenuItem_OriginalWebsite" xml:space="preserve">
+    <value>Site Web du projet d'origine</value>
+  </data>
+  <data name="MenuItem_OriginalForum" xml:space="preserve">
+    <value>Forum du projet d'origine</value>
+  </data>
+  <data name="MenuItem_OriginalChat" xml:space="preserve">
+    <value>Chat du projet d'origine</value>
+  </data>
+  <data name="MenuItem_OriginalCommunity" xml:space="preserve">
+    <value>Communauté du projet d'origine</value>
+  </data>
+  <data name="WindowedFullscreen" xml:space="preserve">
+    <value>Plein écran fenêtré</value>
+  </data>
+  <data name="WindowedFullscreenHint" xml:space="preserve">
+    <value>Alt+clic ou Maj+Entrée : plein écran fenêtré (garde la barre des tâches visible)</value>
+  </data>
+  <data name="WindowedFullscreenReturn" xml:space="preserve">
+    <value>Revenir à l'onglet (Ctrl+Alt+Entrée)</value>
+  </data>
+  <data name="ClearCachedRdpCredentials" xml:space="preserve">
+    <value>Effacer les identifiants RDP en cache</value>
+  </data>
+  <data name="PropertyDescriptionClearCachedRdpCredentials" xml:space="preserve">
+    <value>Si une connexion RDP échoue avec une erreur d'authentification, Windows substitue peut-être un ancien identifiant en cache à ceux configurés sur cette connexion. Cette action supprime l'entrée TERMSRV/&lt;hôte&gt; du Gestionnaire d'identification Windows afin que les identifiants de cette connexion soient envoyés tels quels lors du prochain essai.</value>
+  </data>
+  <data name="ConfirmDeleteCachedRdpCredential" xml:space="preserve">
+    <value>Supprimer l'identifiant mis en cache pour {0} ?</value>
+  </data>
+  <data name="ClearedCachedRdpCredentials" xml:space="preserve">
+    <value>Les identifiants RDP en cache pour {0} ont été effacés.</value>
+  </data>
+  <data name="NoCachedRdpCredentialFound" xml:space="preserve">
+    <value>Aucun identifiant RDP en cache n'a été trouvé pour {0}. Rien à supprimer.</value>
+  </data>
+  <data name="FailedToClearCachedRdpCredential" xml:space="preserve">
+    <value>Impossible d'effacer les identifiants RDP en cache pour {0}. Consultez le panneau Notifications pour plus de détails.</value>
+  </data>
+  <data name="TypeUsername" xml:space="preserve">
+    <value>Saisir le nom d'utilisateur</value>
+  </data>
+  <data name="TypePassword" xml:space="preserve">
+    <value>Saisir le mot de passe</value>
+  </data>
+  <data name="TypeClipboard" xml:space="preserve">
+    <value>Saisir le texte du presse-papiers</value>
+  </data>
+  <data name="WakeOnLan" xml:space="preserve">
+    <value>Wake-on-LAN</value>
+  </data>
+  <data name="CopyUsername" xml:space="preserve">
+    <value>Copier le nom d'utilisateur</value>
+  </data>
+  <data name="CopyPassword" xml:space="preserve">
+    <value>Copier le mot de passe</value>
+  </data>
+  <data name="ApplyInheritanceToChildren" xml:space="preserve">
+    <value>Appliquer l'héritage aux éléments enfants</value>
+  </data>
+  <data name="ApplyDefaultInheritance" xml:space="preserve">
+    <value>Appliquer l'héritage par défaut</value>
+  </data>
+  <data name="CtrlAltEnd" xml:space="preserve">
+    <value>Ctrl+Alt+Fin</value>
+  </data>
+  <data name="ConfirmDisconnectConnection" xml:space="preserve">
+    <value>Voulez-vous vraiment déconnecter « {0} » ?</value>
+  </data>
+  <data name="ConfirmReconnectConnection" xml:space="preserve">
+    <value>Voulez-vous vraiment reconnecter « {0} » ? La session en cours sera fermée.</value>
+  </data>
+  <data name="ConfirmReconnectAllConnections" xml:space="preserve">
+    <value>Voulez-vous vraiment reconnecter toutes les connexions ouvertes ? Toutes les sessions en cours seront fermées.</value>
+  </data>
+  <data name="QuickConnectNoHostname" xml:space="preserve">
+    <value>Aucun nom d'hôte spécifié !</value>
+  </data>
+  <data name="PinSmartGroupsToTop" xml:space="preserve">
+    <value>Épingler les groupes intelligents en haut de l'arborescence des connexions</value>
+  </data>
+  <data name="RecentConnections" xml:space="preserve">
+    <value>Connexions récentes</value>
+  </data>
+  <data name="OpenConnectionFileReplaceOrAdd" xml:space="preserve">
+    <value>Remplacer les connexions actuelles par ce fichier ou l'ajouter aux connexions existantes ?&#10;&#10;Oui = Remplacer les connexions actuelles&#10;Non = Ajouter comme fichier supplémentaire</value>
+  </data>
+  <data name="ActiveConnections" xml:space="preserve">
+    <value>Connexions actives</value>
+  </data>
+  <data name="LoadLayout" xml:space="preserve">
+    <value>Charger une disposition</value>
+  </data>
+  <data name="LoadLayoutFromFile" xml:space="preserve">
+    <value>Charger depuis un fichier...</value>
+  </data>
+  <data name="LayoutFilesFilter" xml:space="preserve">
+    <value>Fichiers de disposition (*.xml)|*.xml|Tous les fichiers (*.*)|*.*</value>
+  </data>
+  <data name="SaveLayoutMenuItem" xml:space="preserve">
+    <value>Enregistrer la disposition...</value>
+  </data>
+  <data name="SaveLayoutTitle" xml:space="preserve">
+    <value>Enregistrer la disposition</value>
+  </data>
+  <data name="SaveLayoutPrompt" xml:space="preserve">
+    <value>Entrez un nom pour la disposition :</value>
+  </data>
+  <data name="PresentationMode" xml:space="preserve">
+    <value>Mode présentation</value>
+  </data>
+  <data name="ConnectionTesterMenuItem" xml:space="preserve">
+    <value>Testeur de connexion</value>
+  </data>
+  <data name="FindInSessionMenuItem" xml:space="preserve">
+    <value>Rechercher dans la session</value>
+  </data>
+  <data name="QuickImportMenuItem" xml:space="preserve">
+    <value>Importation rapide</value>
+  </data>
+  <data name="MenuItem_ForkGuide" xml:space="preserve">
+    <value>Guide des fonctionnalités du fork</value>
+  </data>
+  <data name="MenuItem_KeyboardShortcuts" xml:space="preserve">
+    <value>Raccourcis clavier...</value>
+  </data>
+  <data name="MenuItem_GenerateDebugBundle" xml:space="preserve">
+    <value>Générer une archive de diagnostic</value>
+  </data>
+  <data name="MenuItem_SupportGeseidl" xml:space="preserve">
+    <value>Soutenir l'association Geseidl</value>
+  </data>
+  <data name="ConnectWithOptionsDialog" xml:space="preserve">
+    <value>Se connecter avec options...</value>
+  </data>
+  <data name="ConnectWithCredentials" xml:space="preserve">
+    <value>Se connecter avec des identifiants...</value>
+  </data>
+  <data name="ConnectUsingAlternativeAddress" xml:space="preserve">
+    <value>Se connecter via un autre nom d'hôte/IP</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Coller</value>
+  </data>
+  <data name="NewPlain" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="NewEntity" xml:space="preserve">
+    <value>Nouvelle entité</value>
+  </data>
+  <data name="NewRootFolder" xml:space="preserve">
+    <value>Nouveau dossier racine</value>
+  </data>
+  <data name="SortByTagAsc" xml:space="preserve">
+    <value>Par étiquette (A-Z)</value>
+  </data>
+  <data name="SortByTagDesc" xml:space="preserve">
+    <value>Par étiquette (Z-A)</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="AddToFavorites" xml:space="preserve">
+    <value>Ajouter aux favoris</value>
+  </data>
+  <data name="RemoveFromFavorites" xml:space="preserve">
+    <value>Retirer des favoris</value>
+  </data>
+  <data name="CreateLink" xml:space="preserve">
+    <value>Créer un lien</value>
+  </data>
+  <data name="OpenInBrowser" xml:space="preserve">
+    <value>Ouvrir dans le navigateur</value>
+  </data>
+  <data name="ConfigureDynamicSource" xml:space="preserve">
+    <value>Configurer la source dynamique...</value>
+  </data>
+  <data name="RefreshDynamicFolder" xml:space="preserve">
+    <value>Actualiser le dossier dynamique</value>
+  </data>
+  <data name="ImportFromTextList" xml:space="preserve">
+    <value>Importer depuis une liste &amp;texte...</value>
+  </data>
+  <data name="ImportFromRdm" xml:space="preserve">
+    <value>Importer depuis &amp;Remote Desktop Manager...</value>
+  </data>
+  <data name="ImportFromPutty" xml:space="preserve">
+    <value>Importer depuis &amp;PuTTY...</value>
+  </data>
+  <data name="ImportFromMtputty" xml:space="preserve">
+    <value>Importer depuis &amp;mTTY...</value>
+  </data>
+  <data name="ImportFromSecureCrt" xml:space="preserve">
+    <value>Importer depuis &amp;SecureCRT...</value>
+  </data>
+  <data name="ImportFromGuacamole" xml:space="preserve">
+    <value>Importer depuis &amp;Guacamole...</value>
+  </data>
+  <data name="MultiSshLoadScript" xml:space="preserve">
+    <value>Charger un script</value>
+  </data>
+  <data name="MultiSshLoadScriptToolTip" xml:space="preserve">
+    <value>Charger un fichier de script et l'exécuter sur toutes les sessions Multi SSH actives.</value>
+  </data>
+  <data name="MultiSshCurrentPanel" xml:space="preserve">
+    <value>Panneau actif</value>
+  </data>
+  <data name="MultiSshCurrentPanelToolTip" xml:space="preserve">
+    <value>Envoyer les commandes uniquement aux onglets du panneau actif. Utilisez le menu contextuel d'un onglet pour l'inclure ou l'exclure.</value>
+  </data>
+  <data name="MultiSshIncludeTab" xml:space="preserve">
+    <value>Inclure dans Multi SSH</value>
+  </data>
+  <data name="MultiSshExcludeTab" xml:space="preserve">
+    <value>Exclure de Multi SSH</value>
+  </data>
+  <data name="ScreenshotManagerMenuItem" xml:space="preserve">
+    <value>Gestionnaire de captures d'écran...</value>
+  </data>
+  <data name="TileConnections" xml:space="preserve">
+    <value>Juxtaposer les connexions</value>
+  </data>
+  <data name="TileHorizontally" xml:space="preserve">
+    <value>Juxtaposer horizontalement</value>
+  </data>
+  <data name="TileVertically" xml:space="preserve">
+    <value>Juxtaposer verticalement</value>
+  </data>
+  <data name="CollapseToTabs" xml:space="preserve">
+    <value>Regrouper en onglets</value>
+  </data>
+  <data name="SmartGroups" xml:space="preserve">
+    <value>Groupes intelligents</value>
+  </data>
+  <data name="SmartGroupConnected" xml:space="preserve">
+    <value>Connectées</value>
+  </data>
+  <data name="SmartGroupRecent" xml:space="preserve">
+    <value>Récentes</value>
+  </data>
+  <data name="SyncOn" xml:space="preserve">
+    <value>Sync. active</value>
+  </data>
+  <data name="SyncedAt" xml:space="preserve">
+    <value>Sync. {0}</value>
+  </data>
+  <data name="SyncOnToolTip" xml:space="preserve">
+    <value>La synchronisation du fichier de connexions est active. Surveillance des modifications externes.</value>
+  </data>
+  <data name="SyncedAtToolTip" xml:space="preserve">
+    <value>La synchronisation du fichier de connexions est active. Dernière mise à jour externe : {0}</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Préréglages</value>
+  </data>
+  <data name="ResetProperty" xml:space="preserve">
+    <value>&amp;Réinitialiser</value>
+  </data>
+  <data name="FilterMessages" xml:space="preserve">
+    <value>Filtrer les messages</value>
   </data>
 </root>

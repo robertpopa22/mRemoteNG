@@ -161,7 +161,7 @@ namespace mRemoteNG.UI.Menu
             //
             _mMenViewActiveConnections.Name = "mMenViewActiveConnections";
             _mMenViewActiveConnections.Size = new System.Drawing.Size(228, 22);
-            _mMenViewActiveConnections.Text = "Active Connections";
+            _mMenViewActiveConnections.Text = Language.ActiveConnections;
             _mMenViewActiveConnections.Click += mMenViewActiveConnections_Click;
             //
             // mMenViewResetLayout
@@ -175,14 +175,14 @@ namespace mRemoteNG.UI.Menu
             // 
             _mMenViewLoadLayout.Name = "mMenViewLoadLayout";
             _mMenViewLoadLayout.Size = new System.Drawing.Size(228, 22);
-            _mMenViewLoadLayout.Text = "Load Layout";
+            _mMenViewLoadLayout.Text = Language.LoadLayout;
             _mMenViewLoadLayout.DropDownOpening += mMenViewLoadLayout_DropDownOpening;
             // 
             // mMenViewSaveLayout
             // 
             _mMenViewSaveLayout.Name = "mMenViewSaveLayout";
             _mMenViewSaveLayout.Size = new System.Drawing.Size(228, 22);
-            _mMenViewSaveLayout.Text = "Save Layout...";
+            _mMenViewSaveLayout.Text = Language.SaveLayoutMenuItem;
             _mMenViewSaveLayout.Click += mMenViewSaveLayout_Click;
             // 
             // mMenViewLockToolbars
@@ -234,7 +234,7 @@ namespace mRemoteNG.UI.Menu
             _mMenViewPresentationMode.Name = "mMenViewPresentationMode";
             _mMenViewPresentationMode.ShortcutKeys = Keys.Shift | Keys.F11;
             _mMenViewPresentationMode.Size = new System.Drawing.Size(228, 22);
-            _mMenViewPresentationMode.Text = "Presentation Mode";
+            _mMenViewPresentationMode.Text = Language.PresentationMode;
             _mMenViewPresentationMode.Click += mMenViewPresentationMode_Click;
         }
 
@@ -242,20 +242,22 @@ namespace mRemoteNG.UI.Menu
         public void ApplyLanguage()
         {
             Text = Language._View;
+            _mMenViewFileMenu.Text = Language.FileMenu;
+            _mMenReconnectAll.Text = Language.ReconnectAllConnections;
             _mMenViewAddConnectionPanel.Text = Language.AddConnectionPanel;
             _mMenViewConnectionPanels.Text = Language.ConnectionPanels;
             _mMenViewErrorsAndInfos.Text = Language.Notifications;
             _mMenViewConfigPanel.Text = Language.Config;
-            _mMenViewActiveConnections.Text = "Active Connections";
+            _mMenViewActiveConnections.Text = Language.ActiveConnections;
             _mMenViewResetLayout.Text = Language.ResetLayout;
-            _mMenViewLoadLayout.Text = "Load Layout";
-            _mMenViewSaveLayout.Text = "Save Layout...";
+            _mMenViewLoadLayout.Text = Language.LoadLayout;
+            _mMenViewSaveLayout.Text = Language.SaveLayoutMenuItem;
             _mMenViewLockToolbars.Text = Language.LockToolbars;
             _mMenViewQuickConnectToolbar.Text = Language.QuickConnectToolbar;
             _mMenViewExtAppsToolbar.Text = Language.ExternalToolsToolbar;
             _mMenViewMultiSshToolbar.Text = Language.MultiSshToolbar;
             _mMenViewFullscreen.Text = Language.Fullscreen;
-            _mMenViewPresentationMode.Text = "Presentation Mode";
+            _mMenViewPresentationMode.Text = Language.PresentationMode;
         }
 
         #region View
@@ -372,15 +374,15 @@ namespace mRemoteNG.UI.Menu
                 _mMenViewLoadLayout.DropDownItems.Add(new ToolStripSeparator());
             }
 
-            _mMenViewLoadLayout.DropDownItems.Add("Load from file...", null, mMenViewLoadLayoutFromFile_Click);
+            _mMenViewLoadLayout.DropDownItems.Add(Language.LoadLayoutFromFile, null, mMenViewLoadLayoutFromFile_Click);
         }
 
         private void mMenViewLoadLayoutFromFile_Click(object sender, EventArgs e)
         {
             if (MainForm == null) return;
             using var openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "Layout Files (*.xml)|*.xml|All Files (*.*)|*.*";
-            openFileDialog.Title = "Load Layout";
+            openFileDialog.Filter = Language.LayoutFilesFilter;
+            openFileDialog.Title = Language.LoadLayout;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 var loader = new DockPanelLayoutLoader(MainForm, Runtime.MessageCollector);
@@ -393,7 +395,7 @@ namespace mRemoteNG.UI.Menu
             if (MainForm == null) return;
 
             string layoutName = "";
-            using (var inputBox = new FrmInputBox("Save Layout", "Enter a name for the layout:", layoutName))
+            using (var inputBox = new FrmInputBox(Language.SaveLayoutTitle, Language.SaveLayoutPrompt, layoutName))
             {
                 if (inputBox.ShowDialog() == DialogResult.OK)
                 {

@@ -112,7 +112,9 @@ mRemoteNG ships entirely from GitHub Releases with a deliberately small, predict
 
 **On the road:** each RDP session measures its own link (round trip, jitter, losses) to the endpoint it is connected to, every 15 seconds, and writes it to the log. An experimental **adaptive resolution** mode, off by default, renders the session smaller while the link is struggling and zooms it back over the panel, so text and windows keep their size on screen; it returns to full resolution after five calm minutes. A fixed-resolution session smaller than its panel is now zoomed to fill the panel instead of sitting in a grey frame. Details are in [Recent work](#recent-work).
 
-**Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders.
+**Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257](https://github.com/robertpopa22/mRemoteNG/issues/257)).
+
+**Live theme switching — 1 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; Windows High Contrast still takes effect after a restart. [#259](https://github.com/robertpopa22/mRemoteNG/issues/259)
 
 **Latest published verification — 26 November 2026.** Nightly x64 build 3805 (`ffc98bc47`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **86.4% coverage on new code** against the **80%** threshold. The corresponding local coverage run passed **4,183 test executions**. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/ffc98bc4717daf8571e3d0fb456ce6c6eb3f2ff3) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/45813549112) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
@@ -577,7 +579,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,187 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
+**4,192 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 

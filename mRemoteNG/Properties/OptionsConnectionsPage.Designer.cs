@@ -142,5 +142,17 @@ namespace mRemoteNG.Properties {
                 this["ForceConnectionsFilePickerOnNextStart"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool PinSmartGroupsToTop {
+            get {
+                return ((bool)(this["PinSmartGroupsToTop"]));
+            }
+            set {
+                this["PinSmartGroupsToTop"] = value;
+            }
+        }
     }
 }

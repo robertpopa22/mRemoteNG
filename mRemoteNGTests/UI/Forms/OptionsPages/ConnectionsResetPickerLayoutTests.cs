@@ -31,14 +31,17 @@ public class ConnectionsResetPickerLayoutTests
             InterfaceFont.Apply(page, font);
             AdaptiveLayout.Prepare(page);
             var button = page.Controls.Find("btnResetResolver", true).Single();
-            var lastCheckbox = page.Controls.Find("chkSlowClickRename", true).Single();
+            var slowRenameCheckbox = page.Controls.Find("chkSlowClickRename", true).Single();
+            var pinSmartGroupsCheckbox = page.Controls.Find("chkPinSmartGroupsToTop", true).Single();
 
             foreach (int width in new[] { 610, 400, 800 })
             {
                 page.Size = new Size((int)(width * scale), (int)(400 * scale));
                 page.PerformLayout();
-                Assert.That(PositionInPage(button).Top, Is.GreaterThanOrEqualTo(PositionInPage(lastCheckbox).Bottom),
-                    "Reset picker must stay after the options when the page grows, shrinks or scales");
+                Assert.That(PositionInPage(button).Top, Is.GreaterThanOrEqualTo(PositionInPage(slowRenameCheckbox).Bottom),
+                    "Reset picker must stay after chkSlowClickRename when the page grows, shrinks or scales");
+                Assert.That(PositionInPage(button).Top, Is.GreaterThanOrEqualTo(PositionInPage(pinSmartGroupsCheckbox).Bottom),
+                    "Reset picker must stay after chkPinSmartGroupsToTop when the page grows, shrinks or scales");
             }
         }
         finally { Language.Culture = previousCulture; }

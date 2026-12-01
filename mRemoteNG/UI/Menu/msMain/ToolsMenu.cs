@@ -79,13 +79,13 @@ namespace mRemoteNG.UI.Menu
                         _mMenToolsConnectionTester.Image = Properties.Resources.SearchAndApps_16x;
                         _mMenToolsConnectionTester.Name = "mMenToolsConnectionTester";
                         _mMenToolsConnectionTester.Size = new System.Drawing.Size(184, 22);
-                        _mMenToolsConnectionTester.Text = "Connection Tester";
+                        _mMenToolsConnectionTester.Text = Language.ConnectionTesterMenuItem;
                         _mMenToolsConnectionTester.Click += mMenToolsConnectionTester_Click;
                         //
                         // mMenToolsFindInSession
                         //              _mMenToolsFindInSession.Name = "mMenToolsFindInSession";
             _mMenToolsFindInSession.Size = new System.Drawing.Size(184, 22);
-            _mMenToolsFindInSession.Text = "Find in Session";
+            _mMenToolsFindInSession.Text = Language.FindInSessionMenuItem;
             _mMenToolsFindInSession.ShortcutKeyDisplayString = "Ctrl+F";
             _mMenToolsFindInSession.Click += mMenToolsFindInSession_Click;
             // 
@@ -93,7 +93,7 @@ namespace mRemoteNG.UI.Menu
             // 
             _mMenToolsQuickImport.Name = "mMenToolsQuickImport";
             _mMenToolsQuickImport.Size = new System.Drawing.Size(184, 22);
-            _mMenToolsQuickImport.Text = "Quick Import";
+            _mMenToolsQuickImport.Text = Language.QuickImportMenuItem;
             _mMenToolsQuickImport.Click += mMenToolsQuickImport_Click;
         }
 
@@ -103,9 +103,9 @@ namespace mRemoteNG.UI.Menu
             _mMenToolsSshTransfer.Text = Language.SshFileTransferMenuItem;
             _mMenToolsExternalApps.Text = Language.ExternalToolsMenuItem;
             _mMenToolsPortScan.Text = Language.PortScanMenuItem;
-            _mMenToolsConnectionTester.Text = "Connection Tester";
-            _mMenToolsFindInSession.Text = "Find in Session";
-            _mMenToolsQuickImport.Text = "Quick Import";
+            _mMenToolsConnectionTester.Text = Language.ConnectionTesterMenuItem;
+            _mMenToolsFindInSession.Text = Language.FindInSessionMenuItem;
+            _mMenToolsQuickImport.Text = Language.QuickImportMenuItem;
         }
 
         #region Tools

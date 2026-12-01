@@ -132,6 +132,8 @@ page), `OUP`=OptionsUpdatesPage, `OSP`=OptionsSecurityPage, `OAD`=OptionsAdvance
 | `chkDefaultInheritance` | Default: everything inherited | `Settings.InhDefaultEverythingInherited` |
 | `chkDisableTreeDragAndDrop` | Disable tree drag & drop | `Settings.DisableTreeDragAndDrop` |
 | `chkShowHostStatus` | Show host status | `OCP.ShowHostStatus` |
+| `chkRequireIcmpEchoForHostStatus` | Require ping (ICMP echo) for host status | `OCP.RequireIcmpEchoForHostStatus` |
+| `chkPinSmartGroupsToTop` | Pin Smart Groups to top of connection tree | `OCP.PinSmartGroupsToTop` |
 | `numRdpReconnectionCount` / `numRDPConTimeout` | RDP reconnection count / overall connection timeout | `Settings.RdpReconnectionCount` / `ConRDPOverallConnectionTimeout` |
 | `numAutoSave` | Auto-save every N minutes | `OBP.AutoSaveEveryMinutes` |
 | `radCloseWarn{All,Multiple,Exit,Never}` | Closing-connections warning mode | `Settings.ConfirmCloseConnection` (enum) |

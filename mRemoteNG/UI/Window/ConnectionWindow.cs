@@ -1143,8 +1143,13 @@ namespace mRemoteNG.UI.Window
             cmenTabDisconnectOthersRight.Text = Language.DisconnectOthersRight;
             cmenTabCopyAll.Text = Language.CopyAll;
             cmenTabPuttySettings.Text = Language.PuttySettings;
-            _cmenTabIncludeInMultiSsh.Text = "Include in Multi SSH";
-            _cmenTabExcludeFromMultiSsh.Text = "Exclude from Multi SSH";
+            _cmenTabIncludeInMultiSsh.Text = Language.MultiSshIncludeTab;
+            _cmenTabExcludeFromMultiSsh.Text = Language.MultiSshExcludeTab;
+            _cmenTabScreenshotManager.Text = Language.ScreenshotManagerMenuItem;
+            _cmenTabTileConnections.Text = Language.TileConnections;
+            _cmenTabTileHorizontally.Text = Language.TileHorizontally;
+            _cmenTabTileVertically.Text = Language.TileVertically;
+            _cmenTabCollapseToTabs.Text = Language.CollapseToTabs;
         }
 
         private void Connection_FormClosing(object sender, FormClosingEventArgs e)

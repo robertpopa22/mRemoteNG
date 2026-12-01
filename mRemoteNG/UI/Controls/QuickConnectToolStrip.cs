@@ -43,9 +43,11 @@ namespace mRemoteNG.UI.Controls
             ApplyLanguage();
         }
 
-        private void ApplyLanguage()
+        public void ApplyLanguage()
         {
             _lblQuickConnect.Text = Language.QuickConnect;
+            _lblQuickConnect.AccessibleName = Language.QuickConnect;
+            _btnConnections.Text = Language.Connections;
         }
 
         private void Initialize()

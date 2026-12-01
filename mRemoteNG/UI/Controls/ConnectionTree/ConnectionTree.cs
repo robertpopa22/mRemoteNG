@@ -17,6 +17,7 @@ using mRemoteNG.Tools.Clipboard;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.ClickHandlers;
 using mRemoteNG.Tree.Root;
+using mRemoteNG.Tree.Smart;
 using mRemoteNG.Resources.Language;
 using mRemoteNG.Security;
 using mRemoteNG.UI.Forms;
@@ -288,15 +289,81 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             column.Width = longestIndentationAndTextWidth + SmallImageSize.Width + horizontalScrollOffset + padding;
         }
 
+        internal static IReadOnlyList<ContainerInfo> GetOrderedRootNodes(IReadOnlyList<ContainerInfo> rootNodes)
+        {
+            if (!OptionsConnectionsPage.Default.PinSmartGroupsToTop)
+                return rootNodes;
+
+            return rootNodes
+                .Where(node => node is SmartGroupRoot)
+                .Concat(rootNodes.Where(node => node is not SmartGroupRoot))
+                .ToList();
+        }
+
+        private static bool IsSmartGroupTreeItem(ConnectionInfo? node)
+        {
+            return node is SmartGroupRoot || node is ConnectedGroupNode || node is RecentGroupNode || node is SmartConnectionInfo;
+        }
+
+        public void ApplyRootNodeOrder()
+        {
+            if (_connectionTreeModel == null)
+                return;
+
+            if (InvokeRequired)
+            {
+                Invoke(new Action(ApplyRootNodeOrder));
+                return;
+            }
+
+            BeginUpdate();
+            _columnAutoResizeSuspended = true;
+            try
+            {
+                System.Collections.IList selected = SelectedObjects;
+                List<object> expanded = ExpandedObjects?.Cast<object>().ToList() ?? [];
+                System.Collections.IList checkedObjects = CheckedObjects;
+                bool filteringEnabled = IsFiltering;
+                IModelFilter filter = ModelFilter;
+
+                if (filteringEnabled)
+                    ResetColumnFiltering();
+
+                SetObjects(GetOrderedRootNodes(_connectionTreeModel.RootNodes));
+                RebuildAll(selected, expanded, checkedObjects);
+
+                if (filteringEnabled)
+                {
+                    UseFiltering = true;
+                    ModelFilter = filter;
+                    UpdateFiltering();
+                }
+                else if (OptionsConnectionsPage.Default.PinSmartGroupsToTop && GetItemCount() > 0)
+                {
+                    TopItemIndex = 0;
+                }
+            }
+            finally
+            {
+                _columnAutoResizeSuspended = false;
+                EndUpdate();
+            }
+
+            if (Columns.Count > 0)
+                AutoResizeColumn(Columns[0]);
+        }
+
         private void PopulateTreeView(ConnectionTreeModel newModel)
         {
             BeginUpdate();
             try
             {
-                SetObjects(newModel.RootNodes);
+                SetObjects(GetOrderedRootNodes(newModel.RootNodes));
                 RegisterModelUpdateHandlers(newModel);
                 NodeSearcher = new NodeSearcher(newModel);
                 ExecutePostSetupActions();
+                if (OptionsConnectionsPage.Default.PinSmartGroupsToTop && GetItemCount() > 0)
+                    TopItemIndex = 0;
             }
             finally
             {
@@ -473,8 +540,10 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             // the new node will survive filtering if filtering is active
             _connectionTreeSearchTextFilter.SpecialInclusionList.Add(newNode);
 
-            // use root node if no node is selected
-            ConnectionInfo parentNode = SelectedNode ?? GetRootConnectionNode();
+            // use root node if no node is selected (or if a virtual Smart Groups item is selected)
+            ConnectionInfo parentNode = SelectedNode != null && !IsSmartGroupTreeItem(SelectedNode)
+                ? SelectedNode
+                : GetRootConnectionNode();
             DefaultConnectionInfo.Instance.SaveTo(newNode);
             DefaultConnectionInheritance.SaveTo(newNode.Inheritance);
             if (Settings.Default.InhDefaultEverythingInherited)
@@ -568,7 +637,11 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 foreach (ConnectionInfo copiedNode in _clipboardNodes)
                 {
                     ConnectionInfo newNode = copiedNode.Clone();
-                    if (SelectedNode is ContainerInfo container)
+                    if (IsSmartGroupTreeItem(SelectedNode))
+                    {
+                        GetRootConnectionNode().AddChild(newNode);
+                    }
+                    else if (SelectedNode is ContainerInfo container)
                     {
                         container.AddChild(newNode);
                     }
@@ -877,12 +950,23 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                         case NotifyCollectionChangedAction.Add:
                             if (args.NewItems != null)
                             {
+                                bool addedRoot = false;
                                 foreach (ConnectionInfo item in args.NewItems.OfType<ConnectionInfo>())
                                 {
                                     if (item.Parent != null)
                                         RefreshObject(item.Parent);
+                                    else if (OptionsConnectionsPage.Default.PinSmartGroupsToTop && _connectionTreeModel != null)
+                                        addedRoot = true;
                                     else
                                         AddObject(item);
+                                }
+
+                                if (addedRoot && _connectionTreeModel != null)
+                                {
+                                    System.Collections.IList selected = SelectedObjects;
+                                    List<object> expanded = ExpandedObjects?.Cast<object>().ToList() ?? [];
+                                    SetObjects(GetOrderedRootNodes(_connectionTreeModel.RootNodes));
+                                    RebuildAll(selected, expanded, CheckedObjects);
                                 }
                             }
                             break;
@@ -901,7 +985,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                             break;
                         case NotifyCollectionChangedAction.Reset:
                             if (_connectionTreeModel != null)
-                                SetObjects(_connectionTreeModel.RootNodes);
+                                SetObjects(GetOrderedRootNodes(_connectionTreeModel.RootNodes));
                             break;
                     }
                 }

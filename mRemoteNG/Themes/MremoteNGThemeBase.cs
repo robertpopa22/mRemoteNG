@@ -133,8 +133,13 @@ namespace mRemoteNG.Themes
 
         // The stock VS2013 splitter caches its brush when it is created; this one reads the palette
         // on every paint so a live theme change reaches it (#259).
-        private sealed class DockPaneSplitterNG(DockPane pane) : DockPane.SplitterControlBase(pane)
+        private sealed class DockPaneSplitterNG : DockPane.SplitterControlBase
         {
+            public DockPaneSplitterNG(DockPane pane)
+                : base(pane)
+            {
+            }
+
             protected override void OnPaint(PaintEventArgs e)
             {
                 base.OnPaint(e);

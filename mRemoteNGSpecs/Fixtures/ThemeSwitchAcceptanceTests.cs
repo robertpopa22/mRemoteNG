@@ -80,6 +80,18 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         File.WriteAllLines(Path.Combine(directory, "observations.txt"), observations);
 
         Assert.That(MenuNames(), Is.SupersetOf(FrenchMenus), "switching the theme turned the menu captions back to English");
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("Connexion rapide"), "French Quick Connect label");
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("Groupes intelligents"), "French Smart Groups tree node");
+
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("Outils").And(cf.ByControlType(ControlType.MenuItem)), "Tools menu")
+            .Patterns.ExpandCollapse.Pattern.Expand();
+        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Testeur de connexion").And(cf.ByControlType(ControlType.MenuItem)), "French Connection Tester item");
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("Aide").And(cf.ByControlType(ControlType.MenuItem)), "Help menu")
+            .Patterns.ExpandCollapse.Pattern.Expand();
+        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Raccourcis clavier...").And(cf.ByControlType(ControlType.MenuItem)), "French Keyboard Shortcuts item");
+        MainWindow.Click();
+        UiWait.Settle(MainWindow);
+
         using (Bitmap after = Capture.Element(MainWindow).Bitmap)
         {
             // #259: the auto-hide strip at the bottom left belongs to the dock panel; on the light theme it must not stay dark.

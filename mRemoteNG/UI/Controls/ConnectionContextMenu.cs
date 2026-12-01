@@ -846,27 +846,30 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeWindowedFullscreen.ToolTipText = Language.WindowedFullscreenHint;
             _cMenTreeConnect.Text = Language.Connect;
             _cMenTreeConnectWithOptions.Text = Language.ConnectWithOptions;
-            _cMenTreeConnectWithOptionsWithCredentials.Text = "Connect with credentials..."; 
+            _cMenTreeConnectWithOptionsDialog.Text = Language.ConnectWithOptionsDialog;
+            _cMenTreeConnectWithOptionsWithCredentials.Text = Language.ConnectWithCredentials;
             _cMenTreeConnectWithOptionsConnectToConsoleSession.Text = Language.ConnectToConsoleSession;
             _cMenTreeConnectWithOptionsDontConnectToConsoleSession.Text = Language.DontConnectToConsoleSession;
             _cMenTreeConnectWithOptionsConnectInFullscreen.Text = Language.ConnectInFullscreen;
             _cMenTreeConnectWithOptionsNoCredentials.Text = Language.ConnectNoCredentials;
             _cMenTreeConnectWithOptionsChoosePanelBeforeConnecting.Text = Language.ChoosePanelBeforeConnecting;
-            _cMenTreeConnectWithOptionsAlternativeAddress.Text = "Connect using alternative hostname/IP";
+            _cMenTreeConnectWithOptionsAlternativeAddress.Text = Language.ConnectUsingAlternativeAddress;
             _cMenTreeConnectWithOptionsViewOnly.Text = Language.ConnectInViewOnlyMode;
             _cMenTreeDisconnect.Text = Language.Disconnect;
             _cMenTreeReconnect.Text = Language.Reconnect;
-            _cMenTreeOpenInBrowser.Text = "Open in Browser";
+            _cMenTreeOpenInBrowser.Text = Language.OpenInBrowser;
             _cMenTreeTypeUsername.Text = Language.TypeUsername;
             _cMenTreeTypePassword.Text = Language.TypePassword;
             _cMenTreeTypeClipboard.Text = Language.TypeClipboard;
 
             _cMenTreeToolsExternalApps.Text = Language._Tools;
             _cMenTreeToolsTransferFile.Text = Language.TransferFile;
-            _cMenTreeToolsWakeOnLan.Text = Language.ResourceManager.GetString("WakeOnLan", Language.Culture) ?? "Wake On LAN";
+            _cMenTreeToolsWakeOnLan.Text = Language.WakeOnLan;
 
             _cMenTreeDuplicate.Text = Language.Duplicate;
-            _cMenTreeCreateLink.Text = "Create Link";
+            _cMenTreeCopy.Text = Language.Copy;
+            _cMenTreePaste.Text = Language.Paste;
+            _cMenTreeCreateLink.Text = Language.CreateLink;
             _cMenTreeRename.Text = Language.Rename;
             _cMenTreeDelete.Text = Language.Delete;
             _cMenTreeCopyHostname.Text = Language.CopyHostname;
@@ -876,29 +879,39 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeCopyPassword.Text = Language.CopyPassword;
             _cMenTreeProperties.Text = Language.Properties;
 
+            _cMenTreeLoadAdditionalFile.Text = Language.OpenConnectionFile;
             _cMenTreeImport.Text = Language._Import;
             _cMenTreeImportFile.Text = Language.ImportFromFile;
-            _cMenTreeImportTextList.Text = "Import from Text List...";
+            _cMenTreeImportTextList.Text = Language.ImportFromTextList;
+            _cMenTreeImportFromRemoteDesktopManager.Text = Language.ImportFromRdm;
             _cMenTreeImportActiveDirectory.Text = Language.ImportAD;
             _cMenTreeImportPortScan.Text = Language.ImportPortScan;
+            _cMenTreeImportGuacamole.Text = Language.ImportFromGuacamole;
+            _cMenTreeImportPutty.Text = Language.ImportFromPutty;
+            _cMenTreeImportMtputty.Text = Language.ImportFromMtputty;
+            _cMenTreeImportSecureCRT.Text = Language.ImportFromSecureCrt;
             _cMenTreeExportFile.Text = Language._ExportToFile;
 
             _cMenTreeAddConnection.Text = Language.NewConnection;
-            _cMenTreeAddEntity.Text = "New Entity";
+            _cMenTreeAddEntity.Text = Language.NewEntity;
             _cMenTreeAddFolder.Text = Language.NewFolder;
-            _cMenTreeAddRootFolder.Text = "New Root Folder";
+            _cMenTreeAddRootFolder.Text = Language.NewRootFolder;
 
             _cMenTreeToolsSort.Text = Language.Sort;
             _cMenTreeToolsSortAscending.Text = Language.SortAsc;
             _cMenTreeToolsSortDescending.Text = Language.SortDesc;
+            _cMenTreeToolsSortByTagAscending.Text = Language.SortByTagAsc;
+            _cMenTreeToolsSortByTagDescending.Text = Language.SortByTagDesc;
             _cMenTreeMoveUp.Text = Language.MoveUp;
             _cMenTreeMoveDown.Text = Language.MoveDown;
             _cMenTreeOptions.Text = Language.OptionsMenuItem;
-            _cMenTreeNew.Text = "New";
-            _cMenTreeMore.Text = "More";
+            _cMenTreeNew.Text = Language.NewPlain;
+            _cMenTreeMore.Text = Language.More;
             _cMenTreeExpandAll.Text = Language.ExpandAllFolders;
             _cMenTreeCollapseAll.Text = Language.CollapseAllFolders;
-            _cMenTreeFavorite.Text = "Add to Favorites";
+            _cMenTreeFavorite.Text = Language.AddToFavorites;
+            _cMenTreeConfigureDynamicSource.Text = Language.ConfigureDynamicSource;
+            _cMenTreeRefreshDynamicSource.Text = Language.RefreshDynamicFolder;
 
             _cMenInheritanceSubMenu.Text = Language.Inheritance;
             _cMenTreeApplyInheritanceToChildren.Text = Language.ApplyInheritanceToChildren;
@@ -1332,7 +1345,7 @@ namespace mRemoteNG.UI.Controls
             ShowChildrenByEnabled(_cMenTreeMore);
             Show(_cMenTreeFavorite, scope == ContextMenuScope.Connection && _cMenTreeFavorite.Enabled);
             if (_connectionTree?.SelectedNode is ConnectionInfo favoriteNode && !favoriteNode.IsContainer)
-                _cMenTreeFavorite.Text = favoriteNode.Favorite ? "Remove from Favorites" : "Add to Favorites";
+                _cMenTreeFavorite.Text = favoriteNode.Favorite ? Language.RemoveFromFavorites : Language.AddToFavorites;
             _cMenTreeConfigureDynamicSource.Visible = scope == ContextMenuScope.Folder && dynamicConfig;
             _cMenTreeRefreshDynamicSource.Visible = scope == ContextMenuScope.Folder && dynamicRefresh;
             Show(_cMenTreeMore, more && AnyVisible(_cMenTreeMore));

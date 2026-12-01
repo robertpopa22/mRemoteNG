@@ -347,11 +347,12 @@ namespace mRemoteNG.UI.Window
             _btnShowDefaultInheritance.Text = Language.ButtonDefaultInheritance;
             _btnShowProperties.Text = Language.Properties;
             _btnShowDefaultProperties.Text = Language.ButtonDefaultProperties;
-            _btnPresets.Text = "Presets";
+            _btnPresets.Text = Language.Presets;
             _btnIcon.Text = Language.Icon;
             _btnHostStatus.Text = Language.Status;
             Text = Language.Config;
             TabText = Language.Config;
+            _propertyGridContextMenuReset.Text = Language.ResetProperty;
             _propertyGridContextMenuShowHelpText.Text = Language.ShowHelpText;
         }
 

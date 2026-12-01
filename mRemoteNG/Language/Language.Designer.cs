@@ -8919,5 +8919,563 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("LogFileFilter", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wake On LAN.
+        /// </summary>
+        internal static string WakeOnLan {
+            get {
+                return ResourceManager.GetString("WakeOnLan", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pin Smart Groups to top of connection tree.
+        /// </summary>
+        internal static string PinSmartGroupsToTop {
+            get {
+                return ResourceManager.GetString("PinSmartGroupsToTop", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Recent Connections.
+        /// </summary>
+        internal static string RecentConnections {
+            get {
+                return ResourceManager.GetString("RecentConnections", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replace current connections with this file, or add it alongside existing connect.
+        /// </summary>
+        internal static string OpenConnectionFileReplaceOrAdd {
+            get {
+                return ResourceManager.GetString("OpenConnectionFileReplaceOrAdd", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Active Connections.
+        /// </summary>
+        internal static string ActiveConnections {
+            get {
+                return ResourceManager.GetString("ActiveConnections", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Load Layout.
+        /// </summary>
+        internal static string LoadLayout {
+            get {
+                return ResourceManager.GetString("LoadLayout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Load from file....
+        /// </summary>
+        internal static string LoadLayoutFromFile {
+            get {
+                return ResourceManager.GetString("LoadLayoutFromFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Layout Files (*.xml)|*.xml|All Files (*.*)|*.*.
+        /// </summary>
+        internal static string LayoutFilesFilter {
+            get {
+                return ResourceManager.GetString("LayoutFilesFilter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save Layout....
+        /// </summary>
+        internal static string SaveLayoutMenuItem {
+            get {
+                return ResourceManager.GetString("SaveLayoutMenuItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save Layout.
+        /// </summary>
+        internal static string SaveLayoutTitle {
+            get {
+                return ResourceManager.GetString("SaveLayoutTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a name for the layout:.
+        /// </summary>
+        internal static string SaveLayoutPrompt {
+            get {
+                return ResourceManager.GetString("SaveLayoutPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Presentation Mode.
+        /// </summary>
+        internal static string PresentationMode {
+            get {
+                return ResourceManager.GetString("PresentationMode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connection Tester.
+        /// </summary>
+        internal static string ConnectionTesterMenuItem {
+            get {
+                return ResourceManager.GetString("ConnectionTesterMenuItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Find in Session.
+        /// </summary>
+        internal static string FindInSessionMenuItem {
+            get {
+                return ResourceManager.GetString("FindInSessionMenuItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Quick Import.
+        /// </summary>
+        internal static string QuickImportMenuItem {
+            get {
+                return ResourceManager.GetString("QuickImportMenuItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fork Features Guide.
+        /// </summary>
+        internal static string MenuItem_ForkGuide {
+            get {
+                return ResourceManager.GetString("MenuItem_ForkGuide", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keyboard Shortcuts....
+        /// </summary>
+        internal static string MenuItem_KeyboardShortcuts {
+            get {
+                return ResourceManager.GetString("MenuItem_KeyboardShortcuts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Generate Debug Bundle.
+        /// </summary>
+        internal static string MenuItem_GenerateDebugBundle {
+            get {
+                return ResourceManager.GetString("MenuItem_GenerateDebugBundle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Support the Geseidl Association.
+        /// </summary>
+        internal static string MenuItem_SupportGeseidl {
+            get {
+                return ResourceManager.GetString("MenuItem_SupportGeseidl", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect with options....
+        /// </summary>
+        internal static string ConnectWithOptionsDialog {
+            get {
+                return ResourceManager.GetString("ConnectWithOptionsDialog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect with credentials....
+        /// </summary>
+        internal static string ConnectWithCredentials {
+            get {
+                return ResourceManager.GetString("ConnectWithCredentials", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect using alternative hostname/IP.
+        /// </summary>
+        internal static string ConnectUsingAlternativeAddress {
+            get {
+                return ResourceManager.GetString("ConnectUsingAlternativeAddress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paste.
+        /// </summary>
+        internal static string Paste {
+            get {
+                return ResourceManager.GetString("Paste", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to New.
+        /// </summary>
+        internal static string NewPlain {
+            get {
+                return ResourceManager.GetString("NewPlain", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to New Entity.
+        /// </summary>
+        internal static string NewEntity {
+            get {
+                return ResourceManager.GetString("NewEntity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to New Root Folder.
+        /// </summary>
+        internal static string NewRootFolder {
+            get {
+                return ResourceManager.GetString("NewRootFolder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to By Tag (A-Z).
+        /// </summary>
+        internal static string SortByTagAsc {
+            get {
+                return ResourceManager.GetString("SortByTagAsc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to By Tag (Z-A).
+        /// </summary>
+        internal static string SortByTagDesc {
+            get {
+                return ResourceManager.GetString("SortByTagDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to More.
+        /// </summary>
+        internal static string More {
+            get {
+                return ResourceManager.GetString("More", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add to Favorites.
+        /// </summary>
+        internal static string AddToFavorites {
+            get {
+                return ResourceManager.GetString("AddToFavorites", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Remove from Favorites.
+        /// </summary>
+        internal static string RemoveFromFavorites {
+            get {
+                return ResourceManager.GetString("RemoveFromFavorites", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Create Link.
+        /// </summary>
+        internal static string CreateLink {
+            get {
+                return ResourceManager.GetString("CreateLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open in Browser.
+        /// </summary>
+        internal static string OpenInBrowser {
+            get {
+                return ResourceManager.GetString("OpenInBrowser", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Configure Dynamic Source....
+        /// </summary>
+        internal static string ConfigureDynamicSource {
+            get {
+                return ResourceManager.GetString("ConfigureDynamicSource", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh Dynamic Folder.
+        /// </summary>
+        internal static string RefreshDynamicFolder {
+            get {
+                return ResourceManager.GetString("RefreshDynamicFolder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from &amp;Text List....
+        /// </summary>
+        internal static string ImportFromTextList {
+            get {
+                return ResourceManager.GetString("ImportFromTextList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from &amp;Remote Desktop Manager....
+        /// </summary>
+        internal static string ImportFromRdm {
+            get {
+                return ResourceManager.GetString("ImportFromRdm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from &amp;Putty....
+        /// </summary>
+        internal static string ImportFromPutty {
+            get {
+                return ResourceManager.GetString("ImportFromPutty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from m&amp;TTY....
+        /// </summary>
+        internal static string ImportFromMtputty {
+            get {
+                return ResourceManager.GetString("ImportFromMtputty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from &amp;SecureCRT....
+        /// </summary>
+        internal static string ImportFromSecureCrt {
+            get {
+                return ResourceManager.GetString("ImportFromSecureCrt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from &amp;Guacamole....
+        /// </summary>
+        internal static string ImportFromGuacamole {
+            get {
+                return ResourceManager.GetString("ImportFromGuacamole", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Load Script.
+        /// </summary>
+        internal static string MultiSshLoadScript {
+            get {
+                return ResourceManager.GetString("MultiSshLoadScript", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Load a script file and run it on all active Multi SSH sessions..
+        /// </summary>
+        internal static string MultiSshLoadScriptToolTip {
+            get {
+                return ResourceManager.GetString("MultiSshLoadScriptToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Current panel.
+        /// </summary>
+        internal static string MultiSshCurrentPanel {
+            get {
+                return ResourceManager.GetString("MultiSshCurrentPanel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Send commands only to tabs in the current panel. Use tab context menu to include.
+        /// </summary>
+        internal static string MultiSshCurrentPanelToolTip {
+            get {
+                return ResourceManager.GetString("MultiSshCurrentPanelToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Include in Multi SSH.
+        /// </summary>
+        internal static string MultiSshIncludeTab {
+            get {
+                return ResourceManager.GetString("MultiSshIncludeTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Exclude from Multi SSH.
+        /// </summary>
+        internal static string MultiSshExcludeTab {
+            get {
+                return ResourceManager.GetString("MultiSshExcludeTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Screenshot Manager....
+        /// </summary>
+        internal static string ScreenshotManagerMenuItem {
+            get {
+                return ResourceManager.GetString("ScreenshotManagerMenuItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tile Connections.
+        /// </summary>
+        internal static string TileConnections {
+            get {
+                return ResourceManager.GetString("TileConnections", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tile Horizontally.
+        /// </summary>
+        internal static string TileHorizontally {
+            get {
+                return ResourceManager.GetString("TileHorizontally", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tile Vertically.
+        /// </summary>
+        internal static string TileVertically {
+            get {
+                return ResourceManager.GetString("TileVertically", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Collapse to Tabs.
+        /// </summary>
+        internal static string CollapseToTabs {
+            get {
+                return ResourceManager.GetString("CollapseToTabs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Smart Groups.
+        /// </summary>
+        internal static string SmartGroups {
+            get {
+                return ResourceManager.GetString("SmartGroups", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connected.
+        /// </summary>
+        internal static string SmartGroupConnected {
+            get {
+                return ResourceManager.GetString("SmartGroupConnected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Recent.
+        /// </summary>
+        internal static string SmartGroupRecent {
+            get {
+                return ResourceManager.GetString("SmartGroupRecent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sync on.
+        /// </summary>
+        internal static string SyncOn {
+            get {
+                return ResourceManager.GetString("SyncOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Synced {0}.
+        /// </summary>
+        internal static string SyncedAt {
+            get {
+                return ResourceManager.GetString("SyncedAt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connection file sync is active. Watching for external changes..
+        /// </summary>
+        internal static string SyncOnToolTip {
+            get {
+                return ResourceManager.GetString("SyncOnToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connection file sync is active. Last external update: {0}.
+        /// </summary>
+        internal static string SyncedAtToolTip {
+            get {
+                return ResourceManager.GetString("SyncedAtToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Presets.
+        /// </summary>
+        internal static string Presets {
+            get {
+                return ResourceManager.GetString("Presets", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to &amp;Reset.
+        /// </summary>
+        internal static string ResetProperty {
+            get {
+                return ResourceManager.GetString("ResetProperty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Filter messages.
+        /// </summary>
+        internal static string FilterMessages {
+            get {
+                return ResourceManager.GetString("FilterMessages", resourceCulture);
+            }
+        }
     }
 }

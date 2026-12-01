@@ -58,6 +58,7 @@ namespace mRemoteNG.UI.Window
             clmMessage.Text = Language.Message;
             cMenMCCopy.Text = Language.CopyAll;
             cMenMCDelete.Text = Language.DeleteAll;
+            tsbSearch.ToolTipText = Language.FilterMessages;
             UpdateTabTitle();
         }
 

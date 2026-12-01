@@ -125,6 +125,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkDisableTreeDragAndDrop.Text = Language.DisableTreeDragAndDrop;
             chkShowHostStatus.Text = Language.ShowHostReachabilityStatus;
             chkRequireIcmpEchoForHostStatus.Text = Language.RequireIcmpEchoForHostStatus;
+            chkPinSmartGroupsToTop.Text = Language.PinSmartGroupsToTop;
             if (_btnResetResolver != null)
                 _btnResetResolver.Text = Language.ResetConnectionsFilePicker;
 
@@ -158,6 +159,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkDisableTreeDragAndDrop.Checked = Settings.Default.DisableTreeDragAndDrop;
             chkShowHostStatus.Checked = Properties.OptionsConnectionsPage.Default.ShowHostStatus;
             chkRequireIcmpEchoForHostStatus.Checked = Properties.OptionsConnectionsPage.Default.RequireIcmpEchoForHostStatus;
+            chkPinSmartGroupsToTop.Checked = Properties.OptionsConnectionsPage.Default.PinSmartGroupsToTop;
 
             numRdpReconnectionCount.Value = Convert.ToDecimal(Settings.Default.RdpReconnectionCount);
             numRDPConTimeout.Value = Convert.ToDecimal(Settings.Default.ConRDPOverallConnectionTimeout);
@@ -217,6 +219,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Properties.Settings.Default.DisableTreeDragAndDrop = chkDisableTreeDragAndDrop.Checked;
             Properties.OptionsConnectionsPage.Default.ShowHostStatus = chkShowHostStatus.Checked;
             Properties.OptionsConnectionsPage.Default.RequireIcmpEchoForHostStatus = chkRequireIcmpEchoForHostStatus.Checked;
+            Properties.OptionsConnectionsPage.Default.PinSmartGroupsToTop = chkPinSmartGroupsToTop.Checked;
+            Properties.OptionsConnectionsPage.Default.Save();
             Runtime.StartHostStatusMonitorIfEnabled();
 
             Properties.Settings.Default.RdpReconnectionCount = (int)numRdpReconnectionCount.Value;

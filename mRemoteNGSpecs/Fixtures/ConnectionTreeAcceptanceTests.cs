@@ -225,5 +225,66 @@ namespace mRemoteNGSpecs.Fixtures
                          "the tree to return to showing every connection",
                          TimeSpan.FromSeconds(15));
         }
+
+        [Test]
+        [Issues("#257")]
+        public void PinningSmartGroupsPlacesThemFirstAndKeepsSearchFilteringWorking()
+        {
+            UiWait.Until(() => VisibleConnectionRows().Count(n => n.StartsWith("web-", StringComparison.Ordinal)) == NonMatchingCount,
+                         "the tree to finish loading", TimeSpan.FromSeconds(20));
+
+            string[] initialRows = VisibleConnectionRows();
+            int initialConnIdx = Array.FindIndex(initialRows, n => n.StartsWith("Connections", StringComparison.Ordinal));
+            int initialSmartIdx = Array.IndexOf(initialRows, "Smart Groups");
+            Assert.That(initialConnIdx, Is.GreaterThanOrEqualTo(0), "Connections root should be visible");
+            Assert.That(initialSmartIdx, Is.GreaterThan(initialConnIdx), "Smart Groups starts below Connections by default");
+
+            UiWait.FindRequired(MainWindow, cf => cf.ByName("File").And(cf.ByControlType(ControlType.MenuItem)), "File")
+                .Patterns.ExpandCollapse.Pattern.Expand();
+            UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Options...").And(cf.ByControlType(ControlType.MenuItem)), "Options").Click();
+            UiWait.Settle(MainWindow);
+            var pages = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("lstOptionPages"), "Options pages");
+            UiWait.FindRequired(pages, cf => cf.ByName("Connections"), "Connections page").Patterns.SelectionItem.Pattern.Select();
+            UiWait.Settle(MainWindow);
+
+            var pinCheck = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkPinSmartGroupsToTop"), "Pin Smart Groups checkbox").AsCheckBox();
+            Assert.That(pinCheck.IsChecked, Is.False, "Pin Smart Groups defaults to off");
+            pinCheck.Toggle();
+            UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("btnOK"), "OK").Click();
+            UiWait.Settle(MainWindow);
+
+            UiWait.Until(() =>
+            {
+                string[] rows = VisibleConnectionRows();
+                int sIdx = Array.IndexOf(rows, "Smart Groups");
+                int cIdx = Array.FindIndex(rows, n => n.StartsWith("Connections", StringComparison.Ordinal));
+                return sIdx == 0 && cIdx > sIdx;
+            }, "Smart Groups to move to the first row above Connections", TimeSpan.FromSeconds(15));
+
+            string evidence = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", "smart-groups-pinned");
+            Directory.CreateDirectory(evidence);
+            string pinnedShot = Path.Combine(evidence, "pinned-top.png");
+            Capture.Element(MainWindow).ToFile(pinnedShot);
+            TestContext.AddTestAttachment(pinnedShot);
+
+            // Filtering by a connection name when Recent/Connected are empty hides Smart Groups cleanly.
+            SearchBox().AsTextBox().Text = "db-primary";
+            UiWait.Settle(MainWindow);
+            UiWait.Until(() => !VisibleConnectionRows().Contains("Smart Groups") && VisibleConnectionRows().Contains("db-primary"),
+                         "non-matching Smart Groups to hide during search", TimeSpan.FromSeconds(15));
+
+            // Clearing search brings Smart Groups right back to row 0 above Connections.
+            SearchBox().AsTextBox().Text = "";
+            UiWait.Settle(MainWindow);
+            UiWait.Until(() =>
+            {
+                string[] rows = VisibleConnectionRows();
+                int sIdx = Array.IndexOf(rows, "Smart Groups");
+                int cIdx = Array.FindIndex(rows, n => n.StartsWith("Connections", StringComparison.Ordinal));
+                return sIdx == 0 && cIdx > sIdx;
+            }, "Smart Groups to return to row 0 after clearing search", TimeSpan.FromSeconds(15));
+
+            AssertNoCrash("after pinning Smart Groups and filtering");
+        }
     }
 }

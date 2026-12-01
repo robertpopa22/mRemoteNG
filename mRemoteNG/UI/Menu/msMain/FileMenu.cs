@@ -47,7 +47,7 @@ namespace mRemoteNG.UI.Menu
             _mMenRecentConnections = new ToolStripMenuItem();
 
             _mMenRecentConnections.Name = "mMenRecentConnections";
-            _mMenRecentConnections.Text = "Recent Connections";
+            _mMenRecentConnections.Text = Language.RecentConnections;
 
             RecentConnectionsService.Instance.RecentConnectionsChanged += (s, e) =>
             {
@@ -165,7 +165,7 @@ namespace mRemoteNG.UI.Menu
             _mMenFileSaveAs.Text = Language.SaveConnectionFileAs;
             _mMenToolsOptions.Text = Language.OptionsMenuItem;
             _mMenFileExit.Text = Language.Exit;
-            _mMenRecentConnections.Text = "Recent Connections";
+            _mMenRecentConnections.Text = Language.RecentConnections;
         }
 
         private void mMenFile_DropDownOpening(object sender, EventArgs e)
@@ -235,9 +235,7 @@ namespace mRemoteNG.UI.Menu
                 // Ask user whether to replace current connections or add as additional file
                 DialogResult choice = MessageBox.Show(
                     FrmMain.Default,
-                    "Replace current connections with this file, or add it alongside existing connections?\n\n" +
-                    "Yes = Replace current connections\n" +
-                    "No = Add as additional file",
+                    Language.OpenConnectionFileReplaceOrAdd,
                     Language.OpenConnectionFile,
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);

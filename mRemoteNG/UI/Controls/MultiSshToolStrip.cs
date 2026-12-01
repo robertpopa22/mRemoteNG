@@ -361,8 +361,8 @@ namespace mRemoteNG.UI.Controls
             this.btnLoadScript.DisplayStyle = ToolStripItemDisplayStyle.Text;
             this.btnLoadScript.Name = "_btnLoadScript";
             this.btnLoadScript.Size = new System.Drawing.Size(77, 22);
-            this.btnLoadScript.Text = "Load Script";
-            this.btnLoadScript.ToolTipText = "Load a script file and run it on all active Multi SSH sessions.";
+            this.btnLoadScript.Text = Language.MultiSshLoadScript;
+            this.btnLoadScript.ToolTipText = Language.MultiSshLoadScriptToolTip;
             this.btnLoadScript.Click += LoadAndRunScript;
             // 
             // btnCurrentPanelOnly
@@ -371,8 +371,8 @@ namespace mRemoteNG.UI.Controls
             this.btnCurrentPanelOnly.DisplayStyle = ToolStripItemDisplayStyle.Text;
             this.btnCurrentPanelOnly.Name = "_btnCurrentPanelOnly";
             this.btnCurrentPanelOnly.Size = new System.Drawing.Size(81, 22);
-            this.btnCurrentPanelOnly.Text = "Current panel";
-            this.btnCurrentPanelOnly.ToolTipText = "Send commands only to tabs in the current panel. Use tab context menu to include or exclude specific tabs.";
+            this.btnCurrentPanelOnly.Text = Language.MultiSshCurrentPanel;
+            this.btnCurrentPanelOnly.ToolTipText = Language.MultiSshCurrentPanelToolTip;
             this.btnCurrentPanelOnly.CheckedChanged += RefreshActiveConnections;
 
             this.Items.AddRange(new ToolStripItem[]
@@ -383,6 +383,16 @@ namespace mRemoteNG.UI.Controls
                 btnCurrentPanelOnly
             });
             this.ResumeLayout(false);
+        }
+
+        public void ApplyLanguage()
+        {
+            lblMultiSsh.Text = Language.MultiSsh;
+            txtMultiSsh.ToolTipText = Language.MultiSshToolTip;
+            btnLoadScript.Text = Language.MultiSshLoadScript;
+            btnLoadScript.ToolTipText = Language.MultiSshLoadScriptToolTip;
+            btnCurrentPanelOnly.Text = Language.MultiSshCurrentPanel;
+            btnCurrentPanelOnly.ToolTipText = Language.MultiSshCurrentPanelToolTip;
         }
 
         #endregion

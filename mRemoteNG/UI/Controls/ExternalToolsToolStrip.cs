@@ -58,6 +58,11 @@ namespace mRemoteNG.UI.Controls
             CMenToolbarShowText.Click += CMenToolbarShowText_Click;
         }
 
+        public void ApplyLanguage()
+        {
+            CMenToolbarShowText.Text = Language.ShowText;
+        }
+
         #region Ext Apps Toolbar
 
         private void CMenToolbarShowText_Click(object sender, EventArgs e)

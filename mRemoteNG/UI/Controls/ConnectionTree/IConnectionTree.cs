@@ -19,6 +19,8 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         void InvokeRebuildAll(bool preserveState);
 
+        void ApplyRootNodeOrder();
+
         void ToggleExpansion(object model);
     }
 }

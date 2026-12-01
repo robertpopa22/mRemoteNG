@@ -3168,4 +3168,187 @@ Loader: {3}</value>
   <data name="LogFileFilter" xml:space="preserve">
     <value>Log file|*.log</value>
   </data>
+  <data name="PinSmartGroupsToTop" xml:space="preserve">
+    <value>Pin Smart Groups to top of connection tree</value>
+  </data>
+  <data name="RecentConnections" xml:space="preserve">
+    <value>Recent Connections</value>
+  </data>
+  <data name="OpenConnectionFileReplaceOrAdd" xml:space="preserve">
+    <value>Replace current connections with this file, or add it alongside existing connections?&#10;&#10;Yes = Replace current connections&#10;No = Add as additional file</value>
+  </data>
+  <data name="ActiveConnections" xml:space="preserve">
+    <value>Active Connections</value>
+  </data>
+  <data name="LoadLayout" xml:space="preserve">
+    <value>Load Layout</value>
+  </data>
+  <data name="LoadLayoutFromFile" xml:space="preserve">
+    <value>Load from file...</value>
+  </data>
+  <data name="LayoutFilesFilter" xml:space="preserve">
+    <value>Layout Files (*.xml)|*.xml|All Files (*.*)|*.*</value>
+  </data>
+  <data name="SaveLayoutMenuItem" xml:space="preserve">
+    <value>Save Layout...</value>
+  </data>
+  <data name="SaveLayoutTitle" xml:space="preserve">
+    <value>Save Layout</value>
+  </data>
+  <data name="SaveLayoutPrompt" xml:space="preserve">
+    <value>Enter a name for the layout:</value>
+  </data>
+  <data name="PresentationMode" xml:space="preserve">
+    <value>Presentation Mode</value>
+  </data>
+  <data name="ConnectionTesterMenuItem" xml:space="preserve">
+    <value>Connection Tester</value>
+  </data>
+  <data name="FindInSessionMenuItem" xml:space="preserve">
+    <value>Find in Session</value>
+  </data>
+  <data name="QuickImportMenuItem" xml:space="preserve">
+    <value>Quick Import</value>
+  </data>
+  <data name="MenuItem_ForkGuide" xml:space="preserve">
+    <value>Fork Features Guide</value>
+  </data>
+  <data name="MenuItem_KeyboardShortcuts" xml:space="preserve">
+    <value>Keyboard Shortcuts...</value>
+  </data>
+  <data name="MenuItem_GenerateDebugBundle" xml:space="preserve">
+    <value>Generate Debug Bundle</value>
+  </data>
+  <data name="MenuItem_SupportGeseidl" xml:space="preserve">
+    <value>Support the Geseidl Association</value>
+  </data>
+  <data name="ConnectWithOptionsDialog" xml:space="preserve">
+    <value>Connect with options...</value>
+  </data>
+  <data name="ConnectWithCredentials" xml:space="preserve">
+    <value>Connect with credentials...</value>
+  </data>
+  <data name="ConnectUsingAlternativeAddress" xml:space="preserve">
+    <value>Connect using alternative hostname/IP</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="NewPlain" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="NewEntity" xml:space="preserve">
+    <value>New Entity</value>
+  </data>
+  <data name="NewRootFolder" xml:space="preserve">
+    <value>New Root Folder</value>
+  </data>
+  <data name="SortByTagAsc" xml:space="preserve">
+    <value>By Tag (A-Z)</value>
+  </data>
+  <data name="SortByTagDesc" xml:space="preserve">
+    <value>By Tag (Z-A)</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="AddToFavorites" xml:space="preserve">
+    <value>Add to Favorites</value>
+  </data>
+  <data name="RemoveFromFavorites" xml:space="preserve">
+    <value>Remove from Favorites</value>
+  </data>
+  <data name="CreateLink" xml:space="preserve">
+    <value>Create Link</value>
+  </data>
+  <data name="OpenInBrowser" xml:space="preserve">
+    <value>Open in Browser</value>
+  </data>
+  <data name="ConfigureDynamicSource" xml:space="preserve">
+    <value>Configure Dynamic Source...</value>
+  </data>
+  <data name="RefreshDynamicFolder" xml:space="preserve">
+    <value>Refresh Dynamic Folder</value>
+  </data>
+  <data name="ImportFromTextList" xml:space="preserve">
+    <value>Import from &amp;Text List...</value>
+  </data>
+  <data name="ImportFromRdm" xml:space="preserve">
+    <value>Import from &amp;Remote Desktop Manager...</value>
+  </data>
+  <data name="ImportFromPutty" xml:space="preserve">
+    <value>Import from &amp;Putty...</value>
+  </data>
+  <data name="ImportFromMtputty" xml:space="preserve">
+    <value>Import from m&amp;TTY...</value>
+  </data>
+  <data name="ImportFromSecureCrt" xml:space="preserve">
+    <value>Import from &amp;SecureCRT...</value>
+  </data>
+  <data name="ImportFromGuacamole" xml:space="preserve">
+    <value>Import from &amp;Guacamole...</value>
+  </data>
+  <data name="MultiSshLoadScript" xml:space="preserve">
+    <value>Load Script</value>
+  </data>
+  <data name="MultiSshLoadScriptToolTip" xml:space="preserve">
+    <value>Load a script file and run it on all active Multi SSH sessions.</value>
+  </data>
+  <data name="MultiSshCurrentPanel" xml:space="preserve">
+    <value>Current panel</value>
+  </data>
+  <data name="MultiSshCurrentPanelToolTip" xml:space="preserve">
+    <value>Send commands only to tabs in the current panel. Use tab context menu to include or exclude specific tabs.</value>
+  </data>
+  <data name="MultiSshIncludeTab" xml:space="preserve">
+    <value>Include in Multi SSH</value>
+  </data>
+  <data name="MultiSshExcludeTab" xml:space="preserve">
+    <value>Exclude from Multi SSH</value>
+  </data>
+  <data name="ScreenshotManagerMenuItem" xml:space="preserve">
+    <value>Screenshot Manager...</value>
+  </data>
+  <data name="TileConnections" xml:space="preserve">
+    <value>Tile Connections</value>
+  </data>
+  <data name="TileHorizontally" xml:space="preserve">
+    <value>Tile Horizontally</value>
+  </data>
+  <data name="TileVertically" xml:space="preserve">
+    <value>Tile Vertically</value>
+  </data>
+  <data name="CollapseToTabs" xml:space="preserve">
+    <value>Collapse to Tabs</value>
+  </data>
+  <data name="SmartGroups" xml:space="preserve">
+    <value>Smart Groups</value>
+  </data>
+  <data name="SmartGroupConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="SmartGroupRecent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="SyncOn" xml:space="preserve">
+    <value>Sync on</value>
+  </data>
+  <data name="SyncedAt" xml:space="preserve">
+    <value>Synced {0}</value>
+  </data>
+  <data name="SyncOnToolTip" xml:space="preserve">
+    <value>Connection file sync is active. Watching for external changes.</value>
+  </data>
+  <data name="SyncedAtToolTip" xml:space="preserve">
+    <value>Connection file sync is active. Last external update: {0}</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Presets</value>
+  </data>
+  <data name="ResetProperty" xml:space="preserve">
+    <value>&amp;Reset</value>
+  </data>
+  <data name="FilterMessages" xml:space="preserve">
+    <value>Filter messages</value>
+  </data>
 </root>

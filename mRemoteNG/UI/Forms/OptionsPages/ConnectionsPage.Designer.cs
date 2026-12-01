@@ -62,6 +62,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkDisableTreeDragAndDrop = new MrngCheckBox();
             chkShowHostStatus = new MrngCheckBox();
             chkRequireIcmpEchoForHostStatus = new MrngCheckBox();
+            chkPinSmartGroupsToTop = new MrngCheckBox();
             pnlOptions = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)numRDPConTimeout).BeginInit();
@@ -176,7 +177,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnExit);
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnNever);
             pnlConfirmCloseConnection.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 343);
+            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 366);
             pnlConfirmCloseConnection.Name = "pnlConfirmCloseConnection";
             pnlConfirmCloseConnection.Size = new System.Drawing.Size(610, 133);
             pnlConfirmCloseConnection.TabIndex = 6;
@@ -274,7 +275,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel2.Controls.Add(lblRDPConTimeout, 0, 1);
             tableLayoutPanel2.Controls.Add(numRDPConTimeout, 1, 1);
             tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
-            tableLayoutPanel2.Location = new System.Drawing.Point(0, 264);
+            tableLayoutPanel2.Location = new System.Drawing.Point(0, 287);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
             tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
@@ -403,11 +404,24 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkSlowClickRename.Text = "Rename items using slow double-click (Explorer style)";
             chkSlowClickRename.UseVisualStyleBackColor = true;
             //
+            // chkPinSmartGroupsToTop
+            //
+            chkPinSmartGroupsToTop._mice = MrngCheckBox.MouseState.OUT;
+            chkPinSmartGroupsToTop.AutoSize = true;
+            chkPinSmartGroupsToTop.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            chkPinSmartGroupsToTop.Location = new System.Drawing.Point(6, 349);
+            chkPinSmartGroupsToTop.Name = "chkPinSmartGroupsToTop";
+            chkPinSmartGroupsToTop.Size = new System.Drawing.Size(290, 17);
+            chkPinSmartGroupsToTop.TabIndex = 19;
+            chkPinSmartGroupsToTop.Text = "Pin Smart Groups to top of connection tree";
+            chkPinSmartGroupsToTop.UseVisualStyleBackColor = true;
+            //
             // pnlOptions
             // 
             pnlOptions.Controls.Add(chkSingleClickOnConnectionOpensIt);
             pnlOptions.Controls.Add(chkDoNotTrimUsername);
             pnlOptions.Controls.Add(chkSlowClickRename);
+            pnlOptions.Controls.Add(chkPinSmartGroupsToTop);
             pnlOptions.Controls.Add(chkWatchConnectionFile);
             pnlOptions.Controls.Add(chkDoubleClickOpensNewConnection);
             pnlOptions.Controls.Add(chkShowHostStatus);
@@ -423,7 +437,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             pnlOptions.Dock = System.Windows.Forms.DockStyle.Top;
             pnlOptions.Location = new System.Drawing.Point(0, 30);
             pnlOptions.Name = "pnlOptions";
-            pnlOptions.Size = new System.Drawing.Size(610, 349);
+            pnlOptions.Size = new System.Drawing.Size(610, 372);
             pnlOptions.TabIndex = 12;
             // 
             // lblRegistrySettingsUsedInfo
@@ -448,7 +462,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Controls.Add(pnlOptions);
             Controls.Add(lblRegistrySettingsUsedInfo);
             Name = "ConnectionsPage";
-            Size = new System.Drawing.Size(610, 513);
+            Size = new System.Drawing.Size(610, 536);
             ((System.ComponentModel.ISupportInitialize)numRDPConTimeout).EndInit();
             ((System.ComponentModel.ISupportInitialize)numRdpReconnectionCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)numAutoSave).EndInit();
@@ -488,6 +502,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private MrngCheckBox chkDisableTreeDragAndDrop;
         private MrngCheckBox chkShowHostStatus;
         private MrngCheckBox chkRequireIcmpEchoForHostStatus;
+        private MrngCheckBox chkPinSmartGroupsToTop;
         internal System.Windows.Forms.Panel pnlOptions;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
     }

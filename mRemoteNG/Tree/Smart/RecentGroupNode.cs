@@ -5,6 +5,7 @@ using System.Runtime.Versioning;
 using mRemoteNG.App;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
+using mRemoteNG.Resources.Language;
 using mRemoteNG.Tree;
 
 namespace mRemoteNG.Tree.Smart
@@ -14,7 +15,7 @@ namespace mRemoteNG.Tree.Smart
     {
         public RecentGroupNode()
         {
-            Name = "Recent";
+            Name = Language.SmartGroupRecent;
             IsExpanded = true;
         }
 

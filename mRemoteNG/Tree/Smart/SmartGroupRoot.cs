@@ -11,7 +11,7 @@ namespace mRemoteNG.Tree.Smart
     {
         public SmartGroupRoot()
         {
-            Name = "Smart Groups";
+            Name = Language.SmartGroups;
             IsExpanded = true;
             // Ensure this node is not saved to XML by default serializers
             // Serializers usually check for RootNodeInfo or iterate specific roots.
