@@ -80,6 +80,12 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         File.WriteAllLines(Path.Combine(directory, "observations.txt"), observations);
 
         Assert.That(MenuNames(), Is.SupersetOf(FrenchMenus), "switching the theme turned the menu captions back to English");
+        using (Bitmap after = Capture.Element(MainWindow).Bitmap)
+        {
+            // #259: the auto-hide strip at the bottom left belongs to the dock panel; on the light theme it must not stay dark.
+            Color strip = after.GetPixel(60, after.Height - 26);
+            Assert.That(strip.GetBrightness(), Is.GreaterThan(0.5f), $"the dock panel kept the dark theme: {strip}");
+        }
         AssertNoCrash("after switching the theme");
     }
 

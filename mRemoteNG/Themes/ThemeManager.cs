@@ -33,6 +33,7 @@ namespace mRemoteNG.Themes
         private bool _highContrastActive;
         private Hashtable themes = null!;
         private bool _themeActive;
+        private bool _applyingColorMode;
         private static ThemeManager? themeInstance;
         private readonly string themePath = App.Info.SettingsFileInfo.ThemeFolder;
 
@@ -52,6 +53,9 @@ namespace mRemoteNG.Themes
 
         private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
         {
+            // Application.SetColorMode pumps messages until its own Color notification is handled.
+            if (_applyingColorMode) return;
+
             if (e.Category == UserPreferenceCategory.Accessibility || e.Category == UserPreferenceCategory.Color)
             {
                 bool newState = SystemInformation.HighContrast;
@@ -338,6 +342,17 @@ namespace mRemoteNG.Themes
                 return;
             }
 
+            // #259: the colour mode goes first, so listeners read the new SystemColors.
+            _applyingColorMode = true;
+            try
+            {
+                WindowTitleBar.ApplyToOpenForms(OsAppTheme.CaptionIsDark(ActiveTheme));
+            }
+            finally
+            {
+                _applyingColorMode = false;
+            }
+
             try
             {
                 ThemeChangedEvent?.Invoke();
@@ -347,8 +362,6 @@ namespace mRemoteNG.Themes
                 // Ensure we don't crash the whole app if one listener fails
                 Debug.WriteLine($"Error in ThemeChangedEvent: {ex.Message}");
             }
-
-            WindowTitleBar.ApplyToOpenForms(OsAppTheme.CaptionIsDark(ActiveTheme));
         }
 
         #endregion

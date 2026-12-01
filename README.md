@@ -312,7 +312,7 @@ triaged and classified:
 - **duplicate** — merged with another issue tracking the same root cause
 
 **The fork's own inbox (checked 2026-11-27).** Since the fork started accepting reports directly,
-**118 issues have been opened by external reporters and 115 are closed**; 3 issues are open,
+**120 issues have been opened by external reporters and 115 are closed**; 5 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 
@@ -577,7 +577,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,185 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 30 November 2026.
+**4,187 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 

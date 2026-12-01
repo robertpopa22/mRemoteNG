@@ -8903,7 +8903,7 @@ namespace mRemoteNG.Resources.Language {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Theme changes are applied live. Docked window frames and some buttons keep their previous colors until a restart..
+        ///   Looks up a localized string similar to Theme changes are applied live. Switching to or from High Contrast takes effect after a restart..
         /// </summary>
         internal static string ThemeChangesAppliedLive {
             get {

@@ -3163,7 +3163,7 @@ Loader: {3}</value>
     <value>This theme has no editable colors. Choose an NG theme to customize the palette.</value>
   </data>
   <data name="ThemeChangesAppliedLive" xml:space="preserve">
-    <value>Theme changes are applied live. Docked window frames and some buttons keep their previous colors until a restart.</value>
+    <value>Theme changes are applied live. Switching to or from High Contrast takes effect after a restart.</value>
   </data>
   <data name="LogFileFilter" xml:space="preserve">
     <value>Log file|*.log</value>

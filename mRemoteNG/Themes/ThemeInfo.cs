@@ -173,6 +173,7 @@ namespace mRemoteNG.Themes
             if (_theme == null) return;
             _theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
             _theme.Extender.FloatWindowFactory = new MremoteFloatWindowFactory();
+            _theme.Extender.DockPaneSplitterControlFactory = new MremoteDockPaneSplitterControlFactory();
         }
     }
 }

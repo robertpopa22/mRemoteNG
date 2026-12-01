@@ -13,6 +13,7 @@ namespace mRemoteNG.UI.Controls
     public class MrngButton : Button
     {
         private ThemeManager? _themeManager;
+        private FlatStyle? _unthemedFlatStyle;
 
         public override Size GetPreferredSize(Size proposedSize) => ThemeManager.getInstance().ActiveAndExtended
             ? WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), 0)
@@ -30,7 +31,38 @@ namespace mRemoteNG.UI.Controls
 
         public MrngButton()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            MouseEnter += (sender, args) =>
+            {
+                _mice = MouseState.HOVER;
+                Invalidate();
+            };
+            MouseLeave += (sender, args) =>
+            {
+                _mice = MouseState.OUT;
+                Invalidate();
+            };
+            MouseDown += (sender, args) =>
+            {
+                if (args.Button == MouseButtons.Left)
+                {
+                    _mice = MouseState.DOWN;
+                    Invalidate();
+                }
+            };
+            MouseUp += (sender, args) =>
+            {
+                _mice = MouseState.OUT;
+
+                Invalidate();
+            };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
         }
 
 #pragma warning disable CA1707 // Designer-generated code uses this name; renaming would break .Designer.cs files
@@ -43,36 +75,26 @@ namespace mRemoteNG.UI.Controls
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
-            _themeManager = ThemeManager.getInstance();
-            if (_themeManager.ThemingActive)
-            {
-                _mice = MouseState.OUT;
-                MouseEnter += (sender, args) =>
-                {
-                    _mice = MouseState.HOVER;
-                    Invalidate();
-                };
-                MouseLeave += (sender, args) =>
-                {
-                    _mice = MouseState.OUT;
-                    Invalidate();
-                };
-                MouseDown += (sender, args) =>
-                {
-                    if (args.Button == MouseButtons.Left)
-                    {
-                        _mice = MouseState.DOWN;
-                        Invalidate();
-                    }
-                };
-                MouseUp += (sender, args) =>
-                {
-                    _mice = MouseState.OUT;
+            ApplyTheme();
+        }
 
-                    Invalidate();
-                };
-                Invalidate();
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
+            _themeManager = ThemeManager.getInstance();
+            // #259: in dark mode .NET paints a Standard button natively and keeps doing so after
+            // the app leaves dark mode, so a themed button stays Flat to keep OnPaint in charge.
+            if (_themeManager.ActiveAndExtended)
+            {
+                _unthemedFlatStyle ??= FlatStyle;
+                FlatStyle = FlatStyle.Flat;
             }
+            else if (_unthemedFlatStyle is { } unthemed)
+            {
+                FlatStyle = unthemed;
+            }
+            _mice = MouseState.OUT;
+            Invalidate();
         }
 
 

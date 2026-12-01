@@ -1472,6 +1472,8 @@ namespace mRemoteNG.UI.Tabs
 
         private void WindowList_Click(object sender, EventArgs e)
         {
+            // #259: the dock panel's theme takes a new renderer on a live theme change.
+            Themes.MremoteNGThemeBase.ApplyToTransientToolStrip(DockPane.DockPanel.Theme, SelectMenu);
             ClearWindowListItems();
             foreach (Tab tab1 in Tabs)
             {

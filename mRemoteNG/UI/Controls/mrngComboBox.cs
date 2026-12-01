@@ -24,24 +24,8 @@ namespace mRemoteNG.UI.Controls
 
         public MrngComboBox()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
-        }
-
-        protected override void OnCreateControl()
-        {
-            base.OnCreateControl();
-            _themeManager = ThemeManager.getInstance();
-            if (_themeManager is not { ActiveAndExtended: true }) return;
-            var activePalette = _themeManager!.ActiveTheme.ExtendedPalette;
-            if (activePalette is null) return;
-            BackColor = activePalette.getColor("ComboBox_Background");
-            ForeColor = activePalette.getColor("ComboBox_Foreground");
-            DrawMode = DrawMode.OwnerDrawFixed;
-            FitItemHeight();
-            SetStyle(ControlStyles.OptimizedDoubleBuffer |
-                     ControlStyles.UserPaint, true);
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
             DrawItem += NG_DrawItem;
-            _mice = MouseState.OUT;
             MouseEnter += (sender, args) =>
             {
                 _mice = MouseState.HOVER;
@@ -64,6 +48,43 @@ namespace mRemoteNG.UI.Controls
 
                 Invalidate();
             };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
+        }
+
+        protected override void OnCreateControl()
+        {
+            base.OnCreateControl();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
+            _themeManager = ThemeManager.getInstance();
+            _mice = MouseState.OUT;
+            if (_themeManager is not { ActiveAndExtended: true } ||
+                _themeManager.ActiveTheme.ExtendedPalette is not { } activePalette)
+            {
+                // #259: leaving a theme must not keep its colours or owner drawing.
+                ResetBackColor();
+                ResetForeColor();
+                DrawMode = DrawMode.Normal;
+                SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, false);
+                Invalidate();
+                return;
+            }
+            BackColor = activePalette.getColor("ComboBox_Background");
+            ForeColor = activePalette.getColor("ComboBox_Foreground");
+            DrawMode = DrawMode.OwnerDrawFixed;
+            FitItemHeight();
+            SetStyle(ControlStyles.OptimizedDoubleBuffer |
+                     ControlStyles.UserPaint, true);
             Invalidate();
         }
 

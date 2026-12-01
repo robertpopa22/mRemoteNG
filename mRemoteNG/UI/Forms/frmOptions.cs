@@ -52,6 +52,8 @@ namespace mRemoteNG.UI.Forms
                 InitOptionsPagesToListView();
             lstOptionPages.FontChanged += (_, _) => FitPageNavigation();
             SizeChanged += (_, _) => FitPageNavigation();
+            ApplyTheme();
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
             using (new OptionsLoadSpan(OptionsLoadStage.FormFit))
                 FitPageNavigation();
         }
@@ -218,6 +220,7 @@ namespace mRemoteNG.UI.Forms
         {
             if (disposing)
             {
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
                 // Dispose all built option pages to prevent resource leaks (GDI handles, etc.)
                 // Inactive pages are not in the Controls collection and would otherwise leak.
                 _lifecycle.DisposeAll();
@@ -228,6 +231,24 @@ namespace mRemoteNG.UI.Forms
                 }
             }
             base.Dispose(disposing);
+        }
+
+        // #259: this form is hosted with TopLevel = false, so it does not inherit the window's
+        // themed BackColor and its button bar kept the system colour of the previous colour mode.
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
+            ThemeManager themeManager = ThemeManager.getInstance();
+            if (themeManager.ActiveAndExtended && themeManager.ActiveTheme.ExtendedPalette is { } palette)
+            {
+                BackColor = pnlBottom.BackColor = palette.getColor("Dialog_Background");
+                ForeColor = pnlBottom.ForeColor = palette.getColor("Dialog_Foreground");
+                return;
+            }
+            ResetBackColor();
+            ResetForeColor();
+            pnlBottom.ResetBackColor();
+            pnlBottom.ResetForeColor();
         }
 
         private void FrmOptions_Load(object sender, EventArgs e)

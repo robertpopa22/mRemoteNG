@@ -669,12 +669,13 @@ namespace mRemoteNG.UI.Forms
         {
             if (!_themeManager.ThemingActive)
             {
-                pnlDock.Theme = _themeManager.DefaultTheme.Theme;
+                MremoteNGThemeBase.ApplyToDockPanel(pnlDock, _themeManager.DefaultTheme.Theme);
                 if (pnlDock.Theme?.Measures != null)
                 {
                     pnlDock.Theme.Measures.SplitterSize = Properties.OptionsTabsPanelsPage.Default.SplitterSize;
                     pnlDock.Theme.Measures.DockPadding = Properties.OptionsTabsPanelsPage.Default.DockPadding;
                 }
+                ResetThemeColors();
                 return;
             }
 
@@ -682,7 +683,7 @@ namespace mRemoteNG.UI.Forms
             {
                 // this will always throw when turning themes on from
                 // the options menu.
-                pnlDock.Theme = _themeManager.ActiveTheme.Theme;
+                MremoteNGThemeBase.ApplyToDockPanel(pnlDock, _themeManager.ActiveTheme.Theme);
                 if (pnlDock.Theme?.Measures != null)
                 {
                     pnlDock.Theme.Measures.SplitterSize = Properties.OptionsTabsPanelsPage.Default.SplitterSize;
@@ -705,7 +706,11 @@ namespace mRemoteNG.UI.Forms
                 vsToolStripExtender.SetStyle(_externalToolsToolStrip, _themeManager.ActiveTheme.Version, _themeManager.ActiveTheme.Theme);
                 vsToolStripExtender.SetStyle(_multiSshToolStrip, _themeManager.ActiveTheme.Version, _themeManager.ActiveTheme.Theme);
 
-                if (!_themeManager.ActiveAndExtended) return;
+                if (!_themeManager.ActiveAndExtended)
+                {
+                    ResetThemeColors();
+                    return;
+                }
                 tsContainer.TopToolStripPanel.BackColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("CommandBarMenuDefault_Background") ?? BackColor;
                 BackColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("Dialog_Background") ?? BackColor;
                 ForeColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("Dialog_Foreground") ?? ForeColor;
@@ -714,6 +719,13 @@ namespace mRemoteNG.UI.Forms
             {
                 Runtime.MessageCollector.AddExceptionStackTrace("Error applying theme", ex, MessageClass.WarningMsg);
             }
+        }
+
+        private void ResetThemeColors()
+        {
+            tsContainer.TopToolStripPanel.ResetBackColor();
+            ResetBackColor();
+            ResetForeColor();
         }
 
         private async void FrmMain_Shown(object sender, EventArgs e)
