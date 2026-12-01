@@ -2,17 +2,17 @@
   "number": 232,
   "repo": "robertpopa22/mRemoteNG",
   "title": "Putty window is not embedded",
-  "state": "open",
+  "state": "closed",
   "labels": [
     "bug"
   ],
   "author": "jblion",
   "created_at": "2026-11-12T20:15:43Z",
-  "github_updated_at": "2026-11-17T20:02:47Z",
+  "github_updated_at": "2026-11-23T06:30:26Z",
   "body_snippet": "<!--\nThank you! A few honest words about how this fork works, so you know what to expect:\n\nThis fork uses automated development and verification, and we use mRemoteNG ourselves daily.\nEach reply should name the tests and UI checks actually performed, their limits, and the exact\npublished build to try. Our lab cannot reproduce every network, server, locale or display setup.\nThat means:\n\n  * your report below is the start of the fix,\n  * your retest establishes whether the reported symptom is reso...",
-  "our_status": "testing",
+  "our_status": "released",
   "priority": null,
-  "target_release": null,
+  "target_release": "nightly 20261119 (48955d560)",
   "our_branch": null,
   "our_pr": null,
   "iterations": [
@@ -95,6 +95,36 @@
       "branch": null,
       "release": null,
       "comment_posted": false
+    },
+    {
+      "seq": 9,
+      "date": "2026-11-19",
+      "type": "testing",
+      "description": "Published reviewed response",
+      "pr": null,
+      "branch": null,
+      "release": "nightly 20261119 (48955d560)",
+      "comment_posted": true
+    },
+    {
+      "seq": 10,
+      "date": "2026-11-20",
+      "type": "released",
+      "description": "Reporter confirmed build 3795; repeat-report review complete; closure draft pending",
+      "pr": null,
+      "branch": null,
+      "release": "nightly 20261119 (48955d560)",
+      "comment_posted": false
+    },
+    {
+      "seq": 11,
+      "date": "2026-11-23",
+      "type": "released",
+      "description": "Reporter confirmed PuTTY embedding, Options performance, icon spacing and resize on portable x64 build 3795",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -187,12 +217,39 @@
       "is_ours": false,
       "analyzed": false,
       "action_needed": true
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABokDemQ",
+      "author": "robertpopa22",
+      "date": "2026-11-19T17:42:59Z",
+      "snippet": "Thank you for the full-screen screenshot and for confirming that Options now opens at an acceptable speed. Your screenshot showed the icons in the Options navigation painting over the first letters of their labels. The renderer was drawing those icons wider than the space reserved for them. It now uses the same width in pixels for both drawing and the label offset.\r\n\r\nIn the automated Windows lab at 200% scaling, the first opening showed overlap before the change. After the change, the icons and...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABo25oqQ",
+      "author": "jblion",
+      "date": "2026-11-20T10:12:16Z",
+      "snippet": "Tested with ```mRemoteNG Connection Manager 1.84.0 (Release 3795) x64  dition portable starting.```\nPutty windows correctly embedded\nOptions panel load time is good\nNot icon overlapping on Options panel.\n\nTried resizing the window, everything is in the right place.\n\n```\n2026-11-20T11:04:53.392+01:00 mono_ms=80 pid=21028 app_session=d1a26185a635 [2] INFO  - [Perf] event=process_environment os_major=10 os_minor=0 os_build=26300 os_ubr=9974 os_product=Windows_10_Pro os_display=26H2 os_install=Clien...",
+      "is_ours": false,
+      "analyzed": false,
+      "action_needed": true
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABpsyn4A",
+      "author": "robertpopa22",
+      "date": "2026-11-23T06:30:16Z",
+      "snippet": "fixed\r\n\r\nThank you for checking all four symptoms on your 4K setup with portable x64 build 3795. You saw PuTTY embedded correctly, Options opening at an acceptable speed, navigation icons clear of their labels, and the layout in the right place after resizing. Build 3795 is [nightly 20261119, commit `48955d560`](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly).\r\n\r\nThe automated lab also showed clear labels at 200% scaling on first opening and reopening. We matched the earlier capt...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-11-17T20:02:47Z",
-  "unread_comments": 3,
+  "comments_cursor": "2026-11-23T06:30:26Z",
+  "unread_comments": 4,
   "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-11-19T17:11:31Z",
-  "notes": "Caption width fix f3354a227 shipped in nightly 415fdc4.\n2026-11-19: PuTTY chrome and Options speed confirmed by reporter. Navigation overlap reproduced at 192 DPI and corrected in nightly 77a7e5f26. Lab 2/2 at 192 DPI and 1/1 at 96 DPI. French 4K first-open and separate main-window layout observations still await reporter verification. Reply draft pending publication."
+  "waiting_for_us": false,
+  "last_synced": "2026-11-23T06:30:47Z",
+  "notes": "Caption width fix f3354a227 shipped in nightly 415fdc4.\n2026-11-19: Navigation overlap reproduced at 192 DPI and corrected in 77a7e5f26. Lab 2/2 at 192 DPI and 1/1 at 96 DPI. Retest requested on nightly 48955d560 at https://github.com/robertpopa22/mRemoteNG/issues/232#issuecomment-7017127577.\n2026-11-20: Reporter confirmed PuTTY embedding, acceptable Options opening, no icon overlap and correct layout after resize on portable x64 build 3795. Reporter agrees to closure. Grok Build, Antigravity and Codex reviewed the shipped paths. No blocker was found for the four confirmed symptoms. Codex noted that the separate cold main-window layout was not named in the final comment; the reporter explicitly agreed to closure and reported correct placement after resizing. Mixed-DPI transitions remain outside the confirmation. Closing reply prepared."
 }

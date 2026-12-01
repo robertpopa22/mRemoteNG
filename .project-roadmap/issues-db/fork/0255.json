@@ -1,0 +1,77 @@
+{
+  "number": 255,
+  "repo": "robertpopa22/mRemoteNG",
+  "title": "Client don't starts sometimes",
+  "state": "open",
+  "labels": [
+    "bug"
+  ],
+  "author": "xPortu",
+  "created_at": "2026-11-20T08:10:48Z",
+  "github_updated_at": "2026-11-26T16:53:36Z",
+  "body_snippet": "Sometimes, when I open the mremoteNG client, it fails to launch.\n\nThe mRemote banner appears and then disappears, and the program doesn't open. This happens to me constantly and is only resolved after a while or by restarting the computer; sometimes even that doesn't work.\n\nI'm testing with release 1.84 and also with today's latest nightly build.\n\nLog attached:\n\n2026-11-20T09:06:44.182+01:00 mono_ms=69 pid=67440 app_session=9e042716699a [2] INFO  - [Perf] event=process_start version=1.84.0.3716 ...",
+  "our_status": "needs_info",
+  "priority": null,
+  "target_release": null,
+  "our_branch": null,
+  "our_pr": null,
+  "iterations": [
+    {
+      "seq": 1,
+      "date": "2026-11-20",
+      "type": "needs_info",
+      "description": "Status changed to needs_info",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
+    },
+    {
+      "seq": 2,
+      "date": "2026-11-26",
+      "type": "needs_info",
+      "description": "Requested the process_start line and first exception lines (or last log line) from a failed launch on published nightly x64 build 3805",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": true
+    },
+    {
+      "seq": 3,
+      "date": "2026-11-30",
+      "type": "needs_info",
+      "description": "Status changed to needs_info",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-01",
+      "type": "needs_info",
+      "description": "Status changed to needs_info",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "IC_kwDORKxwDc8AAAABrQw_5g",
+      "author": "robertpopa22",
+      "date": "2026-11-26T16:53:35Z",
+      "snippet": "Thank you for describing what happens after the splash screen and for including the two exception lines. The excerpt identifies stable build 3716. In that launch, Windows Forms failed while creating a combo-box window, and the app then failed again while trying to report the original error. The excerpt does not identify which combo box failed or why.\r\n\r\nIn three automated launches of build 3795, the main window opened. Those runs used a clean Windows lab setup. If startup fails again on [the 26 ...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
+    }
+  ],
+  "comments_cursor": "2026-11-26T16:53:36Z",
+  "unread_comments": 0,
+  "needs_action": false,
+  "waiting_for_us": false,
+  "last_synced": "2026-12-01T07:44:57Z",
+  "notes": "2026-11-30: 9801ce1cc fixes the secondary crash: both exception handlers read FrmMain.Default while it was still inside its Lazy factory, re-entering it (InvalidOperationException, fatal). Handlers now show the crash dialog ownerless when FrmMain does not exist yet; Shutdown.Quit is guarded; exception log adds native_error for Win32Exception. Grok Build and Antigravity independently derived the same re-entry; both identify the Quick Connect combo as the only ComboBox built before FrmMain finishes (structural, not in log). ComboBox CreateWindowEx failure cause still unknown (desktop heap/quota hypothesis unproven). Verified: build, 4185/4185 tests, 3/3 lab startup scenarios; the crash path itself was not exercised in the lab. Reply of 2026-11-26 stands; D10 unanswered close due from 2026-12-03."
+}

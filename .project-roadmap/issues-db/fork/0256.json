@@ -1,0 +1,59 @@
+{
+  "number": 256,
+  "repo": "robertpopa22/mRemoteNG",
+  "title": "[Crash] System.ArgumentException: The XML file format is invalid.",
+  "state": "closed",
+  "labels": [
+    "bug",
+    "crash-report",
+    "auto-submitted"
+  ],
+  "author": "robertpopa22",
+  "created_at": "2026-11-23T15:22:21Z",
+  "github_updated_at": "2026-11-26T16:51:29Z",
+  "body_snippet": "## Crash Report\r\n\r\n### Exception\r\n**Type:** `System.ArgumentException`\r\n**Message:** The XML file format is invalid.\r\n\r\n### Stack Trace\r\n```\r\n   at void WeifenLuo.WinFormsUI.Docking.DockPanel+Persistor.LoadFromXml(DockPanel dockPanel, Stream stream, DeserializeDockContent deserializeContent, bool closeStream) x 2\r\n   at void WeifenLuo.WinFormsUI.Docking.DockPanel.LoadFromXml(string fileName, DeserializeDockContent deserializeContent)\r\n   at void mRemoteNG.Config.Settings.DockPanelLayoutLoader.Lo...",
+  "our_status": "released",
+  "priority": null,
+  "target_release": null,
+  "our_branch": null,
+  "our_pr": null,
+  "iterations": [
+    {
+      "seq": 1,
+      "date": "2026-11-25",
+      "type": "needs_info",
+      "description": "Status changed to needs_info",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
+    },
+    {
+      "seq": 2,
+      "date": "2026-11-26",
+      "type": "released",
+      "description": "Published portable x64 build 3805 rejected the non-layout XML in the Windows UI lab and preserved the dock layout byte-for-byte",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "IC_kwDORKxwDc8AAAABrQuJ1Q",
+      "author": "robertpopa22",
+      "date": "2026-11-26T16:51:20Z",
+      "snippet": "fixed\r\n\r\nThis crash report matches #230 on portable x64 build 3716. On the published [nightly build 3805 x64 (`ffc98bc47`)](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly), the automated Windows UI test selected a synthetic XML file with a `Connections` root through View → Load Layout → Load from file. The dialog said it was not a panel layout and that the current layout was kept. After dismissing it, the Connections tree was still in the same place, and the layouts exported befo...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
+    }
+  ],
+  "comments_cursor": "2026-11-26T16:51:29Z",
+  "unread_comments": 0,
+  "needs_action": false,
+  "waiting_for_us": false,
+  "last_synced": "2026-11-26T16:51:46Z",
+  "notes": "Exact duplicate report body of closed #230, from stable portable 3716. Published nightly 48955d560 contains 39259278a and its View menu guard. Five focused checks passed with matching loader, menu and test sources. No post-fix crash evidence. Keep open pending repeat-report review and UI evidence before certification or public closure.\n2026-11-26: Published nightly 3805 x64 (ffc98bc47) refused a synthetic Connections XML through the real View menu in a clean Windows UI lab. The refusal dialog appeared, the Connections tree bounds were unchanged, before and after saved dock XML matched byte-for-byte, and no crash dialog appeared. GitHub closure verified: completed."
+}
