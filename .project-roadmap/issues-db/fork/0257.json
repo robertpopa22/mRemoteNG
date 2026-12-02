@@ -6,11 +6,11 @@
   "labels": [],
   "author": "judaspriest",
   "created_at": "2026-11-27T11:21:33Z",
-  "github_updated_at": "2026-12-01T14:31:31Z",
+  "github_updated_at": "2026-12-02T07:09:53Z",
   "body_snippet": "Hello everybody,\n\nthis is not an issue, it's a feature request :)\n\nI am using v1.84.0 (Release 3716) x64 STABLE on Windows 11 25H2\n\nAs I have about 2500 Connections in my connections file, the folder \"Smart Groups\" --> \"Recent\" is no more visible in my tree view, because the connections are displayed first and the \"Smart Groups\" folder is at the very end.\n\nThe current display sorting in the tree view is the following:\n\n1. Connections from connections file (in my case, about 2500 entries)\n2. Putt...",
-  "our_status": "triaged",
+  "our_status": "testing",
   "priority": "P3-enhancement",
-  "target_release": null,
+  "target_release": "nightly",
   "our_branch": null,
   "our_pr": null,
   "iterations": [
@@ -43,6 +43,16 @@
       "branch": null,
       "release": null,
       "comment_posted": false
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-02",
+      "type": "testing",
+      "description": "Published Pin Smart Groups to top option in 2026-12-02 nightly build 3814 (fe7d384 / e3928d9); requested reporter check",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -52,7 +62,7 @@
       "date": "2026-11-27T20:03:34Z",
       "snippet": "Thank you for listing the order you see with about 2,500 connections and for checking the existing options. The current code adds Smart Groups after the existing roots. An opt-in setting to put it first would give you quicker access to Recent while preserving the current order for everyone else.\r\n\r\nWould pinning be enough if the current search filter still applies, or do you need Recent to stay visible even when its entries do not match the search? That would help us decide whether a separate se...",
       "is_ours": true,
-      "analyzed": false,
+      "analyzed": true,
       "action_needed": false
     },
     {
@@ -61,14 +71,23 @@
       "date": "2026-12-01T14:31:31Z",
       "snippet": "Regarding your question\n\n\"Would pinning be enough if the current search filter still applies, or do you need Recent to stay visible even when its entries do not match the search?\"\n\n... I think it's OK if during searching the \"Recent\" folder can be invisible / hidden. When there are no searches (= search bar in tree view is empty), the Smart Group / Recent folder should be pinned to the top.\n\n\nAs I suggested, you can also make this all \"optional\" by providing the settings inside \"Options --> Conn...",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABtV69Iw",
+      "author": "robertpopa22",
+      "date": "2026-12-02T07:09:53Z",
+      "snippet": "Thank you for confirming how search should behave—knowing that hiding `Smart Groups` / `Recent` when nothing inside it matches an active search is fine let us add a single clean option without extra search sub-settings.\r\n\r\nIn [the 2 December x64 nightly, build 3814 (`fe7d384` / `e3928d9`)](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly), **`File -> Options... -> Connections`** now has an opt-in checkbox **`Pin Smart Groups to top of connection tree`** (off by default, keeping the...",
+      "is_ours": true,
+      "analyzed": true,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-01T14:31:31Z",
-  "unread_comments": 1,
-  "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-12-01T17:16:59Z",
+  "comments_cursor": "2026-12-02T07:09:53Z",
+  "unread_comments": 0,
+  "needs_action": false,
+  "waiting_for_us": false,
+  "last_synced": "2026-12-02T07:09:53Z",
   "notes": "2026-12-01: Reporter judaspriest confirmed (2026-12-01T14:31:31Z) that hiding Recent/Smart Groups during search when entries do not match is acceptable, so an opt-in Pin Smart Groups to top of connection tree setting in Options -> Connections with existing filter semantics fulfills the request without extra search sub-options."
 }

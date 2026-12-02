@@ -114,9 +114,11 @@ mRemoteNG ships entirely from GitHub Releases with a deliberately small, predict
 
 **Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257](https://github.com/robertpopa22/mRemoteNG/issues/257)).
 
-**Live theme switching — 1 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; Windows High Contrast still takes effect after a restart. [#259](https://github.com/robertpopa22/mRemoteNG/issues/259)
+**Latest published verification — 2 December 2026.** Nightly x64 build 3814 (`fe7d3842c`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **85.6% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts). The corresponding local run passed **4,192 test executions** and **6/6** isolated Windows lab UI scenarios. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/fe7d3842c1b32d3b8ad4f18bd59f9c4f3914760a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399767) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
-**Latest published verification — 26 November 2026.** Nightly x64 build 3805 (`ffc98bc47`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **86.4% coverage on new code** against the **80%** threshold. The corresponding local coverage run passed **4,183 test executions**. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/ffc98bc4717daf8571e3d0fb456ce6c6eb3f2ff3) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/45813549112) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
+**Live theme switching — 2 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; Windows High Contrast still takes effect after a restart. [#259, closed](https://github.com/robertpopa22/mRemoteNG/issues/259)
+
+**Earlier published verification — 26 November 2026.** Nightly x64 build 3805 (`ffc98bc47`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **86.4% coverage on new code** against the **80%** threshold. The corresponding local coverage run passed **4,183 test executions**. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/ffc98bc4717daf8571e3d0fb456ce6c6eb3f2ff3) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/45813549112) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
 **Panel layout import — 26 November 2026.** On build 3805, an automated Windows UI run imported synthetic XML with a `Connections` root and saw the invalid-layout dialog. The Connections tree stayed in place, and the panel layouts exported before and after were identical. This verified the reported path for the clean test profile and #256 was closed. [Issue and test result](https://github.com/robertpopa22/mRemoteNG/issues/256)
 
@@ -313,8 +315,8 @@ triaged and classified:
 - **wontfix** — classified as out-of-scope (upstream limitation, requires hardware, or not reproducible)
 - **duplicate** — merged with another issue tracking the same root cause
 
-**The fork's own inbox (checked 2026-11-27).** Since the fork started accepting reports directly,
-**120 issues have been opened by external reporters and 115 are closed**; 5 issues are open,
+**The fork's own inbox (checked 2026-12-02).** Since the fork started accepting reports directly,
+**120 issues have been opened by external reporters and 116 are closed**; 4 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 
