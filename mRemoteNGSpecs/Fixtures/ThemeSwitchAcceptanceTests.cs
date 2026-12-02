@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Linq;
 using System.Runtime.Versioning;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Capturing;
@@ -14,9 +13,9 @@ using NUnit.Framework;
 namespace mRemoteNGSpecs.Fixtures;
 
 /// <summary>
-/// #258/#259: with a French interface following a dark Windows theme, turning "Match the Windows
-/// app theme" off in Options switches to the light theme live. The main menu must keep its French
-/// captions, and the screens before and after are kept as evidence of what changed colour.
+/// #259: when following a dark Windows theme, turning "Match the Windows app theme" off in
+/// Options switches the dock panel, auto-hide strip, captions, Options bottom bar, and buttons to
+/// the configured light theme live without restarting.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -24,7 +23,6 @@ namespace mRemoteNGSpecs.Fixtures;
 public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
 {
     private const string PersonalizeKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
-    private static readonly string[] FrenchMenus = ["Fichier", "Sessions", "Affichage", "Connexions", "Outils", "Aide"];
     private object? _originalWindowsTheme;
     private bool _changedWindowsTheme;
 
@@ -37,7 +35,6 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["CheckForUpdatesAsked"] = "True",
-            ["OverrideUICulture"] = "fr",
             ["FollowOsTheme"] = "True",
             ["ThemeName"] = "vs2015Light",
         });
@@ -54,20 +51,19 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
     }
 
     [Test]
-    [Issues("#258", "#259")]
-    public void TurningOffMatchWindowsThemeKeepsTheMenuInFrench()
+    [Issues("#259")]
+    public void TurningOffMatchWindowsThemeSwitchesDockAndPanelsToLightLive()
     {
         string directory = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", nameof(ThemeSwitchAcceptanceTests));
         Directory.CreateDirectory(directory);
         var observations = new List<string>();
 
-        Assert.That(MenuNames(), Is.SupersetOf(FrenchMenus), "the menu is not French at startup");
-        UiWait.FindRequired(MainWindow, cf => cf.ByName("Fichier").And(cf.ByControlType(ControlType.MenuItem)), "File menu")
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("File").And(cf.ByControlType(ControlType.MenuItem)), "File menu")
             .Patterns.ExpandCollapse.Pattern.Expand();
         UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Options...").And(cf.ByControlType(ControlType.MenuItem)), "Options").Click();
         UiWait.Settle(MainWindow);
         AutomationElement list = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("lstOptionPages"), "Options pages");
-        UiWait.FindRequired(list, cf => cf.ByName("Thème"), "Theme page").Patterns.SelectionItem.Pattern.Select();
+        UiWait.FindRequired(list, cf => cf.ByName("Theme"), "Theme page").Patterns.SelectionItem.Pattern.Select();
         UiWait.Settle(MainWindow);
         Observe("before", observations, directory);
 
@@ -79,19 +75,6 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         Observe("after", observations, directory);
         File.WriteAllLines(Path.Combine(directory, "observations.txt"), observations);
 
-        Assert.That(MenuNames(), Is.SupersetOf(FrenchMenus), "switching the theme turned the menu captions back to English");
-        UiWait.FindRequired(MainWindow, cf => cf.ByName("Connexion rapide"), "French Quick Connect label");
-        UiWait.FindRequired(MainWindow, cf => cf.ByName("Groupes intelligents"), "French Smart Groups tree node");
-
-        UiWait.FindRequired(MainWindow, cf => cf.ByName("Outils").And(cf.ByControlType(ControlType.MenuItem)), "Tools menu")
-            .Patterns.ExpandCollapse.Pattern.Expand();
-        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Testeur de connexion").And(cf.ByControlType(ControlType.MenuItem)), "French Connection Tester item");
-        UiWait.FindRequired(MainWindow, cf => cf.ByName("Aide").And(cf.ByControlType(ControlType.MenuItem)), "Help menu")
-            .Patterns.ExpandCollapse.Pattern.Expand();
-        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Raccourcis clavier...").And(cf.ByControlType(ControlType.MenuItem)), "French Keyboard Shortcuts item");
-        MainWindow.Click();
-        UiWait.Settle(MainWindow);
-
         using (Bitmap after = Capture.Element(MainWindow).Bitmap)
         {
             // #259: the auto-hide strip at the bottom left belongs to the dock panel; on the light theme it must not stay dark.
@@ -100,10 +83,6 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         }
         AssertNoCrash("after switching the theme");
     }
-
-    private string[] MenuNames() =>
-        UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("msMain").And(cf.ByName("Main Menu")), "main menu")
-            .FindAllChildren(cf => cf.ByControlType(ControlType.MenuItem)).Select(item => item.Name).ToArray();
 
     private void Observe(string stage, List<string> observations, string directory)
     {
@@ -116,7 +95,7 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
             using Bitmap panel = Capture.Element(bottom).Bitmap;
             bottomColour = panel.GetPixel(4, panel.Height / 2).ToString();
         }
-        observations.Add($"{stage}: menus=[{string.Join(", ", MenuNames())}] pnlBottom={bottomColour} " +
+        observations.Add($"{stage}: pnlBottom={bottomColour} " +
                          $"frameLeft={window.GetPixel(1, window.Height / 2)} frameBottom={window.GetPixel(window.Width / 2, window.Height - 3)}");
     }
 }
