@@ -18,16 +18,21 @@ namespace mRemoteNG.UI.Window
             InitializeComponent();
             PopulateShortcuts();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyThemeHandler;
             ApplyTheme();
         }
 
-        private void ApplyThemeHandler()
+        protected internal override void ApplyTheme()
         {
-            ApplyTheme();
-            if (!_themeManager.ActiveAndExtended) return;
-            _listView.BackColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("List_Background") ?? SystemColors.Window;
-            _listView.ForeColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("List_Foreground") ?? SystemColors.WindowText;
+            base.ApplyTheme();
+            if (_listView == null || IsDisposed || Disposing) return;
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                _listView.BackColor = SystemColors.Window;
+                _listView.ForeColor = SystemColors.WindowText;
+                return;
+            }
+            _listView.BackColor = palette.getColor("List_Background");
+            _listView.ForeColor = palette.getColor("List_Item_Foreground");
         }
 
         private void InitializeComponent()
@@ -101,10 +106,6 @@ namespace mRemoteNG.UI.Window
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                _themeManager.ThemeChanged -= ApplyThemeHandler;
-            }
             base.Dispose(disposing);
         }
     }

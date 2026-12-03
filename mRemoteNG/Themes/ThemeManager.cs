@@ -353,14 +353,20 @@ namespace mRemoteNG.Themes
                 _applyingColorMode = false;
             }
 
-            try
+            if (ThemeChangedEvent is { } handlers)
             {
-                ThemeChangedEvent?.Invoke();
-            }
-            catch (Exception ex)
-            {
-                // Ensure we don't crash the whole app if one listener fails
-                Debug.WriteLine($"Error in ThemeChangedEvent: {ex.Message}");
+                foreach (Delegate listener in handlers.GetInvocationList())
+                {
+                    try
+                    {
+                        ((ThemeChangedEventHandler)listener).Invoke();
+                    }
+                    catch (Exception ex)
+                    {
+                        // Isolate individual listeners so one failure cannot leave remaining UI stale.
+                        Debug.WriteLine($"Error in ThemeChangedEvent ({listener.Method.DeclaringType?.Name}.{listener.Method.Name}): {ex.Message}");
+                    }
+                }
             }
         }
 

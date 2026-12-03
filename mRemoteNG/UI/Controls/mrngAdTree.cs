@@ -30,6 +30,22 @@ namespace mRemoteNG.UI.Controls
 
         public object? SelectedNode { get; internal set; }
 
+        internal void ApplyPalette(System.Drawing.Color? backColor, System.Drawing.Color? foreColor)
+        {
+            if (backColor.HasValue && foreColor.HasValue)
+            {
+                BackColor = tvActiveDirectory.BackColor = backColor.Value;
+                ForeColor = tvActiveDirectory.ForeColor = foreColor.Value;
+            }
+            else
+            {
+                ResetBackColor();
+                ResetForeColor();
+                tvActiveDirectory.ResetBackColor();
+                tvActiveDirectory.ResetForeColor();
+            }
+        }
+
         #endregion Public Methods
 
         #region Private Methods

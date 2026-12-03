@@ -29,7 +29,6 @@ namespace mRemoteNG.UI.Window
             WindowType = WindowType.ExternalApps;
             DockPnl = new DockContent();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
             _currentlySelectedExternalTools = [];
             _currentlySelectedExternalTools.CollectionUpdated += CurrentlySelectedExternalToolsOnCollectionUpdated;
             BrowseButton.Height = FilenameTextBox.Height;
@@ -102,8 +101,10 @@ namespace mRemoteNG.UI.Window
             LaunchToolMenuItem.Text = Language.LaunchExternalTool;
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
+            base.ApplyTheme();
+            if (ToolStrip == null || _themeManager == null || IsDisposed || Disposing) return;
             if (!_themeManager.ThemingActive) return;
             var theme = _themeManager.ActiveTheme.Theme;
             if (theme == null) return;
@@ -278,7 +279,6 @@ namespace mRemoteNG.UI.Window
         {
             SaveToolsListLayout();
             ExternalAppsSaver.Save(Runtime.ExternalToolsService.ExternalTools);
-            _themeManager.ThemeChanged -= ApplyTheme;
             _currentlySelectedExternalTools.CollectionUpdated -= CurrentlySelectedExternalToolsOnCollectionUpdated;
             ResizeEnd -= ExternalTools_ResizeEnd;
         }

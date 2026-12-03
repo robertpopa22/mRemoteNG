@@ -20,17 +20,34 @@ namespace mRemoteNG.UI.Controls
         public MrngNumericUpDown()
         {
             _themeManager = ThemeManager.getInstance();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
         }
 
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
-            if (!_themeManager.ActiveAndExtended) return;
-            var palette = _themeManager.ActiveTheme.ExtendedPalette;
-            if (palette is null) return;
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                ResetBackColor();
+                ResetForeColor();
+                Invalidate();
+                return;
+            }
             ForeColor = palette.getColor("TextBox_Foreground");
-            BackColor = palette.getColor("TextBox_Background");
+            BackColor = palette.getColor(Enabled ? "TextBox_Background" : "TextBox_Disabled_Background");
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
 
             if (Controls.Count > 0)

@@ -43,9 +43,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             PageIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.AppearanceEditor_16x);
             _themeManager = ThemeManager.getInstance();
             CaptureCommittedState();
-            if (!_themeManager.ThemingActive) return;
-            _themeManager.ThemeChanged += ApplyTheme;
-            Disposed += (_, _) => _themeManager.ThemeChanged -= ApplyTheme;
         }
 
         public override string PageName
@@ -69,17 +66,18 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 chkFollowOsTheme.Text = Language.MatchWindowsAppTheme;
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!_themeManager.ThemingActive)
-                return;
             base.ApplyTheme();
+            ThemeManager themeManager = ThemeManager.getInstance();
+            if (!themeManager.ThemingActive)
+                return;
             // Only when the OS theme actually moved the selection: LoadSettings has just selected
             // the active theme and filled its palette, and refilling it here doubled that work.
             if (Properties.OptionsThemePage.Default.FollowOsTheme && cboTheme.Items.Count > 0 &&
-                !ReferenceEquals(cboTheme.SelectedItem, _themeManager.ActiveTheme))
+                !ReferenceEquals(cboTheme.SelectedItem, themeManager.ActiveTheme))
             {
-                cboTheme.SelectedItem = _themeManager.ActiveTheme;
+                cboTheme.SelectedItem = themeManager.ActiveTheme;
                 cboTheme_SelectionChangeCommitted(this, EventArgs.Empty);
             }
         }

@@ -25,7 +25,35 @@ namespace mRemoteNG.UI.Controls
         public MrngCheckBox()
         {
             InitializeComponent();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            MouseEnter += (_, _) =>
+            {
+                _mice = MouseState.HOVER;
+                Invalidate();
+            };
+            MouseLeave += (_, _) =>
+            {
+                _mice = MouseState.OUT;
+                Invalidate();
+            };
+            MouseDown += (_, args) =>
+            {
+                if (args.Button != MouseButtons.Left) return;
+                _mice = MouseState.DOWN;
+                Invalidate();
+            };
+            MouseUp += (_, _) =>
+            {
+                _mice = MouseState.OUT;
+                Invalidate();
+            };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
         }
 
         /// <summary>
@@ -65,32 +93,14 @@ namespace mRemoteNG.UI.Controls
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
             _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ThemingActive) return;
             _mice = MouseState.OUT;
-            MouseEnter += (sender, args) =>
-            {
-                _mice = MouseState.HOVER;
-                Invalidate();
-            };
-            MouseLeave += (sender, args) =>
-            {
-                _mice = MouseState.OUT;
-                Invalidate();
-            };
-            MouseDown += (sender, args) =>
-            {
-                if (args.Button != MouseButtons.Left) return;
-                _mice = MouseState.DOWN;
-                Invalidate();
-            };
-            MouseUp += (sender, args) =>
-            {
-                _mice = MouseState.OUT;
-
-                Invalidate();
-            };
-
             Invalidate();
         }
 

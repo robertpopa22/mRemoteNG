@@ -16,18 +16,37 @@ namespace mRemoteNG.UI.Controls
         public MrngTextBox()
         {
             InitializeComponent();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
         }
 
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
             _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ActiveAndExtended) return;
-            ForeColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("TextBox_Foreground") ?? ForeColor;
-            BackColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor(ReadOnly
-                                                                               ? "TextBox_Disabled_Background"
-                                                                               : "TextBox_Background") ?? BackColor;
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                ResetBackColor();
+                ResetForeColor();
+                Invalidate();
+                return;
+            }
+            ForeColor = palette.getColor("TextBox_Foreground");
+            BackColor = palette.getColor(!Enabled || ReadOnly
+                                             ? "TextBox_Disabled_Background"
+                                             : "TextBox_Background");
             Invalidate();
         }
 

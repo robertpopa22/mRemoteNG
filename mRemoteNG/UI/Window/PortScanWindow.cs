@@ -45,11 +45,6 @@ namespace mRemoteNG.UI.Window
 
         #endregion
 
-        private new void ApplyTheme()
-        {
-            base.ApplyTheme();
-        }
-
         #region Private Fields
 
         private PortScanner? _portScanner;

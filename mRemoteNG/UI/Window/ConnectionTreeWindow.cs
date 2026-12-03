@@ -67,8 +67,6 @@ namespace mRemoteNG.UI.Window
                 Runtime.ConnectionsService.ConnectionsLoaded -= ConnectionsServiceOnConnectionsLoaded;
                 Settings.Default.PropertyChanged -= OnAppSettingsChanged;
                 OptionsConnectionsPage.Default.PropertyChanged -= OnConnectionsPageSettingChanged;
-                if (_themeManager != null)
-                    _themeManager.ThemeChanged -= ApplyTheme;
                 if (_subscribedSyncronizer != null)
                 {
                     _subscribedSyncronizer.ConnectionsReloadedExternally -= OnConnectionsReloadedExternally;
@@ -187,7 +185,6 @@ namespace mRemoteNG.UI.Window
         {
             //work on the theme change
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
             ApplyTheme();
 
             txtSearch.Multiline = true;
@@ -215,9 +212,13 @@ namespace mRemoteNG.UI.Window
             UpdateSyncStatusLabel();
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (_themeManager == null || !_themeManager.ThemingActive)
+            base.ApplyTheme();
+            if (msMain == null || ConnectionTree == null || IsDisposed || Disposing)
+                return;
+            _themeManager = ThemeManager.getInstance();
+            if (!_themeManager.ThemingActive)
                 return;
 
             ThemeInfo activeTheme = _themeManager.ActiveTheme;
@@ -225,12 +226,16 @@ namespace mRemoteNG.UI.Window
             vsToolStripExtender.SetStyle(ConnectionTree.ContextMenuStrip, activeTheme.Version,
                 activeTheme.Theme);
 
-            if (!_themeManager.ActiveAndExtended)
+            if (!_themeManager.ActiveAndExtended || activeTheme.ExtendedPalette is not { } extendedPalette)
+            {
+                searchBoxLayoutPanel.ResetBackColor();
+                searchBoxLayoutPanel.ResetForeColor();
+                txtSearch.ResetBackColor();
+                txtSearch.ResetForeColor();
+                pbSearch.ResetBackColor();
+                pbClearSearch.ResetBackColor();
                 return;
-
-            var extendedPalette = activeTheme.ExtendedPalette;
-            if (extendedPalette == null)
-                return;
+            }
 
             // connection search area
             searchBoxLayoutPanel.BackColor = extendedPalette.getColor("Dialog_Background");

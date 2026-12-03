@@ -116,7 +116,7 @@ mRemoteNG ships entirely from GitHub Releases with a deliberately small, predict
 
 **Latest published verification — 2 December 2026.** Nightly x64 build 3814 (`fe7d3842c`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **85.6% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts). The corresponding local run passed **4,192 test executions** and **6/6** isolated Windows lab UI scenarios. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/fe7d3842c1b32d3b8ad4f18bd59f9c4f3914760a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399767) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
-**Live theme switching — 2 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; Windows High Contrast still takes effect after a restart. [#259, closed](https://github.com/robertpopa22/mRemoteNG/issues/259)
+**Live theme switching — 3 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; a follow-up screenshot on build 3814 caught prebuilt non-`Theme` Options pages and the `Config` `PropertyGrid` scrollbar staying dark after switching to a light theme, now fixed on `main` across all 13 Options pages, existing Win32 control handles, and docked windows (`4,195/4,195` local unit tests and `3/3` isolated Windows lab UI scenarios, awaiting reporter re-test; Windows High Contrast still takes effect after a restart). [#259](https://github.com/robertpopa22/mRemoteNG/issues/259)
 
 **Earlier published verification — 26 November 2026.** Nightly x64 build 3805 (`ffc98bc47`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **86.4% coverage on new code** against the **80%** threshold. The corresponding local coverage run passed **4,183 test executions**. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/ffc98bc4717daf8571e3d0fb456ce6c6eb3f2ff3) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/45813549112) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
@@ -581,7 +581,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,192 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
+**4,195 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 

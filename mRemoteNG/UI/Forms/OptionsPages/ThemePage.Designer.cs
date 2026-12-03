@@ -16,7 +16,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             {
                 if (disposing)
                 {
-                    _themeManager.ThemeChanged -= ApplyTheme;
                     components?.Dispose();
                 }
             }

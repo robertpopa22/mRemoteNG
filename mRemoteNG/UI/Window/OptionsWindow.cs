@@ -48,9 +48,6 @@ namespace mRemoteNG.UI.Window
             if (_isInitialized && _optionsForm != null && !_optionsForm.IsDisposed)
                 return;
 
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
-            Disposed += (_, _) => ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
-
             using (new OptionsLoadSpan(OptionsLoadStage.WindowTheme))
                 ApplyTheme();
             ApplyLanguage();
@@ -76,9 +73,8 @@ namespace mRemoteNG.UI.Window
             }));
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ActiveAndExtended) return;
             base.ApplyTheme();
         }
 

@@ -19,16 +19,45 @@ namespace mRemoteNG.UI.Controls
         public MrngListView()
         {
             InitializeComponent();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+                FormatCell -= NGListView_FormatCell;
+                deco?.BorderPen?.Dispose();
+                deco = null;
+            }
+            base.Dispose(disposing);
         }
 
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
             ThemeManager _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ActiveAndExtended) return;
-            var palette = _themeManager.ActiveTheme.ExtendedPalette;
-            if (palette == null) return;
+            FormatCell -= NGListView_FormatCell;
+            deco?.BorderPen?.Dispose();
+            deco = null;
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                ResetBackColor();
+                ResetForeColor();
+                HeaderUsesThemes = true;
+                HeaderFormatStyle = null;
+                if (Items != null && Items.Count != 0)
+                    BuildList();
+                Invalidate();
+                return;
+            }
             //List back color
             BackColor = palette.getColor("List_Background");
             ForeColor = palette.getColor("List_Item_Foreground");

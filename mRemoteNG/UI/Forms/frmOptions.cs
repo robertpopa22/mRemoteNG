@@ -239,16 +239,21 @@ namespace mRemoteNG.UI.Forms
         {
             if (IsDisposed) return;
             ThemeManager themeManager = ThemeManager.getInstance();
+            bool dark = OsAppTheme.CaptionIsDark(themeManager.ActiveTheme);
             if (themeManager.ActiveAndExtended && themeManager.ActiveTheme.ExtendedPalette is { } palette)
             {
-                BackColor = pnlBottom.BackColor = palette.getColor("Dialog_Background");
-                ForeColor = pnlBottom.ForeColor = palette.getColor("Dialog_Foreground");
+                BackColor = pnlMain.BackColor = pnlBottom.BackColor = palette.getColor("Dialog_Background");
+                ForeColor = pnlMain.ForeColor = pnlBottom.ForeColor = palette.getColor("Dialog_Foreground");
+                WindowTitleBar.ApplyControlWindowTheme(this, dark);
                 return;
             }
             ResetBackColor();
             ResetForeColor();
+            pnlMain.ResetBackColor();
+            pnlMain.ResetForeColor();
             pnlBottom.ResetBackColor();
             pnlBottom.ResetForeColor();
+            WindowTitleBar.ApplyControlWindowTheme(this, false);
         }
 
         private void FrmOptions_Load(object sender, EventArgs e)

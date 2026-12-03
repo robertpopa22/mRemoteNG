@@ -40,13 +40,13 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             labelKdfIterations = new MrngLabel();
             numberBoxKdfIterations = new MrngNumericUpDown();
             btnTestSettings = new MrngButton();
-            lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
+            lblRegistrySettingsUsedInfo = new MrngLabel();
             pnlOptions = new System.Windows.Forms.Panel();
-            groupPasswordGenerator = new System.Windows.Forms.GroupBox();
+            groupPasswordGenerator = new MrngGroupBox();
             pnlPasswordTxtAndBtn = new System.Windows.Forms.TableLayoutPanel();
-            txtPasswdGenerator = new System.Windows.Forms.TextBox();
-            btnPasswdGenerator = new System.Windows.Forms.Button();
-            lblPasswdGenDescription = new System.Windows.Forms.Label();
+            txtPasswdGenerator = new MrngTextBox();
+            btnPasswdGenerator = new MrngButton();
+            lblPasswdGenDescription = new MrngLabel();
             groupAdvancedSecurityOptions.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numberBoxKdfIterations).BeginInit();
@@ -318,12 +318,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private Controls.MrngLabel labelKdfIterations;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private MrngButton btnTestSettings;
-        internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
+        internal MrngLabel lblRegistrySettingsUsedInfo;
         private System.Windows.Forms.Panel pnlOptions;
-        private System.Windows.Forms.GroupBox groupPasswordGenerator;
+        private MrngGroupBox groupPasswordGenerator;
         private System.Windows.Forms.TableLayoutPanel pnlPasswordTxtAndBtn;
-        private System.Windows.Forms.TextBox txtPasswdGenerator;
-        private System.Windows.Forms.Button btnPasswdGenerator;
-        private System.Windows.Forms.Label lblPasswdGenDescription;
+        private MrngTextBox txtPasswdGenerator;
+        private MrngButton btnPasswdGenerator;
+        private MrngLabel lblPasswdGenDescription;
     }
 }

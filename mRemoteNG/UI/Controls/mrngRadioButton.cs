@@ -30,7 +30,36 @@ namespace mRemoteNG.UI.Controls
             _circle = new Rectangle(display.ScaleWidth(1), display.ScaleHeight(1), display.ScaleWidth(12),
                                     display.ScaleHeight(12));
             _textXCoord = display.ScaleWidth(16);
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            MouseEnter += (_, _) =>
+            {
+                _mice = MouseState.HOVER;
+                Invalidate();
+            };
+            MouseLeave += (_, _) =>
+            {
+                _mice = MouseState.OUT;
+                Invalidate();
+            };
+            MouseDown += (_, args) =>
+            {
+                if (args.Button != MouseButtons.Left) return;
+                _mice = MouseState.DOWN;
+                Invalidate();
+            };
+            MouseUp += (_, _) =>
+            {
+                _mice = MouseState.OUT;
+                Invalidate();
+            };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
         }
 
 
@@ -47,34 +76,18 @@ namespace mRemoteNG.UI.Controls
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
-            _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ThemingActive) return;
-            // Allows for Overlaying
-            SetStyle(ControlStyles.SupportsTransparentBackColor, true);
-            BackColor = Color.Transparent;
-            _mice = MouseState.OUT;
-            MouseEnter += (sender, args) =>
-            {
-                _mice = MouseState.HOVER;
-                Invalidate();
-            };
-            MouseLeave += (sender, args) =>
-            {
-                _mice = MouseState.OUT;
-                Invalidate();
-            };
-            MouseDown += (sender, args) =>
-            {
-                if (args.Button != MouseButtons.Left) return;
-                _mice = MouseState.DOWN;
-                Invalidate();
-            };
-            MouseUp += (sender, args) =>
-            {
-                _mice = MouseState.OUT;
+            ApplyTheme();
+        }
 
-                Invalidate();
-            };
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
+            _themeManager = ThemeManager.getInstance();
+            _mice = MouseState.OUT;
+            if (_themeManager.ActiveAndExtended)
+                BackColor = Color.Transparent;
+            else
+                ResetBackColor();
             Invalidate();
         }
 

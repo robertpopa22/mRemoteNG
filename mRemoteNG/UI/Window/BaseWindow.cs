@@ -10,6 +10,20 @@ namespace mRemoteNG.UI.Window
     [SupportedOSPlatform("windows")]
     public class BaseWindow : DockContent
     {
+        public BaseWindow()
+        {
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            }
+            base.Dispose(disposing);
+        }
+
         protected override void OnLoad(System.EventArgs e)
         {
             bool options = this is OptionsWindow;
@@ -101,12 +115,18 @@ namespace mRemoteNG.UI.Window
 
         #endregion
 
-        internal void ApplyTheme()
+        protected internal virtual void ApplyTheme()
         {
+            if (IsDisposed || Disposing) return;
             _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ActiveAndExtended) return;
-            BackColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("Dialog_Background") ?? BackColor;
-            ForeColor = _themeManager.ActiveTheme.ExtendedPalette?.getColor("Dialog_Foreground") ?? ForeColor;
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                ResetBackColor();
+                ResetForeColor();
+                return;
+            }
+            BackColor = palette.getColor("Dialog_Background");
+            ForeColor = palette.getColor("Dialog_Foreground");
         }
 
 

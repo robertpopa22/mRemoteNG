@@ -1,5 +1,7 @@
 ﻿
 
+using mRemoteNG.UI.Controls;
+
 namespace mRemoteNG.UI.Forms.OptionsPages
 {
 
@@ -34,42 +36,42 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private void InitializeComponent()
         {
             tableLayoutPanelBackupFile = new System.Windows.Forms.TableLayoutPanel();
-            lblBackupType = new System.Windows.Forms.Label();
-            lblBackupEnable = new System.Windows.Forms.Label();
-            lblMakeBackup = new System.Windows.Forms.Label();
-            lblConnectionsBackupMaxCount = new System.Windows.Forms.Label();
-            numMaxBackups = new System.Windows.Forms.NumericUpDown();
+            lblBackupType = new MrngLabel();
+            lblBackupEnable = new MrngLabel();
+            lblMakeBackup = new MrngLabel();
+            lblConnectionsBackupMaxCount = new MrngLabel();
+            numMaxBackups = new MrngNumericUpDown();
             pnlBackupEnable = new System.Windows.Forms.Panel();
-            rbBackupEnableEnable = new System.Windows.Forms.RadioButton();
-            rbBackupEnableDisable = new System.Windows.Forms.RadioButton();
+            rbBackupEnableEnable = new MrngRadioButton();
+            rbBackupEnableDisable = new MrngRadioButton();
             pnlBackupType = new System.Windows.Forms.Panel();
-            radioButton2 = new System.Windows.Forms.RadioButton();
-            radioButton1 = new System.Windows.Forms.RadioButton();
-            lblConnectionsBackupPath = new System.Windows.Forms.Label();
-            txtConnectionsBackupPath = new System.Windows.Forms.TextBox();
-            btnBrowsePath = new System.Windows.Forms.Button();
-            lblBackupNameFormat = new System.Windows.Forms.Label();
-            txtBackupNameFormat = new System.Windows.Forms.TextBox();
-            lblBacupPageShowInOptionsMenu = new System.Windows.Forms.Label();
+            radioButton2 = new MrngRadioButton();
+            radioButton1 = new MrngRadioButton();
+            lblConnectionsBackupPath = new MrngLabel();
+            txtConnectionsBackupPath = new MrngTextBox();
+            btnBrowsePath = new MrngButton();
+            lblBackupNameFormat = new MrngLabel();
+            txtBackupNameFormat = new MrngTextBox();
+            lblBacupPageShowInOptionsMenu = new MrngLabel();
             pnlShowForUser = new System.Windows.Forms.Panel();
-            cbBacupPageInOptionMenu = new System.Windows.Forms.CheckBox();
-            lblACL = new System.Windows.Forms.Label();
+            cbBacupPageInOptionMenu = new MrngCheckBox();
+            lblACL = new MrngLabel();
             plBackupEnable = new System.Windows.Forms.Panel();
-            cbBackupEnableACL = new System.Windows.Forms.ComboBox();
+            cbBackupEnableACL = new MrngComboBox();
             plBackupType = new System.Windows.Forms.Panel();
-            cbBackupTypeACL = new System.Windows.Forms.ComboBox();
+            cbBackupTypeACL = new MrngComboBox();
             plBackupFrequency = new System.Windows.Forms.Panel();
-            cbBackupFrequencyACL = new System.Windows.Forms.ComboBox();
+            cbBackupFrequencyACL = new MrngComboBox();
             plBackupNumber = new System.Windows.Forms.Panel();
-            cbBackupNumberACL = new System.Windows.Forms.ComboBox();
+            cbBackupNumberACL = new MrngComboBox();
             plBackupNameFormat = new System.Windows.Forms.Panel();
-            cbBackupNameFormatACL = new System.Windows.Forms.ComboBox();
+            cbBackupNameFormatACL = new MrngComboBox();
             plBackupLocation = new System.Windows.Forms.Panel();
-            cbBackupLocationACL = new System.Windows.Forms.ComboBox();
+            cbBackupLocationACL = new MrngComboBox();
             plMakeBackup = new System.Windows.Forms.Panel();
-            cbMakeBackupOnSave = new System.Windows.Forms.CheckBox();
-            cbMakeBackupOnEdit = new System.Windows.Forms.CheckBox();
-            cbMakeBackupOnExit = new System.Windows.Forms.CheckBox();
+            cbMakeBackupOnSave = new MrngCheckBox();
+            cbMakeBackupOnEdit = new MrngCheckBox();
+            cbMakeBackupOnExit = new MrngCheckBox();
             panel1 = new System.Windows.Forms.Panel();
             tableLayoutPanelBackupFile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numMaxBackups).BeginInit();
@@ -561,31 +563,31 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         }
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelBackupFile;
-        private System.Windows.Forms.TextBox txtConnectionsBackupPath;
-        private System.Windows.Forms.Label lblConnectionsBackupPath;
-        private System.Windows.Forms.Label lblMakeBackup;
-        private System.Windows.Forms.Label lblConnectionsBackupMaxCount;
-        private System.Windows.Forms.Button btnBrowsePath;
-        private System.Windows.Forms.NumericUpDown numMaxBackups;
-        private System.Windows.Forms.Label lblACL;
-        private System.Windows.Forms.Label lblBackupType;
-        private System.Windows.Forms.Label lblBackupEnable;
-        private System.Windows.Forms.ComboBox cbBackupEnableACL;
+        private MrngTextBox txtConnectionsBackupPath;
+        private MrngLabel lblConnectionsBackupPath;
+        private MrngLabel lblMakeBackup;
+        private MrngLabel lblConnectionsBackupMaxCount;
+        private MrngButton btnBrowsePath;
+        private MrngNumericUpDown numMaxBackups;
+        private MrngLabel lblACL;
+        private MrngLabel lblBackupType;
+        private MrngLabel lblBackupEnable;
+        private MrngComboBox cbBackupEnableACL;
         private System.Windows.Forms.Panel pnlBackupEnable;
-        private System.Windows.Forms.RadioButton rbBackupEnableEnable;
-        private System.Windows.Forms.RadioButton rbBackupEnableDisable;
+        private MrngRadioButton rbBackupEnableEnable;
+        private MrngRadioButton rbBackupEnableDisable;
         private System.Windows.Forms.Panel pnlBackupType;
-        private System.Windows.Forms.RadioButton radioButton2;
-        private System.Windows.Forms.RadioButton radioButton1;
-        private System.Windows.Forms.ComboBox cbBackupFrequencyACL;
-        private System.Windows.Forms.ComboBox cbBackupTypeACL;
-        private System.Windows.Forms.ComboBox cbBackupNumberACL;
-        private System.Windows.Forms.ComboBox cbBackupNameFormatACL;
-        private System.Windows.Forms.ComboBox cbBackupLocationACL;
-        private System.Windows.Forms.Label lblBackupNameFormat;
-        private System.Windows.Forms.TextBox txtBackupNameFormat;
-        private System.Windows.Forms.Label lblBacupPageShowInOptionsMenu;
-        private System.Windows.Forms.CheckBox cbBacupPageInOptionMenu;
+        private MrngRadioButton radioButton2;
+        private MrngRadioButton radioButton1;
+        private MrngComboBox cbBackupFrequencyACL;
+        private MrngComboBox cbBackupTypeACL;
+        private MrngComboBox cbBackupNumberACL;
+        private MrngComboBox cbBackupNameFormatACL;
+        private MrngComboBox cbBackupLocationACL;
+        private MrngLabel lblBackupNameFormat;
+        private MrngTextBox txtBackupNameFormat;
+        private MrngLabel lblBacupPageShowInOptionsMenu;
+        private MrngCheckBox cbBacupPageInOptionMenu;
         private System.Windows.Forms.Panel pnlShowForUser;
         private System.Windows.Forms.Panel plBackupEnable;
         private System.Windows.Forms.Panel plBackupType;
@@ -594,9 +596,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.Panel plBackupNameFormat;
         private System.Windows.Forms.Panel plBackupLocation;
         private System.Windows.Forms.Panel plMakeBackup;
-        private System.Windows.Forms.CheckBox cbMakeBackupOnSave;
-        private System.Windows.Forms.CheckBox cbMakeBackupOnEdit;
-        private System.Windows.Forms.CheckBox cbMakeBackupOnExit;
+        private MrngCheckBox cbMakeBackupOnSave;
+        private MrngCheckBox cbMakeBackupOnEdit;
+        private MrngCheckBox cbMakeBackupOnExit;
         private System.Windows.Forms.Panel panel1;
     }
 }

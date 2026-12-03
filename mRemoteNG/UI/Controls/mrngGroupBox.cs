@@ -14,18 +14,27 @@ namespace mRemoteNG.UI.Controls
 
         public MrngGroupBox()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
+        }
 
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            if (IsDisposed) return;
             _themeManager = ThemeManager.getInstance();
-            if (_themeManager.ThemingActive)
-            {
-                Invalidate();
-            }
+            Invalidate();
         }
 
         protected override void OnPaint(PaintEventArgs e)

@@ -24,7 +24,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
     {
         #region Private Fields
         private OptRegistrySqlServerPage pageRegSettingsInstance;
-        private NumericUpDown numSQLReloadInterval;
+        private MrngNumericUpDown numSQLReloadInterval;
         private MrngLabel lblSQLReloadInterval;
         private bool _loadingSettings;
         private bool _schemaFilesLoaded;
@@ -61,7 +61,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblSQLReloadInterval.TextAlign = ContentAlignment.MiddleRight;
             lblSQLReloadInterval.Text = "Reload interval (s):";
 
-            numSQLReloadInterval = new NumericUpDown();
+            numSQLReloadInterval = new MrngNumericUpDown();
             numSQLReloadInterval.Minimum = 5;
             numSQLReloadInterval.Maximum = 3600;
             numSQLReloadInterval.Value = 30;
@@ -71,28 +71,45 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             pnlSQLCon.Controls.Add(numSQLReloadInterval, 1, 6);
         }
 
-        protected override void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
             base.ApplyTheme();
             var tm = Themes.ThemeManager.getInstance();
-            if (!tm.ActiveAndExtended) return;
-            var bg = tm.ActiveTheme.ExtendedPalette?.getColor("Dialog_Background");
-            var fg = tm.ActiveTheme.ExtendedPalette?.getColor("Dialog_Foreground");
-            if (bg == null || fg == null) return;
+            if (!tm.ActiveAndExtended || tm.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                pnlServerBlock.ResetBackColor();
+                pnlServerBlock.ResetForeColor();
+                tabCtrlSQL.ResetForeColor();
+                foreach (System.Windows.Forms.TabPage tp in tabCtrlSQL.TabPages)
+                {
+                    tp.ResetBackColor();
+                    tp.ResetForeColor();
+                }
+                lblSectionName.ResetBackColor();
+                lblSectionName.ResetForeColor();
+                lblRegistrySettingsUsedInfo.ResetBackColor();
+                lstProfiles.ResetBackColor();
+                lstProfiles.ResetForeColor();
+                return;
+            }
+
+            Color bg = palette.getColor("Dialog_Background");
+            Color fg = palette.getColor("Dialog_Foreground");
 
             // Propagate theme to all containers that don't auto-inherit
-            pnlServerBlock.BackColor = bg.Value;
-            pnlServerBlock.ForeColor = fg.Value;
-            tabCtrlSQL.BackColor = bg.Value;
-            tabCtrlSQL.ForeColor = fg.Value;
+            pnlServerBlock.BackColor = bg;
+            pnlServerBlock.ForeColor = fg;
+            tabCtrlSQL.ForeColor = fg;
             foreach (System.Windows.Forms.TabPage tp in tabCtrlSQL.TabPages)
             {
-                tp.BackColor = bg.Value;
-                tp.ForeColor = fg.Value;
+                tp.BackColor = bg;
+                tp.ForeColor = fg;
             }
-            lblSectionName.BackColor = bg.Value;
-            lblSectionName.ForeColor = fg.Value;
-            lblRegistrySettingsUsedInfo.BackColor = bg.Value;
+            lblSectionName.BackColor = bg;
+            lblSectionName.ForeColor = fg;
+            lblRegistrySettingsUsedInfo.BackColor = bg;
+            lstProfiles.BackColor = palette.getColor("List_Background");
+            lstProfiles.ForeColor = palette.getColor("List_Item_Foreground");
         }
 
         public override string PageName

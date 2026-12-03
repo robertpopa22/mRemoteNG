@@ -40,7 +40,6 @@ namespace mRemoteNG.UI.Window
             lblMsgDate.Width = _display.ScaleWidth(lblMsgDate.Width);
             _themeManager = ThemeManager.getInstance();
             ApplyTheme();
-            _themeManager.ThemeChanged += ApplyTheme;
             LayoutVertical();
             FillImageList();
             ApplyLanguage();
@@ -80,10 +79,29 @@ namespace mRemoteNG.UI.Window
 
         #region Private Methods
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!_themeManager.ActiveAndExtended) return;
-            var palette = _themeManager.ActiveTheme.ExtendedPalette!;
+            base.ApplyTheme();
+            if (lvErrorCollector == null || IsDisposed || Disposing) return;
+            ThemeManager themeManager = ThemeManager.getInstance();
+            MremoteNGThemeBase.ApplyToTransientToolStrip(
+                themeManager.ThemingActive ? themeManager.ActiveTheme.Theme : themeManager.DefaultTheme.Theme,
+                tsFilter);
+            MremoteNGThemeBase.ApplyToTransientToolStrip(
+                themeManager.ThemingActive ? themeManager.ActiveTheme.Theme : themeManager.DefaultTheme.Theme,
+                cMenMC);
+            if (!themeManager.ActiveAndExtended || themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                lvErrorCollector.ResetBackColor();
+                lvErrorCollector.ResetForeColor();
+                pnlErrorMsg.ResetBackColor();
+                pnlErrorMsg.ResetForeColor();
+                txtMsgText.ResetBackColor();
+                txtMsgText.ResetForeColor();
+                lblMsgDate.ResetBackColor();
+                lblMsgDate.ResetForeColor();
+                return;
+            }
             lvErrorCollector.BackColor = palette.getColor("TextBox_Background");
             lvErrorCollector.ForeColor = palette.getColor("TextBox_Foreground");
 
@@ -93,6 +111,11 @@ namespace mRemoteNG.UI.Window
             txtMsgText.ForeColor = palette.getColor("TextBox_Foreground");
             lblMsgDate.BackColor = palette.getColor("Dialog_Background");
             lblMsgDate.ForeColor = palette.getColor("Dialog_Foreground");
+
+            if (lvErrorCollector.SelectedItems.Count > 0)
+            {
+                lvErrorCollector_SelectedIndexChanged(lvErrorCollector, EventArgs.Empty);
+            }
         }
 
         private void FillImageList()

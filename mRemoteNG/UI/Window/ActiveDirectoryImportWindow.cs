@@ -31,16 +31,19 @@ namespace mRemoteNG.UI.Window
 
         #region Private Methods
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ThemingActive) return;
             base.ApplyTheme();
+            if (activeDirectoryTree == null || IsDisposed || Disposing) return;
             var themeManager = ThemeManager.getInstance();
-            if (!themeManager.ActiveAndExtended) return;
-            var palette = themeManager.ActiveTheme?.ExtendedPalette;
-            if (palette == null) return;
-            activeDirectoryTree.BackColor = palette.getColor("List_Background");
-            activeDirectoryTree.ForeColor = palette.getColor("List_Item_Foreground");
+            if (!themeManager.ActiveAndExtended || themeManager.ActiveTheme?.ExtendedPalette is not { } palette)
+            {
+                activeDirectoryTree.ApplyPalette(null, null);
+                return;
+            }
+            activeDirectoryTree.ApplyPalette(
+                palette.getColor("List_Background"),
+                palette.getColor("List_Item_Foreground"));
         }
 
         private void BtnImport_Click(object sender, EventArgs e)

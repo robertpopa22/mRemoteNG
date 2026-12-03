@@ -32,6 +32,7 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         _originalWindowsTheme = key.GetValue("AppsUseLightTheme");
         key.SetValue("AppsUseLightTheme", 0, RegistryValueKind.DWord);
         _changedWindowsTheme = true;
+        Deployment.WriteConnectionsFile(new ConnectionsSeeder().AddUnreachable("srv", 1).Build());
         Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["CheckForUpdatesAsked"] = "True",
@@ -58,6 +59,12 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         Directory.CreateDirectory(directory);
         var observations = new List<string>();
 
+        // Select a connection first so ConfigWindow's PropertyGrid creates and shows its vertical scrollbar in dark mode.
+        var tree = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("ConnectionTree"), "connections tree");
+        var srvRow = UiWait.FindRequired(tree, cf => cf.ByName("srv-00").And(cf.ByControlType(ControlType.ListItem)), "seeded connection row");
+        (srvRow.FindFirstChild(cf => cf.ByControlType(ControlType.Text)) ?? srvRow).Click();
+        UiWait.Settle(MainWindow);
+
         UiWait.FindRequired(MainWindow, cf => cf.ByName("File").And(cf.ByControlType(ControlType.MenuItem)), "File menu")
             .Patterns.ExpandCollapse.Pattern.Expand();
         UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Options...").And(cf.ByControlType(ControlType.MenuItem)), "Options").Click();
@@ -73,15 +80,51 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         UiWait.Settle(MainWindow);
         observations.Add($"theme after={UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("cboTheme"), "theme").Patterns.Value.Pattern.Value.Value}");
         Observe("after", observations, directory);
+
+        // Switch across multiple prebuilt Options pages (Appearance, Backup, SQL Server) to verify non-Theme pages switched to light.
+        AutomationElement pnlMain = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("pnlMain"), "Options page host");
+        Color appearanceBg = MeasurePageBackground(list, pnlMain, "Appearance", "after-appearance.png", directory, observations);
+        Color backupBg = MeasurePageBackground(list, pnlMain, "Backup", "after-backup.png", directory, observations);
+        Color sqlBg = MeasurePageBackground(list, pnlMain, "SQL Server", "after-sql.png", directory, observations);
+
+        AutomationElement pGrid = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("_pGrid"), "Config PropertyGrid");
+        Color configScrollBg;
+        using (Bitmap pGridBmp = Capture.Element(pGrid).Bitmap)
+        {
+            pGridBmp.Save(Path.Combine(directory, "after-config-grid.png"));
+            // Sample the vertical scrollbar track near the right edge of the PropertyGrid view area (below the toolbar, above HelpPane).
+            configScrollBg = pGridBmp.GetPixel(pGridBmp.Width - 8, pGridBmp.Height / 2);
+        }
+        observations.Add($"configScrollBg={configScrollBg} brightness={configScrollBg.GetBrightness():F2}");
         File.WriteAllLines(Path.Combine(directory, "observations.txt"), observations);
 
+        Color strip;
         using (Bitmap after = Capture.Element(MainWindow).Bitmap)
         {
-            // #259: the auto-hide strip at the bottom left belongs to the dock panel; on the light theme it must not stay dark.
-            Color strip = after.GetPixel(60, after.Height - 26);
-            Assert.That(strip.GetBrightness(), Is.GreaterThan(0.5f), $"the dock panel kept the dark theme: {strip}");
+            after.Save(Path.Combine(directory, "after-appearance-full.png"));
+            strip = after.GetPixel(60, after.Height - 26);
         }
-        AssertNoCrash("after switching the theme");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(strip.GetBrightness(), Is.GreaterThan(0.5f), $"the dock panel kept the dark theme: {strip}");
+            Assert.That(appearanceBg.GetBrightness(), Is.GreaterThan(0.5f), $"Options Appearance page kept dark background: {appearanceBg}");
+            Assert.That(backupBg.GetBrightness(), Is.GreaterThan(0.5f), $"Options Backup page kept dark background: {backupBg}");
+            Assert.That(sqlBg.GetBrightness(), Is.GreaterThan(0.5f), $"Options SQL Server page kept dark background: {sqlBg}");
+            Assert.That(configScrollBg.GetBrightness(), Is.GreaterThan(0.5f), $"Configuration PropertyGrid scrollbar kept dark theme: {configScrollBg}");
+        });
+        AssertNoCrash("after switching the theme and inspecting Options pages and Config scrollbar");
+    }
+
+    private Color MeasurePageBackground(AutomationElement list, AutomationElement pnlMain, string pageTitle, string fileName, string directory, List<string> observations)
+    {
+        UiWait.FindRequired(list, cf => cf.ByName(pageTitle), $"{pageTitle} page").Patterns.SelectionItem.Pattern.Select();
+        UiWait.Settle(MainWindow);
+        using Bitmap bmp = Capture.Element(pnlMain).Bitmap;
+        bmp.Save(Path.Combine(directory, fileName));
+        Color bg = bmp.GetPixel(bmp.Width / 2, bmp.Height - 20);
+        observations.Add($"{pageTitle}Bg={bg} brightness={bg.GetBrightness():F2}");
+        return bg;
     }
 
     private void Observe(string stage, List<string> observations, string directory)

@@ -356,16 +356,36 @@ namespace mRemoteNG.UI.Window
             _propertyGridContextMenuShowHelpText.Text = Language.ShowHelpText;
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ActiveAndExtended) return;
-            var activeTheme = _themeManager?.ActiveTheme;
-            if (activeTheme?.ExtendedPalette == null) return;
-            _pGrid.BackColor = activeTheme.ExtendedPalette.getColor("TextBox_Background");
-            _pGrid.ForeColor = activeTheme.ExtendedPalette.getColor("TextBox_Foreground");
-            _pGrid.ViewBackColor = activeTheme.ExtendedPalette.getColor("List_Item_Background");
-            _pGrid.ViewForeColor = activeTheme.ExtendedPalette.getColor("List_Item_Foreground");
-            var lineColor = activeTheme.ExtendedPalette.getColor("List_Item_Border");
+            base.ApplyTheme();
+            if (_pGrid == null || IsDisposed || Disposing) return;
+            _themeManager = ThemeManager.getInstance();
+            MremoteNGThemeBase.ApplyToTransientToolStrip(_themeManager.ThemingActive ? _themeManager.ActiveTheme.Theme : _themeManager.DefaultTheme.Theme, PropertyGridContextMenu);
+            MremoteNGThemeBase.ApplyToTransientToolStrip(_themeManager.ThemingActive ? _themeManager.ActiveTheme.Theme : _themeManager.DefaultTheme.Theme, CMenIcons);
+            if (!_themeManager.ActiveAndExtended || _themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                _pGrid.ResetBackColor();
+                _pGrid.ResetForeColor();
+                _pGrid.ViewBackColor = SystemColors.Window;
+                _pGrid.ViewForeColor = SystemColors.WindowText;
+                _pGrid.LineColor = SystemColors.InactiveBorder;
+                _pGrid.CategorySplitterColor = SystemColors.Control;
+                _pGrid.ViewBorderColor = SystemColors.ControlDark;
+                _pGrid.HelpBackColor = SystemColors.Control;
+                _pGrid.HelpForeColor = SystemColors.ControlText;
+                _pGrid.HelpBorderColor = SystemColors.ControlDark;
+                _pGrid.CategoryForeColor = SystemColors.ControlText;
+                _pGrid.CommandsBackColor = SystemColors.Control;
+                _pGrid.CommandsForeColor = SystemColors.ControlText;
+                _pGrid.CommandsBorderColor = SystemColors.ControlDark;
+                return;
+            }
+            _pGrid.BackColor = palette.getColor("TextBox_Background");
+            _pGrid.ForeColor = palette.getColor("TextBox_Foreground");
+            _pGrid.ViewBackColor = palette.getColor("List_Item_Background");
+            _pGrid.ViewForeColor = palette.getColor("List_Item_Foreground");
+            var lineColor = palette.getColor("List_Item_Border");
             // WinForms PropertyGrid.LineColor paints BOTH the inter-row/column grid lines AND the
             // solid fill of the left outline/glyph gutter — a single, inseparable property. #1798
             // forced a distinct fallback (ControlDark, later a faint theme blend) when a theme set
@@ -375,15 +395,19 @@ namespace mRemoteNG.UI.Window
             // a flat, line-free look, matching 1.78.2. Themes that want a visible separator set a
             // distinct List_Item_Border.
             _pGrid.LineColor = lineColor;
-            _pGrid.HelpBackColor = activeTheme.ExtendedPalette.getColor("TextBox_Background");
-            _pGrid.HelpForeColor = activeTheme.ExtendedPalette.getColor("TextBox_Foreground");
-            _pGrid.CategoryForeColor = activeTheme.ExtendedPalette.getColor("List_Header_Foreground");
+            _pGrid.CategorySplitterColor = lineColor;
+            _pGrid.ViewBorderColor = lineColor;
+            _pGrid.HelpBackColor = palette.getColor("TextBox_Background");
+            _pGrid.HelpForeColor = palette.getColor("TextBox_Foreground");
+            _pGrid.HelpBorderColor = lineColor;
+            _pGrid.CategoryForeColor = palette.getColor("List_Header_Foreground");
             _pGrid.CommandsDisabledLinkColor =
-                activeTheme.ExtendedPalette.getColor("List_Item_Disabled_Foreground");
+                palette.getColor("List_Item_Disabled_Foreground");
             _pGrid.CommandsBackColor =
-                activeTheme.ExtendedPalette.getColor("List_Item_Disabled_Background");
+                palette.getColor("List_Item_Disabled_Background");
             _pGrid.CommandsForeColor =
-                activeTheme.ExtendedPalette.getColor("List_Item_Disabled_Foreground");
+                palette.getColor("List_Item_Disabled_Foreground");
+            _pGrid.CommandsBorderColor = lineColor;
         }
 
         private void UpdateTopRow()
@@ -721,8 +745,6 @@ namespace mRemoteNG.UI.Window
         private void Config_Load(object sender, EventArgs e)
         {
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged -= ApplyTheme;
-            _themeManager.ThemeChanged += ApplyTheme;
             ApplyTheme();
             AddToolStripItems();
             _pGrid.HelpVisible = Settings.Default.ShowConfigHelpText;
@@ -865,12 +887,7 @@ namespace mRemoteNG.UI.Window
         {
             if (disposing)
             {
-                if (_themeManager != null)
-                {
-                    _themeManager.ThemeChanged -= ApplyTheme;
-                    _themeManager = null;
-                }
-
+                _themeManager = null;
                 ClearIconMenuItems();
                 _components?.Dispose();
             }

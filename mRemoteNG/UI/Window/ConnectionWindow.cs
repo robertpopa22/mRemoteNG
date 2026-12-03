@@ -1011,13 +1011,12 @@ namespace mRemoteNG.UI.Window
         private void Connection_Load(object sender, EventArgs e)
         {
             ApplyTheme();
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
             ApplyLanguage();
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (IsDisposed || Disposing) return;
+            if (connDock == null || IsDisposed || Disposing) return;
             if (!ThemeManager.getInstance().ThemingActive)
             {
                 MremoteNGThemeBase.ApplyToDockPanel(connDock, ThemeManager.getInstance().DefaultTheme.Theme);
@@ -1051,7 +1050,6 @@ namespace mRemoteNG.UI.Window
         {
             TabPageContextMenuStrip?.Dispose();
             TabPageContextMenuStrip = null;
-            ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
             if (Runtime.WindowList?.Cast<BaseWindow>().Contains(this) == true)
                 Runtime.WindowList.Remove(this);
             TabHelper.Instance.ForgetPanel(this);

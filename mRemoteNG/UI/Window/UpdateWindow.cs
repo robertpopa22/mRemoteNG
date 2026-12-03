@@ -52,9 +52,8 @@ namespace mRemoteNG.UI.Window
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && _themeManager != null)
+            if (disposing)
             {
-                _themeManager.ThemeChanged -= ApplyTheme;
                 _themeManager = null;
             }
 
@@ -63,20 +62,24 @@ namespace mRemoteNG.UI.Window
 
         private async void Update_Load(object sender, EventArgs e)
         {
-            ApplyTheme();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged -= ApplyTheme;
-            _themeManager.ThemeChanged += ApplyTheme;
+            ApplyTheme();
             ApplyLanguage();
         }
 
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ActiveAndExtended) return;
-
             base.ApplyTheme();
-            txtChangeLog.BackColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette?.getColor("Dialog_Background") ?? txtChangeLog.BackColor;
-            txtChangeLog.ForeColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette?.getColor("Dialog_Foreground") ?? txtChangeLog.ForeColor;
+            if (txtChangeLog == null || IsDisposed || Disposing) return;
+            ThemeManager themeManager = ThemeManager.getInstance();
+            if (!themeManager.ActiveAndExtended || themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                txtChangeLog.ResetBackColor();
+                txtChangeLog.ResetForeColor();
+                return;
+            }
+            txtChangeLog.BackColor = palette.getColor("Dialog_Background");
+            txtChangeLog.ForeColor = palette.getColor("Dialog_Foreground");
         }
 
         private void ApplyLanguage()

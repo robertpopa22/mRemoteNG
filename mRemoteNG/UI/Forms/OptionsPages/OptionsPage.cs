@@ -13,7 +13,16 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         protected OptionsPage()
         {
             InitializeComponent();
-            //ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            }
+            base.Dispose(disposing);
         }
 
         #region Public Properties
@@ -67,12 +76,22 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
         #endregion
 
-        protected virtual void ApplyTheme()
+        protected internal virtual void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ActiveAndExtended) return;
-            BackColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette?.getColor("Dialog_Background") ?? BackColor;
-            ForeColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette?.getColor("Dialog_Foreground") ?? ForeColor;
-            Invalidate();
+            if (IsDisposed || Disposing) return;
+            ThemeManager themeManager = ThemeManager.getInstance();
+            if (!themeManager.ActiveAndExtended || themeManager.ActiveTheme.ExtendedPalette is not { } palette)
+            {
+                ResetBackColor();
+                ResetForeColor();
+                WindowTitleBar.ApplyControlWindowTheme(this, false);
+                Invalidate(true);
+                return;
+            }
+            BackColor = palette.getColor("Dialog_Background");
+            ForeColor = palette.getColor("Dialog_Foreground");
+            WindowTitleBar.ApplyControlWindowTheme(this, OsAppTheme.CaptionIsDark(themeManager.ActiveTheme));
+            Invalidate(true);
         }
 
         private void InitializeComponent()
