@@ -8,7 +8,7 @@
   ],
   "author": "jblion",
   "created_at": "2026-11-30T20:27:46Z",
-  "github_updated_at": "2026-12-02T09:15:34Z",
+  "github_updated_at": "2026-12-03T19:35:22Z",
   "body_snippet": "**What happens** (and what you expected instead):\n\nFrench translation is missing in various parts of the application.\n* In all menus\n* In options menus: \n\n\"Démarrer / Quitter\" panel :\n\n<img width=\"1294\" height=\"658\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4dd80575-9aea-419b-af93-b97bf546634c\" />\n\n\"Apparence\" panel :\n\n<img width=\"1604\" height=\"686\" alt=\"image\" src=\"https://github.com/user-attachments/assets/64e86a01-1f8d-4ce4-bdf3-fff84e0234a3\" />\n\n\"Connexions\" panel : \n\n<img ...",
   "our_status": "testing",
   "priority": null,
@@ -35,6 +35,16 @@
       "branch": null,
       "release": "nightly",
       "comment_posted": true
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-03",
+      "type": "testing",
+      "description": "Decoupled FrenchUiLocalizationAcceptanceTests (#258) from ThemeSwitchAcceptanceTests (#259) in commit 9970f40b3; published in nightly build 3816 (46ef2b1).",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -55,12 +65,21 @@
       "is_ours": false,
       "analyzed": false,
       "action_needed": true
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABuHlb5w",
+      "author": "robertpopa22",
+      "date": "2026-12-03T19:35:22Z",
+      "snippet": "You are right—thank you for calling that out. `#258` and `#259` are independent issues, and piggybacking the French menu/toolbar checks onto the `#259` theme-switch test coupled two unrelated scenarios.\r\n\r\nWe split the UI acceptance coverage into two separate fixtures (commit `9970f40b3`):\r\n- `ThemeSwitchAcceptanceTests` (`#259` only, default English UI): tests only switching from the dark Windows theme to the configured light theme.\r\n- `FrenchUiLocalizationAcceptanceTests` (`#258` only, `Overri...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-02T09:15:34Z",
+  "comments_cursor": "2026-12-03T19:35:22Z",
   "unread_comments": 1,
   "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-12-02T09:19:22Z",
+  "waiting_for_us": false,
+  "last_synced": "2026-12-03T19:35:53Z",
   "notes": "2026-12-01: 3272342c6, b87b7c3c3, and 3a4b9f67b translated the 9 Options pages in reporter screenshots and preserved top-level menu bar captions across theme changes. Audit of UI/Menu, ConnectionContextMenu, MultiSshToolStrip, and SmartGroupRoot/ConnectedGroupNode/RecentGroupNode found remaining hardcoded English literals and missing Language.fr.resx entries across File, Sessions, View, Tools, Help menus and tree context menu ('In all menus'). Preparing fix candidate."
 }
