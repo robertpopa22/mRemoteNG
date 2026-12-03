@@ -122,6 +122,19 @@ are removed rather than left to rot; a rule nobody follows teaches that rules ar
 
 Anything in §4 additionally needs the maintainer's explicit agreement, recorded in the decision log.
 
+## 5a. Rule weight and contesting
+
+Rules here serve the project's goals; they are not goals themselves. Each rule carries a weight, and
+that weight rises or falls as the situation changes. Rules are reviewed when a stage closes and
+contested when the case calls for it.
+
+- When following a rule costs more than what it protects, when its reason is gone, or when it blocks
+  the work a second time, contest it with the owner: the situation, the cost, the proposal.
+- Neither blind compliance nor silent bypass. The owner decides; the decision is recorded with its date.
+- Hard limits (law, data protection, security, external or irreversible effects) can be contested but
+  are not bypassed until the owner decides.
+- Each rule gains its reason, weight and contest condition at the charter's next review.
+
 ## 6. Posture toward upstream
 
 We are a fork of a living project, and we intend to keep being able to take its ideas.
