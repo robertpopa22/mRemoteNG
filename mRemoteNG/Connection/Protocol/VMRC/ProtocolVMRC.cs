@@ -52,14 +52,13 @@ namespace mRemoteNG.Connection.Protocol.VMRC
 
                 PathValidator.ValidateExecutablePathOrThrow(vmwareViewPath, nameof(vmwareViewPath));
 
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo = new ProcessStartInfo
                     {
                         FileName = vmwareViewPath,
                         UseShellExecute = false
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
                 foreach (string argument in BuildArguments(serverUrl,
@@ -68,15 +67,14 @@ namespace mRemoteNG.Connection.Protocol.VMRC
                              _connectionInfo.Domain,
                              _connectionInfo.Password))
                 {
-                    _process.StartInfo.ArgumentList.Add(argument);
+                    launchedProcess.StartInfo.ArgumentList.Add(argument);
                 }
 
-                _process.Exited += ProcessExited;
-                _process.Start();
+                launchedProcess.Start();
 
                 try
                 {
-                    _process.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
+                    launchedProcess.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
                 }
                 catch (InvalidOperationException)
                 {
@@ -84,56 +82,44 @@ namespace mRemoteNG.Connection.Protocol.VMRC
                 }
 
                 int timeoutMs = Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000;
-                int processId = _process.Id;
+                int processId = launchedProcess.Id;
 
-                _handle = PollMainWindowHandle(_process, timeoutMs);
-                if (_handle == IntPtr.Zero)
+                IntPtr candidateHandle = PollMainWindowHandle(launchedProcess, timeoutMs);
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowByProcessId(processId, timeoutMs);
+                    candidateHandle = FindWindowByProcess(launchedProcess, timeoutMs);
                 }
 
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowInChildProcesses(processId, timeoutMs);
+                    candidateHandle = FindWindowInChildProcesses(processId, EffectiveChildTimeoutMs(launchedProcess, timeoutMs));
                 }
 
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowInDescendantProcesses(processId, timeoutMs, 4);
+                    candidateHandle = FindWindowInDescendantProcesses(processId, timeoutMs, 4);
                 }
 
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
                         "VMRC: Could not find the Horizon View client window. The connection will close.");
+                    launchedProcess.Dispose();
                     return false;
                 }
 
-                _ = NativeMethods.GetWindowThreadProcessId(_handle, out uint windowPid);
-                if (windowPid != (uint)_process.Id)
+                if (!TryAttachAndTrackWindow(candidateHandle, launchedProcess, out _))
                 {
-                    try
-                    {
-                        Process windowProcess = Process.GetProcessById((int)windowPid);
-                        _process.Exited -= ProcessExited;
-                        _process = windowProcess;
-                        _process.EnableRaisingEvents = true;
-                        _process.Exited += ProcessExited;
-                    }
-                    catch (Exception ex)
-                    {
-                        Runtime.MessageCollector?.AddExceptionMessage("VMRC: Failed to attach process to window owner.", ex);
-                    }
+                    return false;
                 }
 
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
                 NativeMethods.SetFocus(_handle);
 
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, Language.IntAppStuff, true);
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
                                                      string.Format(CultureInfo.InvariantCulture, Language.IntAppHandle, _handle), true);
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
-                                                     string.Format(CultureInfo.InvariantCulture, Language.IntAppTitle, _process.MainWindowTitle), true);
+                                                     string.Format(CultureInfo.InvariantCulture, Language.IntAppTitle, _process?.MainWindowTitle ?? string.Empty), true);
 
                 Resize(this, EventArgs.Empty);
                 base.Connect();

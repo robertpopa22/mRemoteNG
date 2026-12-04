@@ -114,7 +114,7 @@ mRemoteNG ships entirely from GitHub Releases with a deliberately small, predict
 
 **Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257](https://github.com/robertpopa22/mRemoteNG/issues/257)).
 
-**Latest published verification — 2 December 2026.** Nightly x64 build 3814 (`fe7d3842c`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **85.6% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts). The corresponding local run passed **4,192 test executions** and **6/6** isolated Windows lab UI scenarios. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/fe7d3842c1b32d3b8ad4f18bd59f9c4f3914760a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/46828399767) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
+**Latest published verification — 3 December 2026.** Nightly x64 build 3816 (`46ef2b1ef`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **85.6% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts). The corresponding local run passed **4,195 test executions** and **3/3** isolated Windows lab UI scenarios. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/46ef2b1ef559e038f99d72f9e597dcff3926971b) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/47183756609) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/47183756613) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
 **Live theme switching — 3 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; a follow-up screenshot on build 3814 caught prebuilt non-`Theme` Options pages and the `Config` `PropertyGrid` scrollbar staying dark after switching to a light theme, now fixed on `main` across all 13 Options pages, existing Win32 control handles, and docked windows (`4,195/4,195` local unit tests and `3/3` isolated Windows lab UI scenarios, awaiting reporter re-test; Windows High Contrast still takes effect after a restart). [#259](https://github.com/robertpopa22/mRemoteNG/issues/259)
 
@@ -316,7 +316,7 @@ triaged and classified:
 - **duplicate** — merged with another issue tracking the same root cause
 
 **The fork's own inbox (checked 2026-12-02).** Since the fork started accepting reports directly,
-**120 issues have been opened by external reporters and 115 are closed**; 5 issues are open,
+**121 issues have been opened by external reporters and 115 are closed**; 6 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 
@@ -581,7 +581,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,195 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
+**4,200 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 

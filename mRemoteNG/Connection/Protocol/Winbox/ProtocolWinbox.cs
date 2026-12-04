@@ -59,7 +59,7 @@ namespace mRemoteNG.Connection.Protocol.Winbox
                 // Build arguments
                 string arguments = BuildArguments();
 
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo = new ProcessStartInfo
                     {
@@ -69,17 +69,15 @@ namespace mRemoteNG.Connection.Protocol.Winbox
                         CreateNoWindow = false,
                         RedirectStandardOutput = false,
                         RedirectStandardError = false
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
-                _process.Exited += ProcessExited;
-                _process.Start();
+                launchedProcess.Start();
 
                 // Wait for input idle (if applicable)
                 try
                 {
-                    _process.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
+                    launchedProcess.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
                 }
                 catch (InvalidOperationException)
                 {
@@ -87,53 +85,37 @@ namespace mRemoteNG.Connection.Protocol.Winbox
                 }
 
                 int timeoutMs = Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000;
-                int processId = _process.Id;
+                int processId = launchedProcess.Id;
 
                 // Strategy 1: Poll Process.MainWindowHandle
-                _handle = PollMainWindowHandle(_process, timeoutMs);
+                IntPtr candidateHandle = PollMainWindowHandle(launchedProcess, timeoutMs);
 
                 // Strategy 2: EnumWindows to find any visible top-level window owned by the process ID
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowByProcessId(processId, timeoutMs);
+                    candidateHandle = FindWindowByProcess(launchedProcess, timeoutMs);
                 }
 
                 // Strategy 3: Check child processes. WinBox may spawn a child process (e.g. for updates
                 // or when using a single-instance wrapper) and the actual window belongs to the child.
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowInChildProcesses(processId, timeoutMs);
+                    candidateHandle = FindWindowInChildProcesses(processId, EffectiveChildTimeoutMs(launchedProcess, timeoutMs));
                 }
 
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
                         $"Winbox: Could not find a window handle for (PID {processId}). " +
                         "The application may have opened in a separate window or failed to start.");
+                    launchedProcess.Dispose();
                     return false;
                 }
 
-                // If the window's actual owner process differs from the launched process (e.g. single-instance
-                // WinBox forwarded args to an existing instance), track the correct process.
-                _ = NativeMethods.GetWindowThreadProcessId(_handle, out uint windowPid);
-                if (windowPid != (uint)processId)
+                if (!TryAttachAndTrackWindow(candidateHandle, launchedProcess, out _))
                 {
-                    try
-                    {
-                        Process windowProcess = Process.GetProcessById((int)windowPid);
-                        _process.Exited -= ProcessExited;
-                        _process = windowProcess;
-                        _process.EnableRaisingEvents = true;
-                        _process.Exited += ProcessExited;
-                    }
-                    catch (Exception ex)
-                    {
-                        Runtime.MessageCollector?.AddExceptionMessage("Winbox: Failed to attach to window owner process.", ex);
-                    }
+                    return false;
                 }
-
-                // Reparent the window
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
 
                 // Give keyboard focus to the embedded window after re-parenting.
                 // Required to trigger a proper repaint — without this, WinBox renders as a gray window.

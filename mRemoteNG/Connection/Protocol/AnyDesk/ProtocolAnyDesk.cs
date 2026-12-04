@@ -218,7 +218,7 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
             {
                 // Start AnyDesk and pipe the password directly to stdin
                 // This avoids command injection vulnerabilities from using PowerShell
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo = new ProcessStartInfo
                     {
@@ -229,21 +229,19 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
                         RedirectStandardOutput = false,
                         RedirectStandardError = false,
                         RedirectStandardInput = true
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
-                _process.Exited += ProcessExited;
-                _process.Start();
+                launchedProcess.Start();
 
                 // Write the password to stdin and close the stream
                 // AnyDesk expects the password on stdin when --with-password is used
                 try
                 {
-                    if (_process.StandardInput != null)
+                    if (launchedProcess.StandardInput != null)
                     {
-                        _process.StandardInput.WriteLine(_connectionInfo.Password);
-                        _process.StandardInput.Close();
+                        launchedProcess.StandardInput.WriteLine(_connectionInfo.Password);
+                        launchedProcess.StandardInput.Close();
                     }
                 }
                 catch (Exception ex)
@@ -253,7 +251,7 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
                 }
 
                 // Wait for the AnyDesk window to appear
-                if (!WaitForAnydeskWindow())
+                if (!WaitForAnydeskWindow(launchedProcess))
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
                         "AnyDesk window did not appear within the expected time.", true);
@@ -274,22 +272,20 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
         {
             try
             {
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo = new ProcessStartInfo
                     {
                         FileName = anydeskPath,
                         Arguments = arguments,
                         UseShellExecute = false // Changed to false for better security
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
-                _process.Exited += ProcessExited;
-                _process.Start();
+                launchedProcess.Start();
 
                 // Wait for the AnyDesk window to appear
-                if (!WaitForAnydeskWindow())
+                if (!WaitForAnydeskWindow(launchedProcess))
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
                         "AnyDesk window did not appear within the expected time.", true);
@@ -306,74 +302,34 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
             }
         }
 
-        private bool WaitForAnydeskWindow()
+        private bool WaitForAnydeskWindow(Process launchedProcess)
         {
-            // Wait up to 10 seconds for AnyDesk window to appear
-            int maxWaitTime = 10000; // 10 seconds
-            int waitInterval = 100; // 100 ms
-            int elapsedTime = 0;
+            const int maxWaitTimeMs = 10000;
+            int launchedPid = launchedProcess.Id;
 
-            while (elapsedTime < maxWaitTime)
+            IntPtr candidateHandle = PollMainWindowHandle(launchedProcess, 2000);
+            if (candidateHandle == IntPtr.Zero)
             {
-                // Find AnyDesk process by name
-                Process[] anydeskProcesses = Process.GetProcessesByName("AnyDesk");
-                Process? processToKeep = null;
-                try
-                {
-                    foreach (Process anydeskProcess in anydeskProcesses)
-                    {
-                        try
-                        {
-                            anydeskProcess.Refresh();
-
-                            // Try to get the main window handle
-                            if (anydeskProcess.MainWindowHandle != IntPtr.Zero)
-                            {
-                                _handle = anydeskProcess.MainWindowHandle;
-
-                                // Store the actual AnyDesk process for later cleanup
-                                // Dispose the PowerShell process if it's different
-                                if (_process != null && !string.Equals(_process.ProcessName, "AnyDesk", StringComparison.Ordinal))
-                                {
-                                    _process.Exited -= ProcessExited;
-                                    _process = anydeskProcess;
-                                    _process.EnableRaisingEvents = true;
-                                    _process.Exited += ProcessExited;
-                                    processToKeep = anydeskProcess;
-                                }
-
-                                // Try to integrate the window
-                                if (InterfaceControl != null)
-                                {
-                                    NativeMethods.SetParent(_handle, InterfaceControl.Handle);
-                                    Resize(this, EventArgs.Empty);
-                                }
-
-                                return true;
-                            }
-                        }
-                        catch
-                        {
-                            // Ignore errors for individual processes
-                        }
-                    }
-                }
-                finally
-                {
-                    foreach (Process anydeskProcess in anydeskProcesses)
-                    {
-                        if (anydeskProcess != processToKeep)
-                        {
-                            anydeskProcess.Dispose();
-                        }
-                    }
-                }
-
-                Thread.Sleep(waitInterval);
-                elapsedTime += waitInterval;
+                candidateHandle = FindWindowByProcess(launchedProcess, 1000);
+            }
+            if (candidateHandle == IntPtr.Zero)
+            {
+                candidateHandle = FindWindowInDescendantProcesses(launchedPid, maxWaitTimeMs - 3000, maxDepth: 4);
             }
 
-            return false;
+            if (candidateHandle == IntPtr.Zero)
+            {
+                launchedProcess.Dispose();
+                return false;
+            }
+
+            if (!TryAttachAndTrackWindow(candidateHandle, launchedProcess, out _))
+            {
+                return false;
+            }
+
+            Resize(this, EventArgs.Empty);
+            return true;
         }
 
         #endregion

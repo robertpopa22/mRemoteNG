@@ -67,14 +67,14 @@ namespace mRemoteNG.Connection.Protocol
                     return false;
                 }
 
-                ExternalToolArgumentParser argParser = new(_externalTool.ConnectionInfo);
-                string parsedFileName = argParser.ParseArguments(_externalTool.FileName);
+                ExternalToolArgumentParser argParser = new(_externalTool.ConnectionInfo, _externalTool);
+                string parsedFileName = argParser.ParseArguments(_externalTool.FileName, escapeForShell: false);
                 string parsedArguments = argParser.ParseArguments(_externalTool.Arguments);
 
                 // Validate the executable path to prevent command injection
                 PathValidator.ValidateExecutablePathOrThrow(parsedFileName, nameof(_externalTool.FileName));
 
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo =
                     {
@@ -83,91 +83,78 @@ namespace mRemoteNG.Connection.Protocol
                         UseShellExecute = false,
                         FileName = parsedFileName,
                         Arguments = parsedArguments
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
+                if (!string.IsNullOrEmpty(_externalTool.WorkingDir))
+                {
+                    string parsedWorkingDir = argParser.ParseArguments(_externalTool.WorkingDir, escapeForShell: false);
+                    PathValidator.ValidatePathOrThrow(parsedWorkingDir, nameof(_externalTool.WorkingDir));
+                    launchedProcess.StartInfo.WorkingDirectory = parsedWorkingDir;
+                }
 
-                _process.Exited += ProcessExited;
-
-                _process.Start();
+                launchedProcess.Start();
 
                 // WaitForInputIdle throws InvalidOperationException for console-based processes
                 // (cmd.exe, powershell.exe, etc.) that have no message loop.
                 try
                 {
-                    _process.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
+                    launchedProcess.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
                 }
                 catch (InvalidOperationException)
                 {
-                    // Expected for console apps — continue to handle discovery
+                    // Expected for console apps or fast-exiting launchers — continue to handle discovery
                 }
 
                 int timeoutMs = Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000;
-                int processId = _process.Id;
+                int processId = launchedProcess.Id;
 
                 // Strategy 1: Poll Process.MainWindowHandle (works for direct GUI apps like PuTTY, Notepad++)
-                _handle = PollMainWindowHandle(_process, timeoutMs);
+                IntPtr candidateHandle = PollMainWindowHandle(launchedProcess, timeoutMs);
 
                 // Strategy 2: EnumWindows to find any visible top-level window owned by the process ID.
-                // This catches windows that .NET's MainWindowHandle heuristic misses.
-                if (_handle == IntPtr.Zero)
+                // Stops after one pass if the launcher process has already exited.
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowByProcessId(processId, timeoutMs);
+                    candidateHandle = FindWindowByProcess(launchedProcess, timeoutMs);
                 }
 
-                // Strategy 3: Check child processes. Launcher apps (e.g. git-bash.exe) spawn a child
-                // process and exit — the actual window belongs to the child.
-                if (_handle == IntPtr.Zero)
+                // Strategy 3: Check child processes. Launcher apps (e.g. firefox.exe, git-bash.exe) spawn a
+                // child process and exit — the actual window belongs to the child.
+                if (candidateHandle == IntPtr.Zero)
                 {
-                    _handle = FindWindowInChildProcesses(processId, timeoutMs);
+                    candidateHandle = FindWindowInChildProcesses(processId, EffectiveChildTimeoutMs(launchedProcess, timeoutMs));
                 }
 
                 // Strategy 4: Known shell launchers can spawn deeper process trees
                 // (for example wsl.exe -> wslhost.exe -> conhost.exe).
-                if (_handle == IntPtr.Zero && IsCommonShellTool(_externalTool, parsedFileName))
+                if (candidateHandle == IntPtr.Zero && IsCommonShellTool(_externalTool, parsedFileName))
                 {
-                    _handle = FindWindowInDescendantProcesses(processId, timeoutMs, maxDepth: 4);
+                    candidateHandle = FindWindowInDescendantProcesses(processId, timeoutMs, maxDepth: 4);
                 }
 
-                if (_handle == IntPtr.Zero)
+                if (candidateHandle == IntPtr.Zero)
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
                         BuildNoEmbeddableWindowMessage(_externalTool.DisplayName, processId,
                             IsCommonShellTool(_externalTool, parsedFileName)));
 
-                    // Nothing to embed. Leave the tool running in its own window. Clearing the
-                    // process first keeps Close from killing it when this returns false.
-                    _process.Exited -= ProcessExited;
-                    _process.Dispose();
-                    _process = null;
+                    // Nothing to embed. Leave the tool running in its own window without setting _process
+                    // so Close() will not kill it when Connect() returns false.
+                    launchedProcess.Dispose();
                     return false;
                 }
 
+                if (!TryAttachAndTrackWindow(candidateHandle, launchedProcess, out int? adoptedPid))
                 {
-                    _ = NativeMethods.GetWindowThreadProcessId(_handle, out uint windowPid);
-                    if (windowPid != (uint)_process.Id)
-                    {
-                        try
-                        {
-                            Process windowProcess = Process.GetProcessById((int)windowPid);
-
-                            _process.Exited -= ProcessExited;
-                            _process = windowProcess;
-                            _process.EnableRaisingEvents = true;
-                            _process.Exited += ProcessExited;
-
-                            Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
-                                $"IntegratedProgram: Tracking process changed from PID {processId} to PID {windowPid}", true);
-                        }
-                        catch (Exception ex)
-                        {
-                            Runtime.MessageCollector?.AddExceptionMessage("IntegratedProgram: Failed to attach to window owner process.", ex);
-                        }
-                    }
+                    return false;
                 }
 
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
+                if (adoptedPid.HasValue)
+                {
+                    Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
+                        $"IntegratedProgram: Tracking process changed from PID {processId} to PID {adoptedPid.Value}", true);
+                }
 
                 // Give keyboard focus to the embedded window after re-parenting.
                 // Required for Java-based apps (e.g. TigerVNC) where the Java AWT focus model
@@ -179,7 +166,7 @@ namespace mRemoteNG.Connection.Protocol
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
                                                      string.Format(CultureInfo.InvariantCulture, Language.IntAppHandle, _handle), true);
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
-                                                     string.Format(CultureInfo.InvariantCulture, Language.IntAppTitle, _process.MainWindowTitle),
+                                                     string.Format(CultureInfo.InvariantCulture, Language.IntAppTitle, _process?.MainWindowTitle ?? string.Empty),
                                                      true);
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
                                                      string.Format(CultureInfo.InvariantCulture, Language.PanelHandle,

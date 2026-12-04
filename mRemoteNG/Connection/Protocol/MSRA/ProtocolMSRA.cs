@@ -117,23 +117,21 @@ namespace mRemoteNG.Connection.Protocol.MSRA
                 
                 string arguments = $"/offerra \"{hostname}\"";
 
-                _process = new Process
+                Process launchedProcess = new()
                 {
                     StartInfo = new ProcessStartInfo
                     {
                         FileName = msraPath,
                         Arguments = arguments,
                         UseShellExecute = false
-                    },
-                    EnableRaisingEvents = true
+                    }
                 };
 
-                _process.Exited += ProcessExited;
-                _process.Start();
+                launchedProcess.Start();
 
                 try
                 {
-                    _process.WaitForInputIdle(5000); // Wait up to 5 seconds for input idle
+                    launchedProcess.WaitForInputIdle(5000); // Wait up to 5 seconds for input idle
                 }
                 catch
                 {
@@ -141,10 +139,35 @@ namespace mRemoteNG.Connection.Protocol.MSRA
                 }
 
                 // Wait for the MSRA window to appear
-                if (!WaitForMsraWindow())
+                if (!WaitForMsraWindow(launchedProcess))
                 {
-                     // MSRA might take some time or require user interaction if permissions are an issue
-                     // But we report success as the process started
+                    // MSRA might take some time or require user interaction; preserve standalone launch
+                    // and track the started process only if it is still running and the tab is alive.
+                    if (InterfaceControl is { IsDisposed: false })
+                    {
+                        try
+                        {
+                            if (!launchedProcess.HasExited)
+                            {
+                                _process = launchedProcess;
+                                _process.Exited += ProcessExited;
+                                _process.EnableRaisingEvents = true;
+                            }
+                            else
+                            {
+                                launchedProcess.Dispose();
+                            }
+                        }
+                        catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException or System.ComponentModel.Win32Exception)
+                        {
+                            launchedProcess.Dispose();
+                        }
+                    }
+                    else
+                    {
+                        launchedProcess.Dispose();
+                        return false;
+                    }
                 }
 
                 base.Connect();
@@ -168,75 +191,33 @@ namespace mRemoteNG.Connection.Protocol.MSRA
             return true;
         }
 
-        private bool WaitForMsraWindow()
+        private bool WaitForMsraWindow(Process launchedProcess)
         {
-            // Wait up to 10 seconds for MSRA window to appear
-            int maxWaitTime = 10000; // 10 seconds
-            int waitInterval = 100; // 100 ms
-            int elapsedTime = 0;
+            const int maxWaitTimeMs = 10000;
+            int launchedPid = launchedProcess.Id;
 
-            while (elapsedTime < maxWaitTime)
+            IntPtr candidateHandle = PollMainWindowHandle(launchedProcess, 2000);
+            if (candidateHandle == IntPtr.Zero)
             {
-                // Find MSRA process by name
-                Process[] msraProcesses = Process.GetProcessesByName("msra");
-                try
-                {
-                    foreach (Process msraProcess in msraProcesses)
-                    {
-                        try
-                        {
-                            msraProcess.Refresh();
-
-                            // Try to get the main window handle
-                            if (msraProcess.MainWindowHandle != IntPtr.Zero)
-                            {
-                                _handle = msraProcess.MainWindowHandle;
-                                
-                                // Update _process if we found the window in a different process instance
-                                if (_process != null && _process.Id != msraProcess.Id)
-                                {
-                                     try { _process.Exited -= ProcessExited; } catch {}
-                                     try { _process.Dispose(); } catch {} // Dispose old process
-                                     
-                                     _process = msraProcess;
-                                     _process.EnableRaisingEvents = true;
-                                     _process.Exited += ProcessExited;
-                                }
-
-                                // Try to integrate the window
-                                if (InterfaceControl != null)
-                                {
-                                    NativeMethods.SetParent(_handle, InterfaceControl.Handle);
-                                    Resize(this, EventArgs.Empty);
-                                }
-
-                                return true;
-                            }
-                        }
-                        catch
-                        {
-                            // Ignore errors for individual processes
-                        }
-                    }
-                }
-                finally
-                {
-                    // Cleanup checks if we created new Process objects from GetProcessesByName
-                    // But we don't want to dispose _process if it's one of them.
-                    foreach (Process p in msraProcesses)
-                    {
-                        if (_process == null || p.Id != _process.Id)
-                        {
-                            p.Dispose();
-                        }
-                    }
-                }
-
-                Thread.Sleep(waitInterval);
-                elapsedTime += waitInterval;
+                candidateHandle = FindWindowByProcess(launchedProcess, 1000);
+            }
+            if (candidateHandle == IntPtr.Zero)
+            {
+                candidateHandle = FindWindowInDescendantProcesses(launchedPid, maxWaitTimeMs - 3000, maxDepth: 4);
             }
 
-            return false;
+            if (candidateHandle == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            if (!TryAttachAndTrackWindow(candidateHandle, launchedProcess, out _))
+            {
+                return false;
+            }
+
+            Resize(this, EventArgs.Empty);
+            return true;
         }
 
         #endregion
