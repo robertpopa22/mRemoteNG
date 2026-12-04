@@ -1,0 +1,35 @@
+{
+  "number": 260,
+  "repo": "robertpopa22/mRemoteNG",
+  "title": "[v1.84.0 (Release 3716) x64 STABLE] External Tools: Firefox Integration does not work",
+  "state": "open",
+  "labels": [],
+  "author": "judaspriest",
+  "created_at": "2026-12-04T07:46:25Z",
+  "github_updated_at": "2026-12-04T07:46:25Z",
+  "body_snippet": "Hello :-)\n\nThis issue is ongoing and never worked before.\n\nThanks to #222 and to @robertpopa22 who fixed this issue, I want to create now an External Tool with Mozilla Firefox ESR (Extended Support Release), that is also pinned to the \"symbol bar\" - it's an url which shall be opened in Firefox ESR and also integrated inside the mRemoteNG Panel.\n\nOS = Windows 11 25H2\nMozilla Firefox ESR = 153.5.1esr (64bit)\n\nFirefox Command Line Options:\n[https://wiki.mozilla.org/Firefox/CommandLineOptions](url)\n...",
+  "our_status": "triaged",
+  "priority": null,
+  "target_release": null,
+  "our_branch": null,
+  "our_pr": null,
+  "iterations": [
+    {
+      "seq": 1,
+      "date": "2026-12-04",
+      "type": "triaged",
+      "description": "Status changed to triaged",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
+    }
+  ],
+  "comments": [],
+  "comments_cursor": "2026-12-04T07:46:25Z",
+  "unread_comments": 0,
+  "needs_action": true,
+  "waiting_for_us": true,
+  "last_synced": "2026-12-04T09:37:30Z",
+  "notes": "2026-12-04: Fix class. IntegratedProgram/ExternalProcessProtocolBase subscribes _process.Exited += ProcessExited before window discovery finishes; Firefox launcher PID exits immediately after spawning browser PID, firing Event_Closed and disposing InterfaceControl before SetParent, then Close() kills the newly spawned Firefox window."
+}

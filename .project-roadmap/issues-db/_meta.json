@@ -5,18 +5,18 @@
     "upstream": "mRemoteNG/mRemoteNG",
     "fork": "robertpopa22/mRemoteNG"
   },
-  "last_sync": "2026-12-03T19:35:53Z",
+  "last_sync": "2026-12-04T09:32:08Z",
   "last_sync_stats": {
     "repos_synced": [
       "robertpopa22/mRemoteNG"
     ],
-    "issues_new": 0,
-    "issues_updated": 2,
+    "issues_new": 1,
+    "issues_updated": 184,
     "issues_error": 0,
-    "comments_new": 2,
-    "needs_action": 2,
-    "waiting_for_us": 0,
-    "duration_sec": 1.6
+    "comments_new": 0,
+    "needs_action": 0,
+    "waiting_for_us": 26,
+    "duration_sec": 2.1
   },
   "our_github_user": "robertpopa22",
   "lifecycle_states": [
