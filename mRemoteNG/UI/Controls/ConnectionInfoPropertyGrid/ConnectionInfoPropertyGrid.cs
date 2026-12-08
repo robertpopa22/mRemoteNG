@@ -405,10 +405,11 @@ namespace mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid {
                 return;
 
             if (_selectedConnectionInfos != null) {
+                string? changedPropertyName = e.ChangedItem?.PropertyDescriptor?.Name;
                 foreach (var info in _selectedConnectionInfos) {
-                    if (e.ChangedItem?.Label == Language.Protocol) {
+                    if (changedPropertyName == nameof(ConnectionInfo.Protocol) || e.ChangedItem?.Label == Language.Protocol) {
                         info.SetDefaultPort();
-                    } else if (e.ChangedItem?.Label == Language.Name) {
+                    } else if (changedPropertyName == nameof(ConnectionInfo.Name) || e.ChangedItem?.Label == Language.Name) {
                         if (Settings.Default.SetHostnameLikeDisplayName) {
                             if (!string.IsNullOrEmpty(info.Name))
                                 info.Hostname = info.Name;

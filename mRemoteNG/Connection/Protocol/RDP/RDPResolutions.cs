@@ -15,7 +15,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
         [LocalizedAttributes.LocalizedDescription(nameof(Language.SmartSize))]
         SmartSize,
 
-        [LocalizedAttributes.LocalizedDescription("Smart Size (Aspect Ratio)")]
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.SmartSizeAspectRatio))]
         SmartSizeAspect,
         [Description("800x600")] Res800x600,
         [Description("1024x768")] Res1024x768,
@@ -37,7 +37,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
         [Description("3440x1440")] Res3440x1440,
         [Description("3840x2160")] Res3840x2160,
 
-        [LocalizedAttributes.LocalizedDescription("Custom")]
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.Custom))]
         Custom
     }
 }

@@ -9477,5 +9477,774 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("FilterMessages", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Is Template.
+        /// </summary>
+        internal static string IsTemplate {
+            get {
+                return ResourceManager.GetString("IsTemplate", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, this connection serves as a template and cannot be initiated..
+        /// </summary>
+        internal static string PropertyDescriptionIsTemplate {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionIsTemplate", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to IP Address.
+        /// </summary>
+        internal static string IpAddress {
+            get {
+                return ResourceManager.GetString("IpAddress", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to IP address for this connection. When 'Primary Address' is set to 'IP Address', this is used for connecting instead of the Hostname field..
+        /// </summary>
+        internal static string PropertyDescriptionIpAddress {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionIpAddress", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Primary Address.
+        /// </summary>
+        internal static string PrimaryAddress {
+            get {
+                return ResourceManager.GetString("PrimaryAddress", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Determines which address field (Hostname or IP Address) is used when initiating a connection. Defaults to Hostname for backward compatibility..
+        /// </summary>
+        internal static string PropertyDescriptionPrimaryAddress {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionPrimaryAddress", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Hostname.
+        /// </summary>
+        internal static string PrimaryAddressHostname {
+            get {
+                return ResourceManager.GetString("PrimaryAddressHostname", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Alternative Hostname/IP.
+        /// </summary>
+        internal static string AlternativeHostnameIp {
+            get {
+                return ResourceManager.GetString("AlternativeHostnameIp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Optional alternate hostname or IP address used when connecting with options..
+        /// </summary>
+        internal static string PropertyDescriptionAlternativeHostnameIp {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionAlternativeHostnameIp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Private Key File.
+        /// </summary>
+        internal static string PrivateKeyFile {
+            get {
+                return ResourceManager.GetString("PrivateKeyFile", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Path to a PuTTY private key (.ppk) file for SSH authentication. When set, the key is passed to PuTTY via the -i argument..
+        /// </summary>
+        internal static string PropertyDescriptionPrivateKeyFile {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionPrivateKeyFile", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Select Private Key File.
+        /// </summary>
+        internal static string SelectPrivateKeyFile {
+            get {
+                return ResourceManager.GetString("SelectPrivateKeyFile", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to PuTTY Private Key Files (*.ppk).
+        /// </summary>
+        internal static string FilterPuttyPrivateKeyFiles {
+            get {
+                return ResourceManager.GetString("FilterPuttyPrivateKeyFiles", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Alert on idle timeout.
+        /// </summary>
+        internal static string AlertIdleTimeout {
+            get {
+                return ResourceManager.GetString("AlertIdleTimeout", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to RDP Sign Scope.
+        /// </summary>
+        internal static string RdpSignScope {
+            get {
+                return ResourceManager.GetString("RdpSignScope", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The signscope value from a signed RDP file. Defines which connection properties are covered by the signature..
+        /// </summary>
+        internal static string PropertyDescriptionRdpSignScope {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRdpSignScope", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to RDP Signature.
+        /// </summary>
+        internal static string RdpSignature {
+            get {
+                return ResourceManager.GetString("RdpSignature", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The signature value from a signed RDP file. Used by RD Connection Broker to validate that connection settings have not been tampered with..
+        /// </summary>
+        internal static string PropertyDescriptionRdpSignature {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRdpSignature", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Suppress Script Errors.
+        /// </summary>
+        internal static string SuppressScriptErrors {
+            get {
+                return ResourceManager.GetString("SuppressScriptErrors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, script errors in the browser will be suppressed..
+        /// </summary>
+        internal static string PropertyDescriptionSuppressScriptErrors {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionSuppressScriptErrors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Use Persistent Browser.
+        /// </summary>
+        internal static string UsePersistentBrowser {
+            get {
+                return ResourceManager.GetString("UsePersistentBrowser", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, browser cookies and data will be saved across sessions..
+        /// </summary>
+        internal static string PropertyDescriptionUsePersistentBrowser {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUsePersistentBrowser", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Show Navigation Bar.
+        /// </summary>
+        internal static string ShowNavigationBar {
+            get {
+                return ResourceManager.GetString("ShowNavigationBar", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, a navigation bar with back/forward/refresh buttons and an address box is shown above the embedded browser..
+        /// </summary>
+        internal static string PropertyDescriptionShowNavigationBar {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionShowNavigationBar", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Sizing Mode.
+        /// </summary>
+        internal static string RdpSizingMode {
+            get {
+                return ResourceManager.GetString("RdpSizingMode", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Controls how the remote desktop is scaled to fit the panel. SmartSize stretches to fill; SmartSize (Aspect Ratio) preserves aspect ratio..
+        /// </summary>
+        internal static string PropertyDescriptionRdpSizingMode {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRdpSizingMode", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Smart Size (Aspect Ratio).
+        /// </summary>
+        internal static string SmartSizeAspectRatio {
+            get {
+                return ResourceManager.GetString("SmartSizeAspectRatio", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Custom.
+        /// </summary>
+        internal static string Custom {
+            get {
+                return ResourceManager.GetString("Custom", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        internal static string Auto {
+            get {
+                return ResourceManager.GetString("Auto", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Highest.
+        /// </summary>
+        internal static string RdpVersionHighest {
+            get {
+                return ResourceManager.GetString("RdpVersionHighest", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Resolution Width.
+        /// </summary>
+        internal static string ResolutionWidth {
+            get {
+                return ResourceManager.GetString("ResolutionWidth", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Custom resolution width in pixels (used when Resolution is set to Custom)..
+        /// </summary>
+        internal static string PropertyDescriptionResolutionWidth {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionResolutionWidth", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Resolution Height.
+        /// </summary>
+        internal static string ResolutionHeight {
+            get {
+                return ResourceManager.GetString("ResolutionHeight", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Custom resolution height in pixels (used when Resolution is set to Custom)..
+        /// </summary>
+        internal static string PropertyDescriptionResolutionHeight {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionResolutionHeight", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom Level (Desktop Scale Factor).
+        /// </summary>
+        internal static string DesktopScaleFactor {
+            get {
+                return ResourceManager.GetString("DesktopScaleFactor", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Controls RDP zoom for this connection. 'Auto' follows the local display scale; fixed values force a specific zoom level..
+        /// </summary>
+        internal static string PropertyDescriptionDesktopScaleFactor {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionDesktopScaleFactor", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Use Multiple Monitors.
+        /// </summary>
+        internal static string UseMultipleMonitors {
+            get {
+                return ResourceManager.GetString("UseMultipleMonitors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled and connecting in fullscreen, the RDP session spans all local monitors. Requires RDP 8.1 or later..
+        /// </summary>
+        internal static string PropertyDescriptionUseMultipleMonitors {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUseMultipleMonitors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 1.
+        /// </summary>
+        internal static string UserField1 {
+            get {
+                return ResourceManager.GetString("UserField1", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 1 for custom data. Available as %USERFIELD1% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField1 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField1", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 2.
+        /// </summary>
+        internal static string UserField2 {
+            get {
+                return ResourceManager.GetString("UserField2", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 2 for custom data. Available as %USERFIELD2% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField2 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField2", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 3.
+        /// </summary>
+        internal static string UserField3 {
+            get {
+                return ResourceManager.GetString("UserField3", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 3 for custom data. Available as %USERFIELD3% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField3 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField3", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 4.
+        /// </summary>
+        internal static string UserField4 {
+            get {
+                return ResourceManager.GetString("UserField4", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 4 for custom data. Available as %USERFIELD4% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField4 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField4", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 5.
+        /// </summary>
+        internal static string UserField5 {
+            get {
+                return ResourceManager.GetString("UserField5", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 5 for custom data. Available as %USERFIELD5% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField5 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField5", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 6.
+        /// </summary>
+        internal static string UserField6 {
+            get {
+                return ResourceManager.GetString("UserField6", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 6 for custom data. Available as %USERFIELD6% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField6 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField6", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 7.
+        /// </summary>
+        internal static string UserField7 {
+            get {
+                return ResourceManager.GetString("UserField7", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 7 for custom data. Available as %USERFIELD7% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField7 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField7", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 8.
+        /// </summary>
+        internal static string UserField8 {
+            get {
+                return ResourceManager.GetString("UserField8", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 8 for custom data. Available as %USERFIELD8% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField8 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField8", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 9.
+        /// </summary>
+        internal static string UserField9 {
+            get {
+                return ResourceManager.GetString("UserField9", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 9 for custom data. Available as %USERFIELD9% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField9 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField9", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to User Field 10.
+        /// </summary>
+        internal static string UserField10 {
+            get {
+                return ResourceManager.GetString("UserField10", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Additional user-defined field 10 for custom data. Available as %USERFIELD10% token in external tools..
+        /// </summary>
+        internal static string PropertyDescriptionUserField10 {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserField10", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Notes.
+        /// </summary>
+        internal static string Notes {
+            get {
+                return ResourceManager.GetString("Notes", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Free-form multiline notes for this connection..
+        /// </summary>
+        internal static string PropertyDescriptionNotes {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionNotes", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Retry On First Connect.
+        /// </summary>
+        internal static string RetryOnFirstConnect {
+            get {
+                return ResourceManager.GetString("RetryOnFirstConnect", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, the reconnect dialog will be shown when the initial connection attempt fails, polling the server until it becomes available..
+        /// </summary>
+        internal static string PropertyDescriptionRetryOnFirstConnect {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRetryOnFirstConnect", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Wait For IP Availability.
+        /// </summary>
+        internal static string WaitForIpAvailability {
+            get {
+                return ResourceManager.GetString("WaitForIpAvailability", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, mRemoteNG will poll the host:port before connecting, waiting until it becomes reachable..
+        /// </summary>
+        internal static string PropertyDescriptionWaitForIpAvailability {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionWaitForIpAvailability", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Wait For IP Timeout.
+        /// </summary>
+        internal static string WaitForIpTimeout {
+            get {
+                return ResourceManager.GetString("WaitForIpTimeout", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Timeout in seconds when waiting for a host to become reachable (default: 60)..
+        /// </summary>
+        internal static string PropertyDescriptionWaitForIpTimeout {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionWaitForIpTimeout", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Always Prompt For Credentials.
+        /// </summary>
+        internal static string AlwaysPromptForCredentials {
+            get {
+                return ResourceManager.GetString("AlwaysPromptForCredentials", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, a credential dialog will be shown every time this connection is opened, instead of using stored credentials..
+        /// </summary>
+        internal static string PropertyDescriptionAlwaysPromptForCredentials {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionAlwaysPromptForCredentials", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Colors (VNC).
+        /// </summary>
+        internal static string VncColors {
+            get {
+                return ResourceManager.GetString("VncColors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Select the color quality to be used for VNC..
+        /// </summary>
+        internal static string PropertyDescriptionVncColors {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionVncColors", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to VNC Clipboard Redirect.
+        /// </summary>
+        internal static string VncClipboardRedirect {
+            get {
+                return ResourceManager.GetString("VncClipboardRedirect", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to If enabled, the local clipboard is shared with the remote VNC server..
+        /// </summary>
+        internal static string PropertyDescriptionVncClipboardRedirect {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionVncClipboardRedirect", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Folder Password.
+        /// </summary>
+        internal static string FolderPassword {
+            get {
+                return ResourceManager.GetString("FolderPassword", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Password to protect this folder..
+        /// </summary>
+        internal static string PropertyDescriptionFolderPassword {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionFolderPassword", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic Sort.
+        /// </summary>
+        internal static string AutomaticSort {
+            get {
+                return ResourceManager.GetString("AutomaticSort", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Automatically sort child nodes by name when items are added, moved, or renamed..
+        /// </summary>
+        internal static string PropertyDescriptionAutomaticSort {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionAutomaticSort", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Auto lock on minimize.
+        /// </summary>
+        internal static string AutoLockOnMinimize {
+            get {
+                return ResourceManager.GetString("AutoLockOnMinimize", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Require master password when restoring the app after minimize..
+        /// </summary>
+        internal static string PropertyDescriptionAutoLockOnMinimize {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionAutoLockOnMinimize", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Two-Factor Authentication (TOTP).
+        /// </summary>
+        internal static string TwoFactorAuthTotp {
+            get {
+                return ResourceManager.GetString("TwoFactorAuthTotp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Require a TOTP code from an authenticator app in addition to the master password..
+        /// </summary>
+        internal static string PropertyDescriptionTwoFactorAuthTotp {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionTwoFactorAuthTotp", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Connection Presets.
+        /// </summary>
+        internal static string ConnectionPresetsTitle {
+            get {
+                return ResourceManager.GetString("ConnectionPresetsTitle", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Available presets:.
+        /// </summary>
+        internal static string AvailablePresets {
+            get {
+                return ResourceManager.GetString("AvailablePresets", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset name:.
+        /// </summary>
+        internal static string PresetNameLabel {
+            get {
+                return ResourceManager.GetString("PresetNameLabel", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Save / Update from Selection.
+        /// </summary>
+        internal static string PresetSaveUpdateFromSelection {
+            get {
+                return ResourceManager.GetString("PresetSaveUpdateFromSelection", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Apply to Selection.
+        /// </summary>
+        internal static string PresetApplyToSelection {
+            get {
+                return ResourceManager.GetString("PresetApplyToSelection", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Preset.
+        /// </summary>
+        internal static string PresetDelete {
+            get {
+                return ResourceManager.GetString("PresetDelete", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to No connections selected..
+        /// </summary>
+        internal static string PresetNoConnectionsSelected {
+            get {
+                return ResourceManager.GetString("PresetNoConnectionsSelected", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset name is required..
+        /// </summary>
+        internal static string PresetNameRequired {
+            get {
+                return ResourceManager.GetString("PresetNameRequired", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset could not be saved..
+        /// </summary>
+        internal static string PresetSaveFailed {
+            get {
+                return ResourceManager.GetString("PresetSaveFailed", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset '{0}' saved..
+        /// </summary>
+        internal static string PresetSavedFormat {
+            get {
+                return ResourceManager.GetString("PresetSavedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Select a preset to apply..
+        /// </summary>
+        internal static string PresetSelectToApply {
+            get {
+                return ResourceManager.GetString("PresetSelectToApply", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset '{0}' could not be applied..
+        /// </summary>
+        internal static string PresetApplyFailedFormat {
+            get {
+                return ResourceManager.GetString("PresetApplyFailedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset '{0}' applied to {1} connection(s)..
+        /// </summary>
+        internal static string PresetAppliedFormat {
+            get {
+                return ResourceManager.GetString("PresetAppliedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Select a preset to delete..
+        /// </summary>
+        internal static string PresetSelectToDelete {
+            get {
+                return ResourceManager.GetString("PresetSelectToDelete", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset '{0}' could not be deleted..
+        /// </summary>
+        internal static string PresetDeleteFailedFormat {
+            get {
+                return ResourceManager.GetString("PresetDeleteFailedFormat", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Preset '{0}' deleted..
+        /// </summary>
+        internal static string PresetDeletedFormat {
+            get {
+                return ResourceManager.GetString("PresetDeletedFormat", resourceCulture);
+            }
+        }
     }
 }

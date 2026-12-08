@@ -61,7 +61,7 @@ namespace mRemoteNG.Connection
 
         
 
-        [Command(), LocalizedAttributes.LocalizedDisplayName("strPuttySessionSettings")]
+        [Command(), LocalizedAttributes.LocalizedDisplayName(nameof(Language.PuttySettings))]
         public void SessionSettings()
         {
             try

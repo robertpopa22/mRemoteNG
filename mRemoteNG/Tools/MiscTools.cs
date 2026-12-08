@@ -299,7 +299,8 @@ namespace mRemoteNG.Tools
                 }
 
                 if (value is string stringValue &&
-                    string.Equals(stringValue, AutoText, StringComparison.OrdinalIgnoreCase))
+                    (string.Equals(stringValue, AutoText, StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(stringValue, Language.Auto, StringComparison.OrdinalIgnoreCase)))
                 {
                     return ConvertFromAutoSelection(context);
                 }
@@ -315,7 +316,7 @@ namespace mRemoteNG.Tools
                         return Language.Yes;
                     if (autoSelection == AutoSelection.No)
                         return Language.No;
-                    return AutoText;
+                    return Language.Auto;
                 }
 
                 return base.ConvertTo(context, culture, value, destinationType);

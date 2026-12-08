@@ -2563,7 +2563,7 @@ mRemoteNG will now quit and begin with the installation.</value>
     <comment>https://docs.microsoft.com/en-us/windows/win32/termserv/imstscsecuredsettings-workdir</comment>
   </data>
   <data name="OpeningCommand" xml:space="preserve">
-    <value>Opening Command </value>
+    <value>Opening Command</value>
     <comment>Command what will be run after connection</comment>
   </data>
   <data name="PropertyDescriptionOpeningCommand" xml:space="preserve">
@@ -3350,5 +3350,293 @@ Loader: {3}</value>
   </data>
   <data name="FilterMessages" xml:space="preserve">
     <value>Filter messages</value>
+  </data>
+  <data name="IsTemplate" xml:space="preserve">
+    <value>Is Template</value>
+  </data>
+  <data name="PropertyDescriptionIsTemplate" xml:space="preserve">
+    <value>If enabled, this connection serves as a template and cannot be initiated.</value>
+  </data>
+  <data name="IpAddress" xml:space="preserve">
+    <value>IP Address</value>
+  </data>
+  <data name="PropertyDescriptionIpAddress" xml:space="preserve">
+    <value>IP address for this connection. When 'Primary Address' is set to 'IP Address', this is used for connecting instead of the Hostname field.</value>
+  </data>
+  <data name="PrimaryAddress" xml:space="preserve">
+    <value>Primary Address</value>
+  </data>
+  <data name="PropertyDescriptionPrimaryAddress" xml:space="preserve">
+    <value>Determines which address field (Hostname or IP Address) is used when initiating a connection. Defaults to Hostname for backward compatibility.</value>
+  </data>
+  <data name="PrimaryAddressHostname" xml:space="preserve">
+    <value>Hostname</value>
+  </data>
+  <data name="AlternativeHostnameIp" xml:space="preserve">
+    <value>Alternative Hostname/IP</value>
+  </data>
+  <data name="PropertyDescriptionAlternativeHostnameIp" xml:space="preserve">
+    <value>Optional alternate hostname or IP address used when connecting with options.</value>
+  </data>
+  <data name="PrivateKeyFile" xml:space="preserve">
+    <value>Private Key File</value>
+  </data>
+  <data name="PropertyDescriptionPrivateKeyFile" xml:space="preserve">
+    <value>Path to a PuTTY private key (.ppk) file for SSH authentication. When set, the key is passed to PuTTY via the -i argument.</value>
+  </data>
+  <data name="SelectPrivateKeyFile" xml:space="preserve">
+    <value>Select Private Key File</value>
+  </data>
+  <data name="FilterPuttyPrivateKeyFiles" xml:space="preserve">
+    <value>PuTTY Private Key Files (*.ppk)</value>
+  </data>
+  <data name="AlertIdleTimeout" xml:space="preserve">
+    <value>Alert on idle timeout</value>
+  </data>
+  <data name="RdpSignScope" xml:space="preserve">
+    <value>RDP Sign Scope</value>
+  </data>
+  <data name="PropertyDescriptionRdpSignScope" xml:space="preserve">
+    <value>The signscope value from a signed RDP file. Defines which connection properties are covered by the signature.</value>
+  </data>
+  <data name="RdpSignature" xml:space="preserve">
+    <value>RDP Signature</value>
+  </data>
+  <data name="PropertyDescriptionRdpSignature" xml:space="preserve">
+    <value>The signature value from a signed RDP file. Used by RD Connection Broker to validate that connection settings have not been tampered with.</value>
+  </data>
+  <data name="SuppressScriptErrors" xml:space="preserve">
+    <value>Suppress Script Errors</value>
+  </data>
+  <data name="PropertyDescriptionSuppressScriptErrors" xml:space="preserve">
+    <value>If enabled, script errors in the browser will be suppressed.</value>
+  </data>
+  <data name="UsePersistentBrowser" xml:space="preserve">
+    <value>Use Persistent Browser</value>
+  </data>
+  <data name="PropertyDescriptionUsePersistentBrowser" xml:space="preserve">
+    <value>If enabled, browser cookies and data will be saved across sessions.</value>
+  </data>
+  <data name="ShowNavigationBar" xml:space="preserve">
+    <value>Show Navigation Bar</value>
+  </data>
+  <data name="PropertyDescriptionShowNavigationBar" xml:space="preserve">
+    <value>If enabled, a navigation bar with back/forward/refresh buttons and an address box is shown above the embedded browser.</value>
+  </data>
+  <data name="RdpSizingMode" xml:space="preserve">
+    <value>Sizing Mode</value>
+  </data>
+  <data name="PropertyDescriptionRdpSizingMode" xml:space="preserve">
+    <value>Controls how the remote desktop is scaled to fit the panel. SmartSize stretches to fill; SmartSize (Aspect Ratio) preserves aspect ratio.</value>
+  </data>
+  <data name="SmartSizeAspectRatio" xml:space="preserve">
+    <value>Smart Size (Aspect Ratio)</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="RdpVersionHighest" xml:space="preserve">
+    <value>Highest</value>
+  </data>
+  <data name="ResolutionWidth" xml:space="preserve">
+    <value>Resolution Width</value>
+  </data>
+  <data name="PropertyDescriptionResolutionWidth" xml:space="preserve">
+    <value>Custom resolution width in pixels (used when Resolution is set to Custom).</value>
+  </data>
+  <data name="ResolutionHeight" xml:space="preserve">
+    <value>Resolution Height</value>
+  </data>
+  <data name="PropertyDescriptionResolutionHeight" xml:space="preserve">
+    <value>Custom resolution height in pixels (used when Resolution is set to Custom).</value>
+  </data>
+  <data name="DesktopScaleFactor" xml:space="preserve">
+    <value>Zoom Level (Desktop Scale Factor)</value>
+  </data>
+  <data name="PropertyDescriptionDesktopScaleFactor" xml:space="preserve">
+    <value>Controls RDP zoom for this connection. 'Auto' follows the local display scale; fixed values force a specific zoom level.</value>
+  </data>
+  <data name="UseMultipleMonitors" xml:space="preserve">
+    <value>Use Multiple Monitors</value>
+  </data>
+  <data name="PropertyDescriptionUseMultipleMonitors" xml:space="preserve">
+    <value>When enabled and connecting in fullscreen, the RDP session spans all local monitors. Requires RDP 8.1 or later.</value>
+  </data>
+  <data name="UserField1" xml:space="preserve">
+    <value>User Field 1</value>
+  </data>
+  <data name="PropertyDescriptionUserField1" xml:space="preserve">
+    <value>Additional user-defined field 1 for custom data. Available as %USERFIELD1% token in external tools.</value>
+  </data>
+  <data name="UserField2" xml:space="preserve">
+    <value>User Field 2</value>
+  </data>
+  <data name="PropertyDescriptionUserField2" xml:space="preserve">
+    <value>Additional user-defined field 2 for custom data. Available as %USERFIELD2% token in external tools.</value>
+  </data>
+  <data name="UserField3" xml:space="preserve">
+    <value>User Field 3</value>
+  </data>
+  <data name="PropertyDescriptionUserField3" xml:space="preserve">
+    <value>Additional user-defined field 3 for custom data. Available as %USERFIELD3% token in external tools.</value>
+  </data>
+  <data name="UserField4" xml:space="preserve">
+    <value>User Field 4</value>
+  </data>
+  <data name="PropertyDescriptionUserField4" xml:space="preserve">
+    <value>Additional user-defined field 4 for custom data. Available as %USERFIELD4% token in external tools.</value>
+  </data>
+  <data name="UserField5" xml:space="preserve">
+    <value>User Field 5</value>
+  </data>
+  <data name="PropertyDescriptionUserField5" xml:space="preserve">
+    <value>Additional user-defined field 5 for custom data. Available as %USERFIELD5% token in external tools.</value>
+  </data>
+  <data name="UserField6" xml:space="preserve">
+    <value>User Field 6</value>
+  </data>
+  <data name="PropertyDescriptionUserField6" xml:space="preserve">
+    <value>Additional user-defined field 6 for custom data. Available as %USERFIELD6% token in external tools.</value>
+  </data>
+  <data name="UserField7" xml:space="preserve">
+    <value>User Field 7</value>
+  </data>
+  <data name="PropertyDescriptionUserField7" xml:space="preserve">
+    <value>Additional user-defined field 7 for custom data. Available as %USERFIELD7% token in external tools.</value>
+  </data>
+  <data name="UserField8" xml:space="preserve">
+    <value>User Field 8</value>
+  </data>
+  <data name="PropertyDescriptionUserField8" xml:space="preserve">
+    <value>Additional user-defined field 8 for custom data. Available as %USERFIELD8% token in external tools.</value>
+  </data>
+  <data name="UserField9" xml:space="preserve">
+    <value>User Field 9</value>
+  </data>
+  <data name="PropertyDescriptionUserField9" xml:space="preserve">
+    <value>Additional user-defined field 9 for custom data. Available as %USERFIELD9% token in external tools.</value>
+  </data>
+  <data name="UserField10" xml:space="preserve">
+    <value>User Field 10</value>
+  </data>
+  <data name="PropertyDescriptionUserField10" xml:space="preserve">
+    <value>Additional user-defined field 10 for custom data. Available as %USERFIELD10% token in external tools.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="PropertyDescriptionNotes" xml:space="preserve">
+    <value>Free-form multiline notes for this connection.</value>
+  </data>
+  <data name="RetryOnFirstConnect" xml:space="preserve">
+    <value>Retry On First Connect</value>
+  </data>
+  <data name="PropertyDescriptionRetryOnFirstConnect" xml:space="preserve">
+    <value>If enabled, the reconnect dialog will be shown when the initial connection attempt fails, polling the server until it becomes available.</value>
+  </data>
+  <data name="WaitForIpAvailability" xml:space="preserve">
+    <value>Wait For IP Availability</value>
+  </data>
+  <data name="PropertyDescriptionWaitForIpAvailability" xml:space="preserve">
+    <value>If enabled, mRemoteNG will poll the host:port before connecting, waiting until it becomes reachable.</value>
+  </data>
+  <data name="WaitForIpTimeout" xml:space="preserve">
+    <value>Wait For IP Timeout</value>
+  </data>
+  <data name="PropertyDescriptionWaitForIpTimeout" xml:space="preserve">
+    <value>Timeout in seconds when waiting for a host to become reachable (default: 60).</value>
+  </data>
+  <data name="AlwaysPromptForCredentials" xml:space="preserve">
+    <value>Always Prompt For Credentials</value>
+  </data>
+  <data name="PropertyDescriptionAlwaysPromptForCredentials" xml:space="preserve">
+    <value>If enabled, a credential dialog will be shown every time this connection is opened, instead of using stored credentials.</value>
+  </data>
+  <data name="VncColors" xml:space="preserve">
+    <value>Colors (VNC)</value>
+  </data>
+  <data name="PropertyDescriptionVncColors" xml:space="preserve">
+    <value>Select the color quality to be used for VNC.</value>
+  </data>
+  <data name="VncClipboardRedirect" xml:space="preserve">
+    <value>VNC Clipboard Redirect</value>
+  </data>
+  <data name="PropertyDescriptionVncClipboardRedirect" xml:space="preserve">
+    <value>If enabled, the local clipboard is shared with the remote VNC server.</value>
+  </data>
+  <data name="FolderPassword" xml:space="preserve">
+    <value>Folder Password</value>
+  </data>
+  <data name="PropertyDescriptionFolderPassword" xml:space="preserve">
+    <value>Password to protect this folder.</value>
+  </data>
+  <data name="AutomaticSort" xml:space="preserve">
+    <value>Automatic Sort</value>
+  </data>
+  <data name="PropertyDescriptionAutomaticSort" xml:space="preserve">
+    <value>Automatically sort child nodes by name when items are added, moved, or renamed.</value>
+  </data>
+  <data name="AutoLockOnMinimize" xml:space="preserve">
+    <value>Auto lock on minimize</value>
+  </data>
+  <data name="PropertyDescriptionAutoLockOnMinimize" xml:space="preserve">
+    <value>Require master password when restoring the app after minimize.</value>
+  </data>
+  <data name="TwoFactorAuthTotp" xml:space="preserve">
+    <value>Two-Factor Authentication (TOTP)</value>
+  </data>
+  <data name="PropertyDescriptionTwoFactorAuthTotp" xml:space="preserve">
+    <value>Require a TOTP code from an authenticator app in addition to the master password.</value>
+  </data>
+  <data name="ConnectionPresetsTitle" xml:space="preserve">
+    <value>Connection Presets</value>
+  </data>
+  <data name="AvailablePresets" xml:space="preserve">
+    <value>Available presets:</value>
+  </data>
+  <data name="PresetNameLabel" xml:space="preserve">
+    <value>Preset name:</value>
+  </data>
+  <data name="PresetSaveUpdateFromSelection" xml:space="preserve">
+    <value>Save / Update from Selection</value>
+  </data>
+  <data name="PresetApplyToSelection" xml:space="preserve">
+    <value>Apply to Selection</value>
+  </data>
+  <data name="PresetDelete" xml:space="preserve">
+    <value>Delete Preset</value>
+  </data>
+  <data name="PresetNoConnectionsSelected" xml:space="preserve">
+    <value>No connections selected.</value>
+  </data>
+  <data name="PresetNameRequired" xml:space="preserve">
+    <value>Preset name is required.</value>
+  </data>
+  <data name="PresetSaveFailed" xml:space="preserve">
+    <value>Preset could not be saved.</value>
+  </data>
+  <data name="PresetSavedFormat" xml:space="preserve">
+    <value>Preset '{0}' saved.</value>
+  </data>
+  <data name="PresetSelectToApply" xml:space="preserve">
+    <value>Select a preset to apply.</value>
+  </data>
+  <data name="PresetApplyFailedFormat" xml:space="preserve">
+    <value>Preset '{0}' could not be applied.</value>
+  </data>
+  <data name="PresetAppliedFormat" xml:space="preserve">
+    <value>Preset '{0}' applied to {1} connection(s).</value>
+  </data>
+  <data name="PresetSelectToDelete" xml:space="preserve">
+    <value>Select a preset to delete.</value>
+  </data>
+  <data name="PresetDeleteFailedFormat" xml:space="preserve">
+    <value>Preset '{0}' could not be deleted.</value>
+  </data>
+  <data name="PresetDeletedFormat" xml:space="preserve">
+    <value>Preset '{0}' deleted.</value>
   </data>
 </root>

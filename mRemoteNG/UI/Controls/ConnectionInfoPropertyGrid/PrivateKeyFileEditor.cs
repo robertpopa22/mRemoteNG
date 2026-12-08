@@ -4,6 +4,7 @@ using System.Drawing.Design;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
+using mRemoteNG.Resources.Language;
 
 namespace mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid
 {
@@ -22,8 +23,8 @@ namespace mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid
 
             using var dialog = new OpenFileDialog
             {
-                Title = "Select Private Key File",
-                Filter = "PuTTY Private Key Files (*.ppk)|*.ppk|All Files (*.*)|*.*",
+                Title = Language.SelectPrivateKeyFile,
+                Filter = $"{Language.FilterPuttyPrivateKeyFiles}|*.ppk|{Language.FilterAll}|*.*",
                 CheckFileExists = true
             };
 

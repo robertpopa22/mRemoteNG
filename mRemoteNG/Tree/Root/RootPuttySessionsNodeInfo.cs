@@ -23,7 +23,7 @@ namespace mRemoteNG.Tree.Root
 
         #region Public Properties
 
-        [LocalizedAttributes.LocalizedDefaultValue("strPuttySavedSessionsRootName")]
+        [LocalizedAttributes.LocalizedDefaultValue(nameof(Language.PuttySavedSessionsRootName))]
         public override string Name
         {
             get => _name;

@@ -1,10 +1,12 @@
 using System.ComponentModel;
+using mRemoteNG.Resources.Language;
+using mRemoteNG.Tools;
 
 namespace mRemoteNG.Connection.Protocol.RDP
 {
     public enum RDPDesktopScaleFactor
     {
-        [Description("Auto")]
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.Auto))]
         Auto,
         [Description("100 %")]
         Scale100,

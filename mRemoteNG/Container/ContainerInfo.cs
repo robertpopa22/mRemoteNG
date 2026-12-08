@@ -39,8 +39,8 @@ namespace mRemoteNG.Container
         [Browsable(false)] public List<ConnectionInfo> Children { get; } = [];
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.General)),
-         DisplayName("Folder Password"),
-         Description("Password to protect this folder."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.FolderPassword)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionFolderPassword)),
          PasswordPropertyText(true),
          Browsable(true)]
         public string ContainerPassword
@@ -78,8 +78,8 @@ namespace mRemoteNG.Container
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.General)),
-         DisplayName("Automatic Sort"),
-         Description("Automatically sort child nodes by name when items are added, moved, or renamed."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.AutomaticSort)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionAutomaticSort)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
         public bool AutoSort
         {

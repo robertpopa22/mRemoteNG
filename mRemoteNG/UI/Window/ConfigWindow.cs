@@ -761,7 +761,8 @@ namespace mRemoteNG.UI.Window
         {
             try
             {
-                if (e.ChangedItem?.Label == Language.Icon)
+                string? changedPropertyName = e.ChangedItem?.PropertyDescriptor?.Name;
+                if (changedPropertyName == nameof(ConnectionInfo.Icon) || e.ChangedItem?.Label == Language.Icon)
                 {
                     Icon? conIcon = _pGrid.SelectedConnectionInfo != null
                         ? ConnectionIcon.FromString(_pGrid.SelectedConnectionInfo.Icon)
@@ -769,7 +770,7 @@ namespace mRemoteNG.UI.Window
                     if (conIcon != null)
                         _btnIcon.Image = conIcon.ToBitmap();
                 }
-                else if (e.ChangedItem?.Label == Language.HostnameIp)
+                else if (changedPropertyName == nameof(ConnectionInfo.Hostname) || e.ChangedItem?.Label == Language.HostnameIp)
                 {
                     SetHostStatus(_pGrid.SelectedConnectionInfo);
                 }

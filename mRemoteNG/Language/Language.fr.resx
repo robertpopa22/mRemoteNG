@@ -160,7 +160,7 @@
     <value>Paramètres de mise à jour automatique</value>
   </data>
   <data name="Aspect" xml:space="preserve">
-    <value>Apparence</value>
+    <value>Proportions</value>
   </data>
   <data name="AutoSaveEvery" xml:space="preserve">
     <value>Sauvegarde automatique en minutes (0 = désactivé) :</value>
@@ -567,7 +567,7 @@ Voir l'article de support Microsoft http://support.microsoft.com/kb/811833 pour 
     <value>Description de la propriété héritée : {0}</value>
   </data>
   <data name="Free" xml:space="preserve">
-    <value>Gratuit</value>
+    <value>Libre</value>
   </data>
   <data name="Fullscreen" xml:space="preserve">
     <value>Plein écran</value>
@@ -1040,7 +1040,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>Spécifier de se connecter ou non à la passerelle en utilisant les mêmes identifiants que la connexion.</value>
   </data>
   <data name="PropertyDescriptionRDGatewayUsername" xml:space="preserve">
-    <value>Spécifier le nom de domaine que l'utilisateur fournit pour se connecter au serveur RD Gateway.</value>
+    <value>Spécifier le nom d'utilisateur fourni pour se connecter au serveur RD Gateway.</value>
   </data>
   <data name="PropertyDescriptionRedirectDrives" xml:space="preserve">
     <value>Choisir si les lecteurs de disques locaux doivent être redirigés vers l'hôte distant.</value>
@@ -2137,7 +2137,7 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
     <value>Démarrer un programme</value>
   </data>
   <data name="SmartCard" xml:space="preserve">
-    <value>SmartCard</value>
+    <value>Cartes à puce</value>
   </data>
   <data name="Gateway" xml:space="preserve">
     <value>Passerelle</value>
@@ -2715,5 +2715,530 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
   </data>
   <data name="FilterMessages" xml:space="preserve">
     <value>Filtrer les messages</value>
+  </data>
+  <data name="AnyDesk" xml:space="preserve">
+    <value>AnyDesk</value>
+  </data>
+  <data name="Ard" xml:space="preserve">
+    <value>ARD (Apple Remote Desktop)</value>
+  </data>
+  <data name="ConnectionFrameColor" xml:space="preserve">
+    <value>Couleur du cadre de connexion</value>
+  </data>
+  <data name="EAPAmazonWebServices" xml:space="preserve">
+    <value>AmazonEC2</value>
+  </data>
+  <data name="EAPNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="EC2InstanceId" xml:space="preserve">
+    <value>ID d'instance EC2</value>
+  </data>
+  <data name="EC2Region" xml:space="preserve">
+    <value>Région EC2</value>
+  </data>
+  <data name="ECPClickstudiosPasswordstate" xml:space="preserve">
+    <value>Clickstudios Passwordstate</value>
+  </data>
+  <data name="ECPDelineaSecretServer" xml:space="preserve">
+    <value>Delinea Secret Server</value>
+  </data>
+  <data name="ECPLAPS" xml:space="preserve">
+    <value>LAPS (Active Directory)</value>
+  </data>
+  <data name="ECPNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="ECPOnePassword" xml:space="preserve">
+    <value>1Password</value>
+  </data>
+  <data name="ECPPasswordSafe" xml:space="preserve">
+    <value>Password Safe</value>
+  </data>
+  <data name="EntraIdAuthentication" xml:space="preserve">
+    <value>Authentification Entra ID</value>
+  </data>
+  <data name="EnvironmentTags" xml:space="preserve">
+    <value>Étiquettes d'environnement</value>
+  </data>
+  <data name="ExternalAddressProvider" xml:space="preserve">
+    <value>Fournisseur d'adresse externe</value>
+  </data>
+  <data name="ExternalCredentialProvider" xml:space="preserve">
+    <value>Fournisseur d'identifiants externe</value>
+  </data>
+  <data name="FrameColorBlue" xml:space="preserve">
+    <value>Bleu (Développement)</value>
+  </data>
+  <data name="FrameColorGreen" xml:space="preserve">
+    <value>Vert (Test)</value>
+  </data>
+  <data name="FrameColorNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="FrameColorPurple" xml:space="preserve">
+    <value>Violet (Personnalisé)</value>
+  </data>
+  <data name="FrameColorRed" xml:space="preserve">
+    <value>Rouge (Production)</value>
+  </data>
+  <data name="FrameColorYellow" xml:space="preserve">
+    <value>Jaune (Préproduction/UAT)</value>
+  </data>
+  <data name="HttpExternalBrowser" xml:space="preserve">
+    <value>Navigateur externe</value>
+  </data>
+  <data name="HttpPath" xml:space="preserve">
+    <value>Chemin</value>
+  </data>
+  <data name="Msra" xml:space="preserve">
+    <value>MSRA (Assistance à distance Microsoft)</value>
+  </data>
+  <data name="OpenSsh" xml:space="preserve">
+    <value>OpenSSH</value>
+  </data>
+  <data name="OpeningCommand" xml:space="preserve">
+    <value>Commande d'ouverture</value>
+  </data>
+  <data name="PropertyDescriptionColor" xml:space="preserve">
+    <value>Définit la couleur de la connexion ou du dossier dans l'arborescence. Les connexions héritent de cette couleur depuis leur dossier parent.</value>
+  </data>
+  <data name="PropertyDescriptionConnectionFrameColor" xml:space="preserve">
+    <value>Définit une bordure colorée autour du panneau de connexion afin de distinguer visuellement les environnements (production, test, développement).</value>
+  </data>
+  <data name="PropertyDescriptionEC2InstanceId" xml:space="preserve">
+    <value>Identifiant d'instance utilisé pour récupérer l'adresse IP publique depuis AWS EC2.</value>
+  </data>
+  <data name="PropertyDescriptionEC2Region" xml:space="preserve">
+    <value>Région AWS à partir de laquelle récupérer les informations de l'instance.</value>
+  </data>
+  <data name="PropertyDescriptionEnableRdsAadAuth" xml:space="preserve">
+    <value>Utiliser l'authentification Microsoft Entra ID (Azure AD) lors de la connexion à la machine distante. Nécessite un client RDP compatible et un serveur inscrit dans Entra ID.</value>
+  </data>
+  <data name="PropertyDescriptionEnvironmentTags" xml:space="preserve">
+    <value>Étiquettes permettant de catégoriser l'environnement (ex. : #PROD, #UAT, #TEST, #BETA).</value>
+  </data>
+  <data name="PropertyDescriptionExternalAddressProvider" xml:space="preserve">
+    <value>Fournisseur externe auprès duquel récupérer l'adresse de l'hôte.</value>
+  </data>
+  <data name="PropertyDescriptionExternalCredentialProvider" xml:space="preserve">
+    <value>Fournisseur externe ou coffre-fort auprès duquel récupérer les identifiants.</value>
+  </data>
+  <data name="PropertyDescriptionHttpPath" xml:space="preserve">
+    <value>Chemin d'URL facultatif ajouté après l'hôte et le port (ex. : /admin). Laisser vide pour se connecter à la racine.</value>
+  </data>
+  <data name="PropertyDescriptionOpeningCommand" xml:space="preserve">
+    <value>Commande à exécuter une fois la connexion établie.</value>
+  </data>
+  <data name="PropertyDescriptionRDPStartProgramWorkDir" xml:space="preserve">
+    <value>Spécifie le répertoire de travail du programme de démarrage.</value>
+  </data>
+  <data name="PropertyDescriptionRdpGatewayAccessToken" xml:space="preserve">
+    <value>Spécifie le jeton d'accès pour le serveur de passerelle Bureau à distance.</value>
+  </data>
+  <data name="PropertyDescriptionRedirectDiskDrivesCustom" xml:space="preserve">
+    <value>Indiquez les lecteurs personnalisés à rediriger : C,D,X</value>
+  </data>
+  <data name="PropertyDescriptionRedirectWebAuthn" xml:space="preserve">
+    <value>Choisir si les demandes WebAuthn / clés d'accès FIDO2 sur la machine distante doivent être redirigées vers les authentificateurs connectés à cet ordinateur.</value>
+  </data>
+  <data name="PropertyDescriptionTabColor" xml:space="preserve">
+    <value>Définit la couleur de l'onglet de connexion. Laisser vide pour utiliser la couleur du thème par défaut.</value>
+  </data>
+  <data name="PropertyDescriptionUseRCG" xml:space="preserve">
+    <value>Utiliser Remote Credential Guard pour rediriger l'authentification Kerberos vers le poste client via le canal RDP, sans transmettre les identifiants à l'hôte distant. Nécessite que le client et le serveur soient joints à un domaine.</value>
+  </data>
+  <data name="PropertyDescriptionUseRedirectionServerName" xml:space="preserve">
+    <value>Lors d'une redirection d'équilibrage de charge émise par le serveur, se reconnecter en utilisant le nom du serveur configuré à l'origine plutôt que la cible de redirection.</value>
+  </data>
+  <data name="PropertyDescriptionUseRestrictedAdmin" xml:space="preserve">
+    <value>Utiliser le mode d'administration restreinte sur l'hôte cible. Les identifiants ne sont pas transmis à l'hôte distant ; le ticket Kerberos de l'utilisateur courant est utilisé à la place.</value>
+  </data>
+  <data name="PropertyDescriptionUserViaAPI" xml:space="preserve">
+    <value>Saisissez l'identifiant de l'enregistrement dans l'API externe (ex. : Secret Server). Lorsqu'il est utilisé, laissez vides les champs nom d'utilisateur, mot de passe et domaine.</value>
+  </data>
+  <data name="PropertyDescriptionVaultOpenbaoSecretEngine" xml:space="preserve">
+    <value>Moteur de secrets utilisé dans Vault/OpenBao pour stocker le secret.</value>
+  </data>
+  <data name="RDPGateway" xml:space="preserve">
+    <value>Passerelle RDP</value>
+  </data>
+  <data name="RDPStartProgramWorkDir" xml:space="preserve">
+    <value>Répertoire de travail du programme</value>
+  </data>
+  <data name="RdpDrivesAll" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="RdpDrivesCustom" xml:space="preserve">
+    <value>Personnalisés</value>
+  </data>
+  <data name="RdpDrivesLocal" xml:space="preserve">
+    <value>Locaux</value>
+  </data>
+  <data name="RdpDrivesNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="RdpGatewayAccessToken" xml:space="preserve">
+    <value>Jeton d'accès de la passerelle RDP</value>
+  </data>
+  <data name="RedirectDiskDrivesCustom" xml:space="preserve">
+    <value>Lecteurs personnalisés</value>
+  </data>
+  <data name="Serial" xml:space="preserve">
+    <value>Série (via PuTTY)</value>
+  </data>
+  <data name="Socks4" xml:space="preserve">
+    <value>Socks 4</value>
+  </data>
+  <data name="Socks4a" xml:space="preserve">
+    <value>Socks 4a</value>
+  </data>
+  <data name="TabColor" xml:space="preserve">
+    <value>Couleur de l'onglet</value>
+  </data>
+  <data name="UseAccessToken" xml:space="preserve">
+    <value>Utiliser un jeton d'accès pour la passerelle RDP</value>
+  </data>
+  <data name="UseExternalCredentialProvider" xml:space="preserve">
+    <value>Utiliser un fournisseur d'identifiants externe</value>
+  </data>
+  <data name="UseRCG" xml:space="preserve">
+    <value>Utiliser Remote Credential Guard</value>
+  </data>
+  <data name="UseRedirectionServerName" xml:space="preserve">
+    <value>Utiliser le nom du serveur de redirection</value>
+  </data>
+  <data name="UseRestrictedAdmin" xml:space="preserve">
+    <value>Utiliser le mode d'administration restreinte</value>
+  </data>
+  <data name="UserViaAPI" xml:space="preserve">
+    <value>ID utilisateur API</value>
+  </data>
+  <data name="VaultOpenbao" xml:space="preserve">
+    <value>Vault ou OpenBao</value>
+  </data>
+  <data name="VaultOpenbaoMount" xml:space="preserve">
+    <value>Point de montage</value>
+  </data>
+  <data name="VaultOpenbaoMountDescription" xml:space="preserve">
+    <value>Point de montage où le secret est stocké.</value>
+  </data>
+  <data name="VaultOpenbaoRole" xml:space="preserve">
+    <value>Rôle / Chemin du secret</value>
+  </data>
+  <data name="VaultOpenbaoRoleDescription" xml:space="preserve">
+    <value>Nom ou chemin du secret.</value>
+  </data>
+  <data name="VaultOpenbaoSecretEngine" xml:space="preserve">
+    <value>Moteur de secrets Vault/OpenBao</value>
+  </data>
+  <data name="VaultOpenbaoSecretEngineKeyValue" xml:space="preserve">
+    <value>Clé-Valeur (nom d'utilisateur comme clé)</value>
+  </data>
+  <data name="VaultOpenbaoSecretEngineLDAPDynamic" xml:space="preserve">
+    <value>Rôle dynamique LDAP</value>
+  </data>
+  <data name="VaultOpenbaoSecretEngineLDAPStatic" xml:space="preserve">
+    <value>Rôle statique LDAP</value>
+  </data>
+  <data name="VaultOpenbaoSecretEngineSSHOTP" xml:space="preserve">
+    <value>Mode OTP du moteur SSH</value>
+  </data>
+  <data name="Vmrc" xml:space="preserve">
+    <value>VMRC (VMware Remote Console)</value>
+  </data>
+  <data name="WebAuthn" xml:space="preserve">
+    <value>WebAuthn (FIDO2)</value>
+  </data>
+  <data name="Winbox" xml:space="preserve">
+    <value>Winbox</value>
+  </data>
+  <data name="IsTemplate" xml:space="preserve">
+    <value>Est un modèle</value>
+  </data>
+  <data name="PropertyDescriptionIsTemplate" xml:space="preserve">
+    <value>Si activé, cette connexion sert de modèle et ne peut pas être lancée.</value>
+  </data>
+  <data name="IpAddress" xml:space="preserve">
+    <value>Adresse IP</value>
+  </data>
+  <data name="PropertyDescriptionIpAddress" xml:space="preserve">
+    <value>Adresse IP de cette connexion. Lorsque « Adresse principale » est définie sur « Adresse IP », ce champ est utilisé à la place du nom d'hôte.</value>
+  </data>
+  <data name="PrimaryAddress" xml:space="preserve">
+    <value>Adresse principale</value>
+  </data>
+  <data name="PropertyDescriptionPrimaryAddress" xml:space="preserve">
+    <value>Détermine quel champ d'adresse (Nom d'hôte ou Adresse IP) est utilisé lors de l'établissement de la connexion. Nom d'hôte par défaut pour la rétrocompatibilité.</value>
+  </data>
+  <data name="PrimaryAddressHostname" xml:space="preserve">
+    <value>Nom d'hôte</value>
+  </data>
+  <data name="AlternativeHostnameIp" xml:space="preserve">
+    <value>Nom d'hôte / IP alternatif</value>
+  </data>
+  <data name="PropertyDescriptionAlternativeHostnameIp" xml:space="preserve">
+    <value>Nom d'hôte ou adresse IP alternatif facultatif utilisé lors de la connexion avec options.</value>
+  </data>
+  <data name="PrivateKeyFile" xml:space="preserve">
+    <value>Fichier de clé privée</value>
+  </data>
+  <data name="PropertyDescriptionPrivateKeyFile" xml:space="preserve">
+    <value>Chemin vers un fichier de clé privée PuTTY (.ppk) pour l'authentification SSH. Lorsqu'il est défini, la clé est transmise à PuTTY via l'argument -i.</value>
+  </data>
+  <data name="SelectPrivateKeyFile" xml:space="preserve">
+    <value>Sélectionner un fichier de clé privée</value>
+  </data>
+  <data name="FilterPuttyPrivateKeyFiles" xml:space="preserve">
+    <value>Fichiers de clé privée PuTTY (*.ppk)</value>
+  </data>
+  <data name="AlertIdleTimeout" xml:space="preserve">
+    <value>Alerte avant veille</value>
+  </data>
+  <data name="RdpSignScope" xml:space="preserve">
+    <value>Portée de signature RDP</value>
+  </data>
+  <data name="PropertyDescriptionRdpSignScope" xml:space="preserve">
+    <value>Valeur signscope d'un fichier RDP signé. Définit quelles propriétés de connexion sont couvertes par la signature.</value>
+  </data>
+  <data name="RdpSignature" xml:space="preserve">
+    <value>Signature RDP</value>
+  </data>
+  <data name="PropertyDescriptionRdpSignature" xml:space="preserve">
+    <value>Valeur de signature d'un fichier RDP signé. Utilisée par le Service Broker pour les connexions Bureau à distance afin de vérifier l'intégrité des paramètres.</value>
+  </data>
+  <data name="SuppressScriptErrors" xml:space="preserve">
+    <value>Masquer les erreurs de script</value>
+  </data>
+  <data name="PropertyDescriptionSuppressScriptErrors" xml:space="preserve">
+    <value>Si activé, les erreurs de script dans le navigateur seront masquées.</value>
+  </data>
+  <data name="UsePersistentBrowser" xml:space="preserve">
+    <value>Utiliser un navigateur persistant</value>
+  </data>
+  <data name="PropertyDescriptionUsePersistentBrowser" xml:space="preserve">
+    <value>Si activé, les cookies et données du navigateur seront conservés entre les sessions.</value>
+  </data>
+  <data name="ShowNavigationBar" xml:space="preserve">
+    <value>Afficher la barre de navigation</value>
+  </data>
+  <data name="PropertyDescriptionShowNavigationBar" xml:space="preserve">
+    <value>Si activé, une barre de navigation avec les boutons précédent/suivant/actualiser et une barre d'adresse s'affiche au-dessus du navigateur intégré.</value>
+  </data>
+  <data name="RdpSizingMode" xml:space="preserve">
+    <value>Mode de redimensionnement</value>
+  </data>
+  <data name="PropertyDescriptionRdpSizingMode" xml:space="preserve">
+    <value>Contrôle la mise à l'échelle du bureau distant dans le panneau. Taille dynamique étire l'affichage ; Taille dynamique (proportions) conserve les proportions.</value>
+  </data>
+  <data name="SmartSizeAspectRatio" xml:space="preserve">
+    <value>Taille dynamique (proportions)</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="RdpVersionHighest" xml:space="preserve">
+    <value>La plus élevée</value>
+  </data>
+  <data name="ResolutionWidth" xml:space="preserve">
+    <value>Largeur de résolution</value>
+  </data>
+  <data name="PropertyDescriptionResolutionWidth" xml:space="preserve">
+    <value>Largeur de résolution personnalisée en pixels (utilisée lorsque Résolution est définie sur Personnalisé).</value>
+  </data>
+  <data name="ResolutionHeight" xml:space="preserve">
+    <value>Hauteur de résolution</value>
+  </data>
+  <data name="PropertyDescriptionResolutionHeight" xml:space="preserve">
+    <value>Hauteur de résolution personnalisée en pixels (utilisée lorsque Résolution est définie sur Personnalisé).</value>
+  </data>
+  <data name="DesktopScaleFactor" xml:space="preserve">
+    <value>Niveau de zoom (échelle du bureau)</value>
+  </data>
+  <data name="PropertyDescriptionDesktopScaleFactor" xml:space="preserve">
+    <value>Contrôle le niveau de zoom RDP pour cette connexion. « Auto » suit l'échelle d'affichage locale ; les valeurs fixes forcent un zoom spécifique.</value>
+  </data>
+  <data name="UseMultipleMonitors" xml:space="preserve">
+    <value>Utiliser plusieurs écrans</value>
+  </data>
+  <data name="PropertyDescriptionUseMultipleMonitors" xml:space="preserve">
+    <value>Si activé lors d'une connexion en plein écran, la session RDP s'étend sur tous les écrans locaux. Nécessite RDP 8.1 ou version ultérieure.</value>
+  </data>
+  <data name="UserField1" xml:space="preserve">
+    <value>Champ utilisateur 1</value>
+  </data>
+  <data name="PropertyDescriptionUserField1" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 1 pour des données libres. Disponible via le jeton %USERFIELD1% dans les outils externes.</value>
+  </data>
+  <data name="UserField2" xml:space="preserve">
+    <value>Champ utilisateur 2</value>
+  </data>
+  <data name="PropertyDescriptionUserField2" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 2 pour des données libres. Disponible via le jeton %USERFIELD2% dans les outils externes.</value>
+  </data>
+  <data name="UserField3" xml:space="preserve">
+    <value>Champ utilisateur 3</value>
+  </data>
+  <data name="PropertyDescriptionUserField3" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 3 pour des données libres. Disponible via le jeton %USERFIELD3% dans les outils externes.</value>
+  </data>
+  <data name="UserField4" xml:space="preserve">
+    <value>Champ utilisateur 4</value>
+  </data>
+  <data name="PropertyDescriptionUserField4" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 4 pour des données libres. Disponible via le jeton %USERFIELD4% dans les outils externes.</value>
+  </data>
+  <data name="UserField5" xml:space="preserve">
+    <value>Champ utilisateur 5</value>
+  </data>
+  <data name="PropertyDescriptionUserField5" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 5 pour des données libres. Disponible via le jeton %USERFIELD5% dans les outils externes.</value>
+  </data>
+  <data name="UserField6" xml:space="preserve">
+    <value>Champ utilisateur 6</value>
+  </data>
+  <data name="PropertyDescriptionUserField6" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 6 pour des données libres. Disponible via le jeton %USERFIELD6% dans les outils externes.</value>
+  </data>
+  <data name="UserField7" xml:space="preserve">
+    <value>Champ utilisateur 7</value>
+  </data>
+  <data name="PropertyDescriptionUserField7" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 7 pour des données libres. Disponible via le jeton %USERFIELD7% dans les outils externes.</value>
+  </data>
+  <data name="UserField8" xml:space="preserve">
+    <value>Champ utilisateur 8</value>
+  </data>
+  <data name="PropertyDescriptionUserField8" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 8 pour des données libres. Disponible via le jeton %USERFIELD8% dans les outils externes.</value>
+  </data>
+  <data name="UserField9" xml:space="preserve">
+    <value>Champ utilisateur 9</value>
+  </data>
+  <data name="PropertyDescriptionUserField9" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 9 pour des données libres. Disponible via le jeton %USERFIELD9% dans les outils externes.</value>
+  </data>
+  <data name="UserField10" xml:space="preserve">
+    <value>Champ utilisateur 10</value>
+  </data>
+  <data name="PropertyDescriptionUserField10" xml:space="preserve">
+    <value>Champ personnalisé supplémentaire 10 pour des données libres. Disponible via le jeton %USERFIELD10% dans les outils externes.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="PropertyDescriptionNotes" xml:space="preserve">
+    <value>Notes libres multilignes pour cette connexion.</value>
+  </data>
+  <data name="RetryOnFirstConnect" xml:space="preserve">
+    <value>Réessayer à la première connexion</value>
+  </data>
+  <data name="PropertyDescriptionRetryOnFirstConnect" xml:space="preserve">
+    <value>Si activé, la boîte de dialogue de reconnexion s'affiche lorsque la première tentative échoue et interroge le serveur jusqu'à ce qu'il soit disponible.</value>
+  </data>
+  <data name="WaitForIpAvailability" xml:space="preserve">
+    <value>Attendre la disponibilité IP</value>
+  </data>
+  <data name="PropertyDescriptionWaitForIpAvailability" xml:space="preserve">
+    <value>Si activé, mRemoteNG interroge l'hôte:port avant de se connecter et attend qu'il devienne joignable.</value>
+  </data>
+  <data name="WaitForIpTimeout" xml:space="preserve">
+    <value>Délai d'attente IP</value>
+  </data>
+  <data name="PropertyDescriptionWaitForIpTimeout" xml:space="preserve">
+    <value>Délai d'expiration en secondes lors de l'attente de disponibilité d'un hôte (par défaut : 60).</value>
+  </data>
+  <data name="AlwaysPromptForCredentials" xml:space="preserve">
+    <value>Toujours demander les identifiants</value>
+  </data>
+  <data name="PropertyDescriptionAlwaysPromptForCredentials" xml:space="preserve">
+    <value>Si activé, une boîte de dialogue d'identifiants s'affiche à chaque ouverture de cette connexion au lieu d'utiliser les identifiants enregistrés.</value>
+  </data>
+  <data name="VncColors" xml:space="preserve">
+    <value>Couleurs (VNC)</value>
+  </data>
+  <data name="PropertyDescriptionVncColors" xml:space="preserve">
+    <value>Sélectionnez la qualité des couleurs à utiliser pour VNC.</value>
+  </data>
+  <data name="VncClipboardRedirect" xml:space="preserve">
+    <value>Redirection du presse-papiers VNC</value>
+  </data>
+  <data name="PropertyDescriptionVncClipboardRedirect" xml:space="preserve">
+    <value>Si activé, le presse-papiers local est partagé avec le serveur VNC distant.</value>
+  </data>
+  <data name="FolderPassword" xml:space="preserve">
+    <value>Mot de passe du dossier</value>
+  </data>
+  <data name="PropertyDescriptionFolderPassword" xml:space="preserve">
+    <value>Mot de passe protégeant ce dossier.</value>
+  </data>
+  <data name="AutomaticSort" xml:space="preserve">
+    <value>Tri automatique</value>
+  </data>
+  <data name="PropertyDescriptionAutomaticSort" xml:space="preserve">
+    <value>Trie automatiquement les éléments enfants par nom lors d'un ajout, déplacement ou renommage.</value>
+  </data>
+  <data name="AutoLockOnMinimize" xml:space="preserve">
+    <value>Verrouillage auto à la réduction</value>
+  </data>
+  <data name="PropertyDescriptionAutoLockOnMinimize" xml:space="preserve">
+    <value>Exiger le mot de passe principal lors de la restauration de l'application après réduction.</value>
+  </data>
+  <data name="TwoFactorAuthTotp" xml:space="preserve">
+    <value>Authentification à deux facteurs (TOTP)</value>
+  </data>
+  <data name="PropertyDescriptionTwoFactorAuthTotp" xml:space="preserve">
+    <value>Exiger un code TOTP d'une application d'authentification en complément du mot de passe principal.</value>
+  </data>
+  <data name="ConnectionPresetsTitle" xml:space="preserve">
+    <value>Préréglages de connexion</value>
+  </data>
+  <data name="AvailablePresets" xml:space="preserve">
+    <value>Préréglages disponibles :</value>
+  </data>
+  <data name="PresetNameLabel" xml:space="preserve">
+    <value>Nom du préréglage :</value>
+  </data>
+  <data name="PresetSaveUpdateFromSelection" xml:space="preserve">
+    <value>Enregistrer / Mettre à jour depuis la sélection</value>
+  </data>
+  <data name="PresetApplyToSelection" xml:space="preserve">
+    <value>Appliquer à la sélection</value>
+  </data>
+  <data name="PresetDelete" xml:space="preserve">
+    <value>Supprimer le préréglage</value>
+  </data>
+  <data name="PresetNoConnectionsSelected" xml:space="preserve">
+    <value>Aucune connexion sélectionnée.</value>
+  </data>
+  <data name="PresetNameRequired" xml:space="preserve">
+    <value>Le nom du préréglage est requis.</value>
+  </data>
+  <data name="PresetSaveFailed" xml:space="preserve">
+    <value>Impossible d'enregistrer le préréglage.</value>
+  </data>
+  <data name="PresetSavedFormat" xml:space="preserve">
+    <value>Préréglage « {0} » enregistré.</value>
+  </data>
+  <data name="PresetSelectToApply" xml:space="preserve">
+    <value>Sélectionnez un préréglage à appliquer.</value>
+  </data>
+  <data name="PresetApplyFailedFormat" xml:space="preserve">
+    <value>Impossible d'appliquer le préréglage « {0} ».</value>
+  </data>
+  <data name="PresetAppliedFormat" xml:space="preserve">
+    <value>Préréglage « {0} » appliqué à {1} connexion(s).</value>
+  </data>
+  <data name="PresetSelectToDelete" xml:space="preserve">
+    <value>Sélectionnez un préréglage à supprimer.</value>
+  </data>
+  <data name="PresetDeleteFailedFormat" xml:space="preserve">
+    <value>Impossible de supprimer le préréglage « {0} ».</value>
+  </data>
+  <data name="PresetDeletedFormat" xml:space="preserve">
+    <value>Préréglage « {0} » supprimé.</value>
   </data>
 </root>

@@ -23,26 +23,22 @@ namespace mRemoteNG.Tools
                     OrderPrefix += Convert.ToString("\t", CultureInfo.InvariantCulture);
                 }
 
-                return OrderPrefix + Language.ResourceManager.GetString(value, CultureInfo.CurrentUICulture);
+                CultureInfo culture = Language.Culture ?? CultureInfo.CurrentUICulture;
+                return OrderPrefix + (Language.ResourceManager.GetString(value, culture) ?? value);
             }
         }
 
         [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
         public class LocalizedDisplayNameAttribute(string value) : DisplayNameAttribute(value)
         {
-            private bool Localized;
+            private readonly string _resourceKey = value;
 
             public override string DisplayName
             {
                 get
                 {
-                    if (!Localized)
-                    {
-                        Localized = true;
-                        DisplayNameValue = Language.ResourceManager.GetString(DisplayNameValue, CultureInfo.CurrentUICulture) ?? DisplayNameValue;
-                    }
-
-                    return base.DisplayName;
+                    CultureInfo culture = Language.Culture ?? CultureInfo.CurrentUICulture;
+                    return Language.ResourceManager.GetString(_resourceKey, culture) ?? _resourceKey;
                 }
             }
         }
@@ -50,25 +46,20 @@ namespace mRemoteNG.Tools
         [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
         public class LocalizedDescriptionAttribute(string value) : DescriptionAttribute(value)
         {
-            private bool Localized;
+            private readonly string _resourceKey = value;
 
             public override string Description
             {
                 get
                 {
-                    if (!Localized)
-                    {
-                        Localized = true;
-                        DescriptionValue = Language.ResourceManager.GetString(DescriptionValue, CultureInfo.CurrentUICulture) ?? DescriptionValue;
-                    }
-
-                    return base.Description;
+                    CultureInfo culture = Language.Culture ?? CultureInfo.CurrentUICulture;
+                    return Language.ResourceManager.GetString(_resourceKey, culture) ?? _resourceKey;
                 }
             }
         }
 
         [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
-        public class LocalizedDefaultValueAttribute(string name) : DefaultValueAttribute(Language.ResourceManager.GetString(name, CultureInfo.CurrentUICulture))
+        public class LocalizedDefaultValueAttribute(string name) : DefaultValueAttribute(Language.ResourceManager.GetString(name, Language.Culture ?? CultureInfo.CurrentUICulture))
         {
 
             // This allows localized attributes in a derived class to override a matching
@@ -81,20 +72,16 @@ namespace mRemoteNG.Tools
         [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
         public class LocalizedDisplayNameInheritAttribute(string value) : DisplayNameAttribute(value)
         {
-            private bool Localized;
+            private readonly string _resourceKey = value;
 
             public override string DisplayName
             {
                 get
                 {
-                    if (!Localized)
-                    {
-                        Localized = true;
-                        DisplayNameValue = string.Format(CultureInfo.CurrentCulture, Language.FormatInherit,
-                                                         Language.ResourceManager.GetString(DisplayNameValue, CultureInfo.CurrentUICulture));
-                    }
-
-                    return base.DisplayName;
+                    CultureInfo culture = Language.Culture ?? CultureInfo.CurrentUICulture;
+                    string format = Language.ResourceManager.GetString(nameof(Language.FormatInherit), culture) ?? "Inherit {0}";
+                    string inner = Language.ResourceManager.GetString(_resourceKey, culture) ?? _resourceKey;
+                    return string.Format(culture, format, inner);
                 }
             }
         }
@@ -102,20 +89,16 @@ namespace mRemoteNG.Tools
         [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
         public class LocalizedDescriptionInheritAttribute(string value) : DescriptionAttribute(value)
         {
-            private bool Localized;
+            private readonly string _resourceKey = value;
 
             public override string Description
             {
                 get
                 {
-                    if (!Localized)
-                    {
-                        Localized = true;
-                        DescriptionValue = string.Format(CultureInfo.CurrentCulture, Language.FormatInheritDescription,
-                                                         Language.ResourceManager.GetString(DescriptionValue, CultureInfo.CurrentUICulture));
-                    }
-
-                    return base.Description;
+                    CultureInfo culture = Language.Culture ?? CultureInfo.CurrentUICulture;
+                    string format = Language.ResourceManager.GetString(nameof(Language.FormatInheritDescription), culture) ?? "Toggle whether this property is inherited from parent folders ({0})";
+                    string inner = Language.ResourceManager.GetString(_resourceKey, culture) ?? _resourceKey;
+                    return string.Format(culture, format, inner);
                 }
             }
         }

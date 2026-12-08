@@ -183,9 +183,10 @@ namespace mRemoteNG.Connection
             set => SetField(ref _description, value, nameof(Description));
         }
 
-        [LocalizedAttributes.LocalizedCategory(nameof(Language.Display))]
-        [DisplayName("Is Template")]
-        [Description("If enabled, this connection serves as a template and cannot be initiated.")]
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Display)),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.IsTemplate)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionIsTemplate)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
         public virtual bool IsTemplate
         {
             get => GetPropertyValue(nameof(IsTemplate), _isTemplate);
@@ -281,8 +282,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Connection), 2),
-         DisplayName("IP Address"),
-         Description("IP address for this connection. When 'Primary Address' is set to 'IP Address', this is used for connecting instead of the Hostname field."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.IpAddress)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionIpAddress)),
          AttributeUsedInAllProtocolsExcept()]
         public virtual string IPAddress
         {
@@ -291,8 +292,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Connection), 2),
-         DisplayName("Primary Address"),
-         Description("Determines which address field (Hostname or IP Address) is used when initiating a connection. Defaults to Hostname for backward compatibility."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.PrimaryAddress)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionPrimaryAddress)),
          TypeConverter(typeof(MiscTools.EnumTypeConverter)),
          AttributeUsedInAllProtocolsExcept()]
         public virtual ConnectionAddressPrimary ConnectionAddressPrimary
@@ -302,8 +303,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Connection), 2),
-         DisplayName("Alternative Hostname/IP"),
-         Description("Optional alternate hostname or IP address used when connecting with options."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.AlternativeHostnameIp)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionAlternativeHostnameIp)),
          AttributeUsedInAllProtocolsExcept()]
         public virtual string AlternativeAddress
         {
@@ -546,8 +547,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("Private Key File"),
-         Description("Path to a PuTTY private key (.ppk) file for SSH authentication. When set, the key is passed to PuTTY via the -i argument."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.PrivateKeyFile)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionPrivateKeyFile)),
          Editor(typeof(UI.Controls.ConnectionInfoPropertyGrid.PrivateKeyFileEditor), typeof(System.Drawing.Design.UITypeEditor)),
          AttributeUsedInProtocol(ProtocolType.SSH1, ProtocolType.SSH2, ProtocolType.OpenSSH)]
         public virtual string PrivateKeyPath
@@ -596,8 +597,9 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         LocalizedAttributes.LocalizedDisplayName(nameof(Language.MinutesToIdleTimeout)),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.AlertIdleTimeout)),
          LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRDPAlertIdleTimeout)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public bool RDPAlertIdleTimeout
         {
@@ -616,8 +618,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("RDP Sign Scope"),
-         Description("The signscope value from a signed RDP file. Defines which connection properties are covered by the signature."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RdpSignScope)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRdpSignScope)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public string RDPSignScope
         {
@@ -626,8 +628,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("RDP Signature"),
-         Description("The signature value from a signed RDP file. Used by RD Connection Broker to validate that connection settings have not been tampered with."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RdpSignature)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRdpSignature)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public string RDPSignature
         {
@@ -657,8 +659,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("Suppress Script Errors"),
-         Description("If enabled, script errors in the browser will be suppressed."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.SuppressScriptErrors)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionSuppressScriptErrors)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.HTTP, ProtocolType.HTTPS)]
         public bool ScriptErrorsSuppressed
@@ -668,8 +670,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("Use Persistent Browser"),
-         Description("If enabled, browser cookies and data will be saved across sessions."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UsePersistentBrowser)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUsePersistentBrowser)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.HTTP, ProtocolType.HTTPS)]
         public bool UsePersistentBrowser
@@ -679,8 +681,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
-         DisplayName("Show Navigation Bar"),
-         Description("If enabled, a navigation bar with back/forward/refresh buttons and an address box is shown above the embedded browser."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.ShowNavigationBar)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionShowNavigationBar)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.HTTP, ProtocolType.HTTPS)]
         public bool ShowBrowserNavigationBar
@@ -869,8 +871,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         DisplayName("Sizing Mode"),
-         Description("Controls how the remote desktop is scaled to fit the panel. SmartSize stretches to fill; SmartSize (Aspect Ratio) preserves aspect ratio."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RdpSizingMode)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRdpSizingMode)),
          TypeConverter(typeof(MiscTools.EnumTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public RDPSizingMode RDPSizingMode
@@ -880,8 +882,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         DisplayName("Resolution Width"),
-         Description("Custom resolution width in pixels (used when Resolution is set to Custom)."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.ResolutionWidth)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionResolutionWidth)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public int ResolutionWidth
         {
@@ -890,8 +892,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         DisplayName("Resolution Height"),
-         Description("Custom resolution height in pixels (used when Resolution is set to Custom)."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.ResolutionHeight)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionResolutionHeight)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public int ResolutionHeight
         {
@@ -900,8 +902,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         DisplayName("Zoom Level (Desktop Scale Factor)"),
-         Description("Controls RDP zoom for this connection. 'Auto' follows the local display scale; fixed values force a specific zoom level."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.DesktopScaleFactor)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionDesktopScaleFactor)),
          TypeConverter(typeof(MiscTools.EnumTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public RDPDesktopScaleFactor DesktopScaleFactor
@@ -922,8 +924,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         DisplayName("Use Multiple Monitors"),
-         Description("When enabled and connecting in fullscreen, the RDP session spans all local monitors. Requires RDP 8.1 or later."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UseMultipleMonitors)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUseMultipleMonitors)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public bool RDPUseMultimon
@@ -1032,8 +1034,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         LocalizedAttributes.LocalizedDisplayName(nameof(Language.DisableCursorShadow)),
-         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionDisableCursorShadow)),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.DisableCursorBlinking)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionDisableCursorBlinking)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.RDP)]
         public bool DisableCursorBlinking
@@ -1222,8 +1224,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 1"),
-         Description("Additional user-defined field 1 for custom data. Available as %USERFIELD1% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField1)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField1))]
         public virtual string UserField1
         {
             get => GetPropertyValue(nameof(UserField1), _userField1);
@@ -1231,8 +1233,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 2"),
-         Description("Additional user-defined field 2 for custom data. Available as %USERFIELD2% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField2)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField2))]
         public virtual string UserField2
         {
             get => GetPropertyValue(nameof(UserField2), _userField2);
@@ -1240,8 +1242,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 3"),
-         Description("Additional user-defined field 3 for custom data. Available as %USERFIELD3% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField3)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField3))]
         public virtual string UserField3
         {
             get => GetPropertyValue(nameof(UserField3), _userField3);
@@ -1249,8 +1251,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 4"),
-         Description("Additional user-defined field 4 for custom data. Available as %USERFIELD4% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField4)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField4))]
         public virtual string UserField4
         {
             get => GetPropertyValue(nameof(UserField4), _userField4);
@@ -1258,8 +1260,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 5"),
-         Description("Additional user-defined field 5 for custom data. Available as %USERFIELD5% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField5)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField5))]
         public virtual string UserField5
         {
             get => GetPropertyValue(nameof(UserField5), _userField5);
@@ -1267,8 +1269,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 6"),
-         Description("Additional user-defined field 6 for custom data. Available as %USERFIELD6% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField6)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField6))]
         public virtual string UserField6
         {
             get => GetPropertyValue(nameof(UserField6), _userField6);
@@ -1276,8 +1278,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 7"),
-         Description("Additional user-defined field 7 for custom data. Available as %USERFIELD7% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField7)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField7))]
         public virtual string UserField7
         {
             get => GetPropertyValue(nameof(UserField7), _userField7);
@@ -1285,8 +1287,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 8"),
-         Description("Additional user-defined field 8 for custom data. Available as %USERFIELD8% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField8)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField8))]
         public virtual string UserField8
         {
             get => GetPropertyValue(nameof(UserField8), _userField8);
@@ -1294,8 +1296,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 9"),
-         Description("Additional user-defined field 9 for custom data. Available as %USERFIELD9% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField9)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField9))]
         public virtual string UserField9
         {
             get => GetPropertyValue(nameof(UserField9), _userField9);
@@ -1303,8 +1305,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("User Field 10"),
-         Description("Additional user-defined field 10 for custom data. Available as %USERFIELD10% token in external tools.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserField10)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserField10))]
         public virtual string UserField10
         {
             get => GetPropertyValue(nameof(UserField10), _userField10);
@@ -1312,8 +1314,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName(nameof(Notes)),
-         Description("Free-form multiline notes for this connection.")]
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.Notes)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionNotes))]
         public virtual string Notes
         {
             get => GetPropertyValue(nameof(Notes), _notes);
@@ -1340,8 +1342,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("Retry On First Connect"),
-         Description("If enabled, the reconnect dialog will be shown when the initial connection attempt fails, polling the server until it becomes available."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RetryOnFirstConnect)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRetryOnFirstConnect)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInAllProtocolsExcept()]
         public bool RetryOnFirstConnect
@@ -1351,8 +1353,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("Wait For IP Availability"),
-         Description("If enabled, mRemoteNG will poll the host:port before connecting, waiting until it becomes reachable."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.WaitForIpAvailability)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionWaitForIpAvailability)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInAllProtocolsExcept()]
         public bool WaitForIPAvailability
@@ -1362,8 +1364,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
-         DisplayName("Wait For IP Timeout"),
-         Description("Timeout in seconds when waiting for a host to become reachable (default: 60)."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.WaitForIpTimeout)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionWaitForIpTimeout)),
          AttributeUsedInAllProtocolsExcept()]
         public int WaitForIPTimeout
         {
@@ -1372,8 +1374,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Connection), 2),
-         DisplayName("Always Prompt For Credentials"),
-         Description("If enabled, a credential dialog will be shown every time this connection is opened, instead of using stored credentials."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.AlwaysPromptForCredentials)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionAlwaysPromptForCredentials)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInAllProtocolsExcept(ProtocolType.Telnet, ProtocolType.Rlogin, ProtocolType.RAW, ProtocolType.MSRA)]
         public bool AlwaysPromptForCredentials
@@ -1501,8 +1503,8 @@ namespace mRemoteNG.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Appearance), 5),
-         LocalizedAttributes.LocalizedDisplayName(nameof(Language.Colors)),
-         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionColors)),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.VncColors)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionVncColors)),
          TypeConverter(typeof(MiscTools.EnumTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.VNC, ProtocolType.ARD)]
         public ProtocolVNC.Colors VNCColors
@@ -1535,8 +1537,8 @@ namespace mRemoteNG.Connection
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),
          Browsable(true),
-         DisplayName("VNC Clipboard Redirect"),
-         Description("If enabled, the local clipboard is shared with the remote VNC server."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.VncClipboardRedirect)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionVncClipboardRedirect)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
          AttributeUsedInProtocol(ProtocolType.VNC, ProtocolType.ARD)]
         public bool VNCClipboardRedirect

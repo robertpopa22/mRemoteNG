@@ -1,4 +1,7 @@
-﻿namespace mRemoteNG.Connection.Protocol.RDP
+﻿using mRemoteNG.Resources.Language;
+using mRemoteNG.Tools;
+
+namespace mRemoteNG.Connection.Protocol.RDP
 {
     public enum RdpVersion
     {
@@ -9,6 +12,7 @@
         Rdc10,
         Rdc11,
         //Rdc12,
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.RdpVersionHighest))]
         Highest = 1000
     }
 }

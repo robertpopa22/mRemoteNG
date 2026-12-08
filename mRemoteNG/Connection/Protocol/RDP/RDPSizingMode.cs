@@ -6,13 +6,13 @@ namespace mRemoteNG.Connection.Protocol.RDP
 {
     public enum RDPSizingMode
     {
-        [Description("None")]
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.None))]
         None,
 
         [LocalizedAttributes.LocalizedDescription(nameof(Language.SmartSize))]
         SmartSize,
 
-        [LocalizedAttributes.LocalizedDescription("Smart Size (Aspect Ratio)")]
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.SmartSizeAspectRatio))]
         SmartSizeAspect
     }
 }

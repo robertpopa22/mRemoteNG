@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using mRemoteNG.Config;
 using mRemoteNG.Connection;
+using mRemoteNG.Resources.Language;
 
 namespace mRemoteNG.UI.Forms
 {
@@ -38,13 +40,13 @@ namespace mRemoteNG.UI.Forms
 
             if (_selectedConnections.Count == 0)
             {
-                SetStatus("No connections selected.");
+                SetStatus(Language.PresetNoConnectionsSelected);
             }
         }
 
         private void InitializeComponent()
         {
-            Text = "Connection Presets";
+            Text = Language.ConnectionPresetsTitle;
             ClientSize = new Size(460, 360);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -56,7 +58,7 @@ namespace mRemoteNG.UI.Forms
             {
                 AutoSize = true,
                 Location = new Point(12, 12),
-                Text = "Available presets:"
+                Text = Language.AvailablePresets
             };
 
             _presetListBox.Location = new Point(12, 32);
@@ -67,7 +69,7 @@ namespace mRemoteNG.UI.Forms
             {
                 AutoSize = true,
                 Location = new Point(225, 12),
-                Text = "Preset name:"
+                Text = Language.PresetNameLabel
             };
 
             _presetNameTextBox.Location = new Point(225, 32);
@@ -76,17 +78,17 @@ namespace mRemoteNG.UI.Forms
 
             _savePresetButton.Location = new Point(225, 67);
             _savePresetButton.Size = new Size(220, 30);
-            _savePresetButton.Text = "Save / Update from Selection";
+            _savePresetButton.Text = Language.PresetSaveUpdateFromSelection;
             _savePresetButton.Click += SavePresetButton_Click;
 
             _applyPresetButton.Location = new Point(225, 107);
             _applyPresetButton.Size = new Size(220, 30);
-            _applyPresetButton.Text = "Apply to Selection";
+            _applyPresetButton.Text = Language.PresetApplyToSelection;
             _applyPresetButton.Click += ApplyPresetButton_Click;
 
             _deletePresetButton.Location = new Point(225, 147);
             _deletePresetButton.Size = new Size(220, 30);
-            _deletePresetButton.Text = "Delete Preset";
+            _deletePresetButton.Text = Language.PresetDelete;
             _deletePresetButton.Click += DeletePresetButton_Click;
 
             _statusLabel.Location = new Point(12, 292);
@@ -96,7 +98,7 @@ namespace mRemoteNG.UI.Forms
 
             _closeButton.Location = new Point(370, 324);
             _closeButton.Size = new Size(75, 25);
-            _closeButton.Text = "Close";
+            _closeButton.Text = Language._Close;
             _closeButton.Click += CloseButton_Click;
 
             AcceptButton = _applyPresetButton;
@@ -173,65 +175,65 @@ namespace mRemoteNG.UI.Forms
         {
             if (_selectedConnections.Count == 0)
             {
-                SetStatus("No connections selected.");
+                SetStatus(Language.PresetNoConnectionsSelected);
                 return;
             }
 
             string presetName = _presetNameTextBox.Text.Trim();
             if (string.IsNullOrWhiteSpace(presetName))
             {
-                SetStatus("Preset name is required.");
+                SetStatus(Language.PresetNameRequired);
                 return;
             }
 
             bool saveSucceeded = _presetService.SavePreset(presetName, _selectedConnections[0]);
             if (!saveSucceeded)
             {
-                SetStatus("Preset could not be saved.");
+                SetStatus(Language.PresetSaveFailed);
                 return;
             }
 
             LoadPresetNames(presetName);
-            SetStatus($"Preset '{presetName}' saved.");
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Language.PresetSavedFormat, presetName));
         }
 
         private void ApplyPresetButton_Click(object? sender, EventArgs e)
         {
             if (_presetListBox.SelectedItem is not string presetName)
             {
-                SetStatus("Select a preset to apply.");
+                SetStatus(Language.PresetSelectToApply);
                 return;
             }
 
             bool applySucceeded = _presetService.ApplyPreset(presetName, _selectedConnections);
             if (!applySucceeded)
             {
-                SetStatus($"Preset '{presetName}' could not be applied.");
+                SetStatus(string.Format(CultureInfo.CurrentCulture, Language.PresetApplyFailedFormat, presetName));
                 return;
             }
 
             PresetApplied = true;
-            SetStatus($"Preset '{presetName}' applied to {_selectedConnections.Count} connection(s).");
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Language.PresetAppliedFormat, presetName, _selectedConnections.Count));
         }
 
         private void DeletePresetButton_Click(object? sender, EventArgs e)
         {
             if (_presetListBox.SelectedItem is not string presetName)
             {
-                SetStatus("Select a preset to delete.");
+                SetStatus(Language.PresetSelectToDelete);
                 return;
             }
 
             bool deleted = _presetService.DeletePreset(presetName);
             if (!deleted)
             {
-                SetStatus($"Preset '{presetName}' could not be deleted.");
+                SetStatus(string.Format(CultureInfo.CurrentCulture, Language.PresetDeleteFailedFormat, presetName));
                 return;
             }
 
             _presetNameTextBox.Clear();
             LoadPresetNames();
-            SetStatus($"Preset '{presetName}' deleted.");
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Language.PresetDeletedFormat, presetName));
         }
 
         private void CloseButton_Click(object? sender, EventArgs e)

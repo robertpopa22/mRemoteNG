@@ -39,7 +39,7 @@ namespace mRemoteNG.Tree.Root
 
         #region Public Properties
 
-        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous)),
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
          Browsable(true),
          LocalizedAttributes.LocalizedDefaultValue(nameof(Language.Connections)),
          LocalizedAttributes.LocalizedDisplayName(nameof(Language.Name)),
@@ -55,7 +55,7 @@ namespace mRemoteNG.Tree.Root
             set => SetField(ref _name, value, nameof(Name));
         }
         
-        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous)),
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
          Browsable(true),
          LocalizedAttributes.LocalizedDisplayName(nameof(Language.PasswordProtect)),
          LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionPasswordProtect)),
@@ -70,10 +70,10 @@ namespace mRemoteNG.Tree.Root
             set => SetField(ref _password, value, nameof(Password));
         }
 
-        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous)),
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
          Browsable(true),
-         DisplayName("Auto lock on minimize"),
-         Description("Require master password when restoring the app after minimize."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.AutoLockOnMinimize)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionAutoLockOnMinimize)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
         public bool AutoLockOnMinimize
         {
@@ -81,10 +81,10 @@ namespace mRemoteNG.Tree.Root
             set => SetField(ref _autoLockOnMinimize, value, nameof(AutoLockOnMinimize));
         }
 
-        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous)),
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
          Browsable(true),
-         DisplayName("Two-Factor Authentication (TOTP)"),
-         Description("Require a TOTP code from an authenticator app in addition to the master password."),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.TwoFactorAuthTotp)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionTwoFactorAuthTotp)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
         public bool TotpEnabled
         {
