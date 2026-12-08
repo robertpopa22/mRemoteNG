@@ -8,9 +8,9 @@
   ],
   "author": "jblion",
   "created_at": "2026-11-30T20:27:46Z",
-  "github_updated_at": "2026-12-03T19:35:22Z",
+  "github_updated_at": "2026-12-05T11:43:25Z",
   "body_snippet": "**What happens** (and what you expected instead):\n\nFrench translation is missing in various parts of the application.\n* In all menus\n* In options menus: \n\n\"Démarrer / Quitter\" panel :\n\n<img width=\"1294\" height=\"658\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4dd80575-9aea-419b-af93-b97bf546634c\" />\n\n\"Apparence\" panel :\n\n<img width=\"1604\" height=\"686\" alt=\"image\" src=\"https://github.com/user-attachments/assets/64e86a01-1f8d-4ce4-bdf3-fff84e0234a3\" />\n\n\"Connexions\" panel : \n\n<img ...",
-  "our_status": "testing",
+  "our_status": "triaged",
   "priority": null,
   "target_release": "nightly",
   "our_branch": null,
@@ -45,6 +45,16 @@
       "branch": null,
       "release": "nightly",
       "comment_posted": true
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-08",
+      "type": "triaged",
+      "description": "Status changed to triaged",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
     }
   ],
   "comments": [
@@ -74,12 +84,21 @@
       "is_ours": true,
       "analyzed": false,
       "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABu02bLg",
+      "author": "jblion",
+      "date": "2026-12-05T11:43:25Z",
+      "snippet": "Configuration panel is not totally translated. Here are some screenshots: \n\n<img width=\"662\" height=\"1244\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2331afb2-f7e1-47af-bb2e-0e57a6ecd636\" />\n\n<img width=\"652\" height=\"1588\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fb3ea028-3f90-4287-acf9-f2da02d842a8\" />\n\n<img width=\"652\" height=\"1576\" alt=\"image\" src=\"https://github.com/user-attachments/assets/583a59c2-70c7-48e2-ad7a-2e5525a7bff4\" />\n\n<img width=\"630\" height=\"...",
+      "is_ours": false,
+      "analyzed": false,
+      "action_needed": true
     }
   ],
-  "comments_cursor": "2026-12-03T19:35:22Z",
-  "unread_comments": 1,
+  "comments_cursor": "2026-12-05T11:43:25Z",
+  "unread_comments": 2,
   "needs_action": true,
-  "waiting_for_us": false,
-  "last_synced": "2026-12-03T19:35:53Z",
-  "notes": "2026-12-01: 3272342c6, b87b7c3c3, and 3a4b9f67b translated the 9 Options pages in reporter screenshots and preserved top-level menu bar captions across theme changes. Audit of UI/Menu, ConnectionContextMenu, MultiSshToolStrip, and SmartGroupRoot/ConnectedGroupNode/RecentGroupNode found remaining hardcoded English literals and missing Language.fr.resx entries across File, Sessions, View, Tools, Help menus and tree context menu ('In all menus'). Preparing fix candidate."
+  "waiting_for_us": true,
+  "last_synced": "2026-12-08T19:24:56Z",
+  "notes": "2026-12-08: Reporter jblion posted 4 screenshots of Configuration panel in French (Properties, Inheritance, Default Properties, Default Inheritance) showing untranslated DisplayName/LocalizedDisplayName/LocalizedDisplayNameInherit rows and duplicate Connexion category headers. Classifying as fix (triaged)."
 }

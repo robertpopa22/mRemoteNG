@@ -18,7 +18,7 @@ In {{PUBLISHED_NIGHTLY_COMMIT_AND_BUILD}}, mRemoteNG now delays `Process.Exited`
 
 On our isolated Windows Server 2025 lab VM (Firefox 152.0.6 x64, 96 DPI), clicking a pinned toolbar tool configured with `-new-instance -no-remote -profile "%LOCALAPPDATA%\..." --kiosk about:blank`:
 - **Before the change:** reproduced your exact log (`Connection Event Closed` → `Tracking process changed` → `Cannot access a disposed object. Object name: 'mRemoteNG.Connection.InterfaceControl'`) and killed Firefox.
-- **After the change:** created the `%LOCALAPPDATA%` profile folder automatically, logged `Tracking process changed from PID 6188 to PID 8012` and `Int App Handle: 1049472`, docked Firefox centered inside the `668×499` `Tools` tab (`rect=(290,117)-(958,616)` inside `mainRect=(51,36)-(972,684)`), and kept the tab open without closing, alongside 4,200 automated unit checks and `#222`'s Edge integration check.
+- **After the change:** created the `%LOCALAPPDATA%` profile folder automatically, logged `Tracking process changed from PID 6188 to PID 8012` and `Int App Handle: 1049472`, docked Firefox centered inside the `668×499` `Tools` tab (`rect=(290,117)-(958,616)` inside `mainRect=(51,36)-(972,684)`), and kept the tab open without closing, alongside 4,205 automated unit checks and `#222`'s Edge integration check.
 
 Not checked here: your Windows 11 25H2 desktop, Firefox ESR 153.5.1esr, live `https://github.com` rendering (the lab VM runs offline against `about:blank`), your existing named `Schorsch` profile (`-P "Schorsch"`), or multi-monitor / high-DPI resizing—so your test on your setup is still the real end-to-end proof. Please let us know how that parameter line behaves for you on the new nightly.
 
