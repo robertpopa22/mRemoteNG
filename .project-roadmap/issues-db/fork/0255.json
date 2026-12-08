@@ -2,15 +2,15 @@
   "number": 255,
   "repo": "robertpopa22/mRemoteNG",
   "title": "Client don't starts sometimes",
-  "state": "open",
+  "state": "closed",
   "labels": [
     "bug"
   ],
   "author": "xPortu",
   "created_at": "2026-11-20T08:10:48Z",
-  "github_updated_at": "2026-12-01T07:44:57Z",
+  "github_updated_at": "2026-12-08T20:42:03Z",
   "body_snippet": "Sometimes, when I open the mremoteNG client, it fails to launch.\n\nThe mRemote banner appears and then disappears, and the program doesn't open. This happens to me constantly and is only resolved after a while or by restarting the computer; sometimes even that doesn't work.\n\nI'm testing with release 1.84 and also with today's latest nightly build.\n\nLog attached:\n\n2026-11-20T09:06:44.182+01:00 mono_ms=69 pid=67440 app_session=9e042716699a [2] INFO  - [Perf] event=process_start version=1.84.0.3716 ...",
-  "our_status": "needs_info",
+  "our_status": "wontfix",
   "priority": null,
   "target_release": null,
   "our_branch": null,
@@ -55,6 +55,16 @@
       "branch": null,
       "release": null,
       "comment_posted": true
+    },
+    {
+      "seq": 5,
+      "date": "2026-12-08",
+      "type": "wontfix",
+      "description": "Status changed to wontfix",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": false
     }
   ],
   "comments": [
@@ -75,12 +85,21 @@
       "is_ours": true,
       "analyzed": false,
       "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABwNxU0g",
+      "author": "robertpopa22",
+      "date": "2026-12-08T20:42:02Z",
+      "snippet": "unanswered\n\nWe have not heard back since our 26 November and 1 December requests for the error window text or the `event=exception` log lines (including `native_error`) on a build containing commit `84ee80c` / `9801ce1cc`, so we are closing this issue under our seven-day silence rule to keep the open list focused on active work.\n\nWhat was checked here: the secondary crash that made the application vanish silently after the splash screen while reporting an early startup failure (`FrmMain.Default`...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-01T07:44:57Z",
+  "comments_cursor": "2026-12-08T20:42:03Z",
   "unread_comments": 0,
   "needs_action": false,
   "waiting_for_us": false,
-  "last_synced": "2026-12-01T17:00:49Z",
-  "notes": "2026-11-30: 9801ce1cc fixes the secondary crash: both exception handlers read FrmMain.Default while it was still inside its Lazy factory, re-entering it (InvalidOperationException, fatal). Handlers now show the crash dialog ownerless when FrmMain does not exist yet; Shutdown.Quit is guarded; exception log adds native_error for Win32Exception. Grok Build and Antigravity independently derived the same re-entry; both identify the Quick Connect combo as the only ComboBox built before FrmMain finishes (structural, not in log). ComboBox CreateWindowEx failure cause still unknown (desktop heap/quota hypothesis unproven). Verified: build, 4185/4185 tests, 3/3 lab startup scenarios; the crash path itself was not exercised in the lab. Reply of 2026-11-26 stands; D10 unanswered close due from 2026-12-03."
+  "last_synced": "2026-12-08T20:55:20Z",
+  "notes": "Closed unanswered (not planned) under Charter D10 after 7.48 days without reporter trace/reply"
 }

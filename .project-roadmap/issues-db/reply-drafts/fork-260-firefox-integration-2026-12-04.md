@@ -14,7 +14,7 @@ Three separate Windows behaviors interacted when docking Firefox:
 3. **`--kiosk` panel sizing:** Once Firefox transitions to `--kiosk`, it strips `WS_CAPTION` and clamps `MoveWindow` (`WM_GETMINMAXINFO`) to full monitor dimensions instead of the mRemoteNG panel size.
 
 ### 3. What we observed in our lab and what remains to check on your setup
-In {{PUBLISHED_NIGHTLY_COMMIT_AND_BUILD}}, mRemoteNG now delays `Process.Exited` attachment until reparenting succeeds (across `IntegratedProgram`, `Winbox`, `VMRC`, `AnyDesk`, and `MSRA`), skips untitled `MozillaDialogClass` splash windows while keeping titled dialogs dockable, and resizes borderless `--kiosk` windows with `SetWindowPos(..., SWP_NOSENDCHANGING)` so they fit the panel.
+In commit `5c0c1af03` (published in the `20261208` [nightly build](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly), `1.84.0.3823` / `adf6cbf`), mRemoteNG now delays `Process.Exited` attachment until reparenting succeeds (across `IntegratedProgram`, `Winbox`, `VMRC`, `AnyDesk`, and `MSRA`), skips untitled `MozillaDialogClass` splash windows while keeping titled dialogs dockable, and resizes borderless `--kiosk` windows with `SetWindowPos(..., SWP_NOSENDCHANGING)` so they fit the panel.
 
 On our isolated Windows Server 2025 lab VM (Firefox 152.0.6 x64, 96 DPI), clicking a pinned toolbar tool configured with `-new-instance -no-remote -profile "%LOCALAPPDATA%\..." --kiosk about:blank`:
 - **Before the change:** reproduced your exact log (`Connection Event Closed` → `Tracking process changed` → `Cannot access a disposed object. Object name: 'mRemoteNG.Connection.InterfaceControl'`) and killed Firefox.

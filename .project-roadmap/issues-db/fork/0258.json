@@ -8,9 +8,9 @@
   ],
   "author": "jblion",
   "created_at": "2026-11-30T20:27:46Z",
-  "github_updated_at": "2026-12-05T11:43:25Z",
+  "github_updated_at": "2026-12-08T20:54:23Z",
   "body_snippet": "**What happens** (and what you expected instead):\n\nFrench translation is missing in various parts of the application.\n* In all menus\n* In options menus: \n\n\"Démarrer / Quitter\" panel :\n\n<img width=\"1294\" height=\"658\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4dd80575-9aea-419b-af93-b97bf546634c\" />\n\n\"Apparence\" panel :\n\n<img width=\"1604\" height=\"686\" alt=\"image\" src=\"https://github.com/user-attachments/assets/64e86a01-1f8d-4ce4-bdf3-fff84e0234a3\" />\n\n\"Connexions\" panel : \n\n<img ...",
-  "our_status": "triaged",
+  "our_status": "testing",
   "priority": null,
   "target_release": "nightly",
   "our_branch": null,
@@ -55,6 +55,16 @@
       "branch": null,
       "release": null,
       "comment_posted": false
+    },
+    {
+      "seq": 5,
+      "date": "2026-12-08",
+      "type": "testing",
+      "description": "Configuration panel French localization and category deduplication published in nightly 1.84.0.3823 (8430442aa / adf6cbf)",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -93,12 +103,21 @@
       "is_ours": false,
       "analyzed": false,
       "action_needed": true
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABwOE5gw",
+      "author": "robertpopa22",
+      "date": "2026-12-08T20:54:23Z",
+      "snippet": "Thank you for clarifying that `#258` and `#259` are separate issues, for pointing out the theme-switch step in the earlier test (which we removed so the French UI check now asserts directly at startup), and especially for posting the four `Configuration` panel screenshots—having `Properties`, `Inheritance`, `Default Properties`, and `Default Inheritance` side by side immediately exposed four separate mechanisms that our earlier menu/toolbar/Options pass had not touched:\r\n\r\n1. **Hard-coded Englis...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-05T11:43:25Z",
+  "comments_cursor": "2026-12-08T20:54:23Z",
   "unread_comments": 2,
   "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-12-08T19:24:56Z",
+  "waiting_for_us": false,
+  "last_synced": "2026-12-08T20:55:18Z",
   "notes": "2026-12-08: Reporter jblion posted 4 screenshots of Configuration panel in French (Properties, Inheritance, Default Properties, Default Inheritance) showing untranslated DisplayName/LocalizedDisplayName/LocalizedDisplayNameInherit rows and duplicate Connexion category headers. Classifying as fix (triaged)."
 }

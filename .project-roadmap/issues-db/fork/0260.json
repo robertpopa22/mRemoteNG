@@ -6,11 +6,11 @@
   "labels": [],
   "author": "judaspriest",
   "created_at": "2026-12-04T07:46:25Z",
-  "github_updated_at": "2026-12-04T07:46:25Z",
+  "github_updated_at": "2026-12-08T20:54:12Z",
   "body_snippet": "Hello :-)\n\nThis issue is ongoing and never worked before.\n\nThanks to #222 and to @robertpopa22 who fixed this issue, I want to create now an External Tool with Mozilla Firefox ESR (Extended Support Release), that is also pinned to the \"symbol bar\" - it's an url which shall be opened in Firefox ESR and also integrated inside the mRemoteNG Panel.\n\nOS = Windows 11 25H2\nMozilla Firefox ESR = 153.5.1esr (64bit)\n\nFirefox Command Line Options:\n[https://wiki.mozilla.org/Firefox/CommandLineOptions](url)\n...",
-  "our_status": "triaged",
+  "our_status": "testing",
   "priority": null,
-  "target_release": null,
+  "target_release": "nightly",
   "our_branch": null,
   "our_pr": null,
   "iterations": [
@@ -23,13 +23,33 @@
       "branch": null,
       "release": null,
       "comment_posted": false
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-08",
+      "type": "testing",
+      "description": "Firefox External Tools integration fix published in nightly 1.84.0.3823 (5c0c1af03 / adf6cbf)",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
-  "comments": [],
-  "comments_cursor": "2026-12-04T07:46:25Z",
+  "comments": [
+    {
+      "id": "IC_kwDORKxwDc8AAAABwOEmvg",
+      "author": "robertpopa22",
+      "date": "2026-12-08T20:54:12Z",
+      "snippet": "Thank you for posting both External Tool definitions and both `mRemoteNG Connection Manager.log` excerpts—the exact sequence of `Event Connection closed` followed by `Tracking process changed from PID 3756 to PID 7528` and `ObjectDisposedException` on `InterfaceControl` pinned down what happened in both tries.\r\n\r\n### 1. Why the first try failed (`-CreateProfile ... && firefox.exe ...`)\r\nExternal Tools launches `firefox.exe` directly (`UseShellExecute = false`) rather than through `cmd.exe`, so `...",
+      "is_ours": true,
+      "analyzed": false,
+      "action_needed": false
+    }
+  ],
+  "comments_cursor": "2026-12-08T20:54:12Z",
   "unread_comments": 0,
-  "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-12-04T09:37:30Z",
+  "needs_action": false,
+  "waiting_for_us": false,
+  "last_synced": "2026-12-08T20:55:18Z",
   "notes": "2026-12-04: Fix class. IntegratedProgram/ExternalProcessProtocolBase subscribes _process.Exited += ProcessExited before window discovery finishes; Firefox launcher PID exits immediately after spawning browser PID, firing Event_Closed and disposing InterfaceControl before SetParent, then Close() kills the newly spawned Firefox window."
 }
