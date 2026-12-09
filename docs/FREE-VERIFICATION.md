@@ -115,11 +115,11 @@ pwsh -NoProfile -File ./scripts/run-mutation-tests.ps1 -OutputDirectory "$env:TE
 ```
 
 The local tool manifest pins Stryker.NET 5.1.0. The pilot under `tests/mutation`
-links the real `MainWindowPlacement.cs` and its NUnit tests rather
-than copying product behavior. The separate projects avoid COM build constraints
-and the application suite's WinForms startup fixture. This does **not** measure
-the entire application, its UI or RDP behavior. No production source or existing
-test was changed by the initial integration.
+links the real `MainWindowPlacement.cs`, `RdpAdaptiveResolution.cs` and
+`RdpNetworkStats.cs` source files and their NUnit tests rather than copying
+product behavior. The separate projects avoid COM build constraints and the
+application suite's WinForms startup fixture. This does **not** measure the
+entire application, its UI or COM ActiveX integration.
 
 Read `reports/mutation-report.html` and `reports/mutation-report.json` under the
 output directory. The initial result was **62.07%**: 65 generated mutants,
@@ -138,7 +138,22 @@ The pilot now scores **100.00%: 48 of 48 scored mutants killed**, with 54 genera
 uncovered mutants or timeouts remain. Fewer mutants are generated because the
 handwritten branches no longer exist; this is not a like-for-like 65-mutant run.
 Scope, thresholds and exclusions are unchanged. The report's source was compared
-with the product file. This result still covers only the placement pilot.
+with the product file.
+
+On 9 December 2026 the pilot was expanded to link `RdpAdaptiveResolution.cs` and
+`RdpNetworkStats.cs` alongside `MainWindowPlacement.cs` (67 NUnit tests total).
+The initial three-file pass scored **68.56%** across 440 generated mutants
+(75 uncovered in `RecordProbe` / `ComputeProbeWindow` plus 36 boundary survivors).
+Adding explicit boundary tests for non-zero timestamps, exact window/threshold
+cutoffs, asymmetric four-sample medians, `Reset()` queue clearing, probe loss-band
+transitions and sleep-cancelled open outages raised the three-file pilot to
+**99.15%**: **350 of 353 scored mutants eliminated** (345 killed, 5 timeouts,
+3 equivalent survivors — `List<uint>(MaxSteps + 1)` initial capacity,
+`_probeWindow.Count > 1` vs `>= 1` on monotonic timestamps, and empty-window
+zero division saturation — 0 uncovered, 36 ignored, 51 compile errors). Per-file
+scores are **100.00%** (`48/48`) on `MainWindowPlacement.cs`, **99.21%**
+(`126/127`) on `RdpAdaptiveResolution.cs`, and **98.88%** (`176/178`) on
+`RdpNetworkStats.cs`. This still covers only the three linked pure-logic modules.
 
 ## Sonar coverage verification
 

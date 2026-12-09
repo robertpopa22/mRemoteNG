@@ -249,6 +249,18 @@ namespace mRemoteNG.Connection.Protocol.RDP
             }
         }
 
+        /// <summary>
+        /// Discards an open outage without adding its elapsed time to the session total, used when
+        /// automatic reconnection is stopped because the client machine was asleep (#212).
+        /// </summary>
+        internal void CancelOpenOutage()
+        {
+            lock (_sync)
+            {
+                _outageStartMs = null;
+            }
+        }
+
         /// <summary>The whole connection so far. Returns <c>null</c> when nothing was ever recorded.</summary>
         internal RdpNetworkSummary? Summary(long nowMs)
         {

@@ -5,6 +5,9 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="mRemoteNGMutationTests" />
     <Compile Include="../../../mRemoteNG/Tools/MainWindowPlacement.cs" Link="MainWindowPlacement.cs" />
+    <Compile Include="../../../mRemoteNG/Connection/Protocol/RDP/RdpAdaptiveResolution.cs" Link="RdpAdaptiveResolution.cs" />
+    <Compile Include="../../../mRemoteNG/Connection/Protocol/RDP/RdpNetworkStats.cs" Link="RdpNetworkStats.cs" />
   </ItemGroup>
 </Project>

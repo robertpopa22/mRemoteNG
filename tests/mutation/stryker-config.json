@@ -3,7 +3,11 @@
     "project": "mRemoteNGMutationSource.csproj",
     "configuration": "Release",
     "concurrency": 1,
-    "mutate": ["**/MainWindowPlacement.cs"],
+    "mutate": [
+      "**/MainWindowPlacement.cs",
+      "**/RdpAdaptiveResolution.cs",
+      "**/RdpNetworkStats.cs"
+    ],
     "reporters": ["html", "json"],
     "break-on-initial-test-failure": true
   }

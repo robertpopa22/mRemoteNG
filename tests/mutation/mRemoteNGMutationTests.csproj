@@ -9,7 +9,9 @@
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />
     <ProjectReference Include="Source/mRemoteNGMutationSource.csproj" />
-    <!-- Reuse the fixture without loading the WinForms suite's assembly-wide setup. -->
+    <!-- Reuse the fixtures without loading the WinForms suite's assembly-wide setup. -->
     <Compile Include="../../mRemoteNGTests/Tools/MainWindowPlacementTests.cs" Link="MainWindowPlacementTests.cs" />
+    <Compile Include="../../mRemoteNGTests/Connection/Protocol/RDP/RdpAdaptiveResolutionTests.cs" Link="RdpAdaptiveResolutionTests.cs" />
+    <Compile Include="../../mRemoteNGTests/Connection/Protocol/RDP/RdpNetworkStatsTests.cs" Link="RdpNetworkStatsTests.cs" />
   </ItemGroup>
 </Project>

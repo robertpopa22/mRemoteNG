@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using mRemoteNG.Connection;
 using mRemoteNG.Connection.Protocol.RDP;
@@ -138,6 +139,82 @@ namespace mRemoteNGTests.Connection.Protocol.RDP
             Assert.That(moved, Is.True);
             Assert.That(settled, Is.False);
             Assert.That(fullscreen, Is.False);
+        }
+
+        [Test]
+        public void AdaptiveScaleDoesNotApplyWhileAutoReconnectIsInProgress()
+        {
+            Assert.That(
+                RdpProtocol8.ShouldApplyAdaptiveScale(
+                    enabled: true,
+                    autoReconnectInProgress: true,
+                    desiredScale: 100,
+                    appliedScale: 125,
+                    hasNewDecision: true,
+                    retryTimerRunning: false),
+                Is.False);
+        }
+
+        [Test]
+        public void AdaptiveScaleAppliesOnLateProbeOncePostLoginRetryTimerHasStopped()
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(
+                    RdpProtocol8.ShouldApplyAdaptiveScale(
+                        enabled: true,
+                        autoReconnectInProgress: false,
+                        desiredScale: 100,
+                        appliedScale: 125,
+                        hasNewDecision: false,
+                        retryTimerRunning: true),
+                    Is.False,
+                    "active retry timer already owns the next attempt");
+                Assert.That(
+                    RdpProtocol8.ShouldApplyAdaptiveScale(
+                        enabled: true,
+                        autoReconnectInProgress: false,
+                        desiredScale: 100,
+                        appliedScale: 125,
+                        hasNewDecision: false,
+                        retryTimerRunning: false),
+                    Is.True,
+                    "a probe after the 90 s backoff window applies the still-unapplied reduction");
+                Assert.That(
+                    RdpProtocol8.ShouldApplyAdaptiveScale(
+                        enabled: true,
+                        autoReconnectInProgress: false,
+                        desiredScale: 100,
+                        appliedScale: 100,
+                        hasNewDecision: false,
+                        retryTimerRunning: false),
+                    Is.False);
+                Assert.That(
+                    RdpProtocol8.ShouldApplyAdaptiveScale(
+                        enabled: false,
+                        autoReconnectInProgress: false,
+                        desiredScale: 100,
+                        appliedScale: 125,
+                        hasNewDecision: true,
+                        retryTimerRunning: false),
+                    Is.False);
+            });
+        }
+
+        [Test]
+        public void AdaptiveRetryScheduleBacksOffAcrossNinetySecondsAndStops()
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(RdpProtocol8.AdaptiveRetryDelaysMs.Sum(), Is.EqualTo(90_000));
+                Assert.That(RdpProtocol8.NextAdaptiveRetryDelayMs(-1), Is.Null);
+                Assert.That(RdpProtocol8.NextAdaptiveRetryDelayMs(0), Is.EqualTo(2_000));
+                Assert.That(RdpProtocol8.NextAdaptiveRetryDelayMs(RdpProtocol8.AdaptiveRetryDelaysMs.Length - 1), Is.EqualTo(15_000));
+                Assert.That(RdpProtocol8.NextAdaptiveRetryDelayMs(RdpProtocol8.AdaptiveRetryDelaysMs.Length), Is.Null);
+                Assert.That(RdpProtocol8.ShouldLogDeferredAdaptiveScale(0, 100), Is.True);
+                Assert.That(RdpProtocol8.ShouldLogDeferredAdaptiveScale(100, 100), Is.False);
+                Assert.That(RdpProtocol8.ShouldLogDeferredAdaptiveScale(100, 125), Is.True);
+            });
         }
 
         private sealed class Rdp8Probe : RdpProtocol8

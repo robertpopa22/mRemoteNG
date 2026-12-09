@@ -69,6 +69,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
         // library load make that one slower, so the open that pays for it says so.
         private static int s_anyControlCreated;
         private readonly RdpPhaseClock _phaseClock = new();
+        protected bool IsAutoReconnectInProgress => _phaseClock.AutoReconnectInProgress;
         private RdpInputDiagnostics? _inputDiagnostics;
         protected uint DesktopScaleFactor
         {
@@ -2097,6 +2098,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
             // #212: the client was suspended since the session was last alive. Resuming the
             // session now could take it from whoever is using it, so the user decides.
+            _networkStats.CancelOpenOutage();
             RuntimeDiagnostics.RdpPhase(_diagnosticRdpSession, "auto_reconnect_stopped_after_resume",
                 _phaseClock.ElapsedMs, RdpVersion?.ToString(),
                 disconnectReason, (uint)attemptCount);
@@ -2229,18 +2231,21 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private void RDPEvent_OnAutoReconnected()
         {
             _inputDiagnostics?.SetPhase(RdpInputPhase.Connected);
-            long outageMs = _networkStats.Reconnected(Environment.TickCount64);
-            RuntimeDiagnostics.RdpReconnect(_diagnosticRdpSession, "reconnected", null, null, outageMs);
-            _linkProbe?.Reconnected();
-            if (_zoomLevel != 100)
-                ForgetZoom();
-
             ArcDiag("OnAutoReconnected");
             // #212: an attempt that began before a sleep can complete after resume with no further
             // OnAutoReconnecting. By now the remote session is attached again; disconnecting at once
             // limits how long it is held, it cannot undo the takeover.
             if (_arcGate.StoppedAfterResume || !_arcGate.InFlightAttemptMayStand(Environment.TickCount64, DateTime.UtcNow))
+            {
                 StopAutoReconnectAfterResume("completed");
+                return;
+            }
+
+            long outageMs = _networkStats.Reconnected(Environment.TickCount64);
+            RuntimeDiagnostics.RdpReconnect(_diagnosticRdpSession, "reconnected", null, null, outageMs);
+            _linkProbe?.Reconnected();
+            if (_zoomLevel != 100)
+                ForgetZoom();
         }
 
         private void ArcLivenessTimer_Tick(object? sender, EventArgs e)
@@ -2265,6 +2270,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private void StopAutoReconnectAfterResume(string point)
         {
             if (Volatile.Read(ref _closeStarted) != 0) return;
+            _networkStats.CancelOpenOutage();
             RuntimeDiagnostics.RdpPhase(_diagnosticRdpSession, "auto_reconnect_stopped_after_resume_" + point,
                 _phaseClock.ElapsedMs, RdpVersion?.ToString());
             Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,

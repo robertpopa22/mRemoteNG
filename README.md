@@ -44,7 +44,7 @@ If this fork is useful to you, please star it. Community tools we rely on set a 
     <img alt="Semgrep CE: 729 files fully parsed, two SQL findings reviewed" src="https://img.shields.io/badge/Semgrep%20CE-729%20parsed%20%2F%202%20reviewed-blue?style=for-the-badge&logo=semgrep">
   </a>
   <a href="docs/FREE-VERIFICATION.md#strykernet-mutation-pilot">
-    <img alt="Stryker.NET window-placement pilot: 100 percent mutation score" src="https://img.shields.io/badge/Stryker.NET-pilot%20100%25-brightgreen?style=for-the-badge">
+    <img alt="Stryker.NET three-module pilot: 99.15 percent mutation score" src="https://img.shields.io/badge/Stryker.NET-pilot%2099.15%25-brightgreen?style=for-the-badge">
   </a>
   <a href="docs/FREE-VERIFICATION.md#coderabbit-oss">
     <img alt="CodeRabbit GitHub review verified on PR 245" src="https://img.shields.io/badge/CodeRabbit-review%20verified-blue?style=for-the-badge&logo=coderabbit">
@@ -112,9 +112,9 @@ mRemoteNG ships entirely from GitHub Releases with a deliberately small, predict
 
 **On the road:** each RDP session measures its own link (round trip, jitter, losses) to the endpoint it is connected to, every 15 seconds, and writes it to the log. An experimental **adaptive resolution** mode, off by default, renders the session smaller while the link is struggling and zooms it back over the panel, so text and windows keep their size on screen; it returns to full resolution after five calm minutes. A fixed-resolution session smaller than its panel is now zoomed to fill the panel instead of sitting in a grey frame. Details are in [Recent work](#recent-work).
 
-**Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257](https://github.com/robertpopa22/mRemoteNG/issues/257)).
+**Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257, closed](https://github.com/robertpopa22/mRemoteNG/issues/257)).
 
-**Latest published verification — 3 December 2026.** Nightly x64 build 3816 (`46ef2b1ef`) passed all five GitHub Actions workflows. The Sonar Quality Gate passed with **85.6% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts). The corresponding local run passed **4,195 test executions** and **3/3** isolated Windows lab UI scenarios. The ZIP and MSI hashes match the release digests. [Commit](https://github.com/robertpopa22/mRemoteNG/commit/46ef2b1ef559e038f99d72f9e597dcff3926971b) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/47183756609) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/47183756613) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
+**Latest published verification — 9 December 2026.** Nightly x64 build `1.84.0.3823` (`adf6cbf84`) passed all five GitHub Actions workflows, with the Sonar Quality Gate green at **83.8% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts) and verified ZIP/MSI SHA-256 digests (`4,205/4,205` local tests and `2/2` French Config localization lab scenarios for [#258](https://github.com/robertpopa22/mRemoteNG/issues/258); [#257](https://github.com/robertpopa22/mRemoteNG/issues/257) closed as completed after seven days without regressions). Follow-up mobile-link refinements expand the local suite to **4,217/4,217** (`2/2` RDP auto-reconnect lab scenarios) and expand the Stryker.NET mutation pilot across `MainWindowPlacement`, `RdpAdaptiveResolution` and `RdpNetworkStats` to **99.15%** (`350/353` scored mutants eliminated). [Commit](https://github.com/robertpopa22/mRemoteNG/commit/adf6cbf84b6bfa80a33b46f85364d307a32dae3a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570828) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
 **Live theme switching — 3 December 2026.** On portable x64 build 3813 (`08763b2` / `3a4b9f67b`), jblion confirmed on Windows 11 200% (`fr-FR`) that switching themes updates docked windows, pane captions and pin/close icons, the auto-hide strip, the Options bottom bar, and buttons without restarting or closing open session tabs; a follow-up screenshot on build 3814 caught prebuilt non-`Theme` Options pages and the `Config` `PropertyGrid` scrollbar staying dark after switching to a light theme, now fixed on `main` across all 13 Options pages, existing Win32 control handles, and docked windows (`4,195/4,195` local unit tests and `3/3` isolated Windows lab UI scenarios, awaiting reporter re-test; Windows High Contrast still takes effect after a restart). [#259](https://github.com/robertpopa22/mRemoteNG/issues/259)
 
@@ -316,7 +316,7 @@ triaged and classified:
 - **duplicate** — merged with another issue tracking the same root cause
 
 **The fork's own inbox (checked 2026-12-02).** Since the fork started accepting reports directly,
-**121 issues have been opened by external reporters and 116 are closed**; 5 issues are open,
+**121 issues have been opened by external reporters and 117 are closed**; 4 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 
@@ -581,7 +581,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,205 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
+**4,217 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 1 December 2026.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 

@@ -1,7 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.Net.Http;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Runtime.Versioning;
+using System.Security.Authentication;
 using System.Threading.Tasks;
 using mRemoteNG.App.Info;
 using mRemoteNG.App.Initialization;
@@ -187,16 +191,48 @@ namespace mRemoteNG.App
                 return;
             }
 
+            if (!NetworkInterface.GetIsNetworkAvailable())
+            {
+                Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
+                    "Automatic update check skipped: network is unavailable.", true);
+                return;
+            }
+
             try
             {
                 await _appUpdate.GetUpdateInfoAsync();
                 // Update is available, but don't show the panel automatically at startup
                 // User can check for updates manually via Help > Check for Updates menu
             }
+            catch (Exception ex) when (IsTransientNetworkFailure(ex))
+            {
+                Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg,
+                    $"Automatic update check deferred (network unreachable: {ex.GetBaseException().Message}).", true);
+            }
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddExceptionMessage("CheckForUpdate() failed.", ex);
             }
+        }
+
+        internal static bool IsTransientNetworkFailure(Exception ex)
+        {
+            if (ex is OperationCanceledException)
+                return true;
+
+            bool hasSocketFailure = false;
+            for (Exception? current = ex; current != null; current = current.InnerException)
+            {
+                if (current is AuthenticationException)
+                    return false;
+                if (current is SocketException)
+                    hasSocketFailure = true;
+            }
+
+            return hasSocketFailure || ex is HttpRequestException
+            {
+                HttpRequestError: HttpRequestError.NameResolutionError or HttpRequestError.ConnectionError
+            };
         }
     }
 }

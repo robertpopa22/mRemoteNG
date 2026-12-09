@@ -2,13 +2,13 @@
   "number": 257,
   "repo": "robertpopa22/mRemoteNG",
   "title": "[v1.84.0 (Release 3716) x64 STABLE] [Feature Request] Pin Smart Groups (\"Recent\") to the top",
-  "state": "open",
+  "state": "closed",
   "labels": [],
   "author": "judaspriest",
   "created_at": "2026-11-27T11:21:33Z",
-  "github_updated_at": "2026-12-02T07:09:53Z",
+  "github_updated_at": "2026-12-09T19:05:34Z",
   "body_snippet": "Hello everybody,\n\nthis is not an issue, it's a feature request :)\n\nI am using v1.84.0 (Release 3716) x64 STABLE on Windows 11 25H2\n\nAs I have about 2500 Connections in my connections file, the folder \"Smart Groups\" --> \"Recent\" is no more visible in my tree view, because the connections are displayed first and the \"Smart Groups\" folder is at the very end.\n\nThe current display sorting in the tree view is the following:\n\n1. Connections from connections file (in my case, about 2500 entries)\n2. Putt...",
-  "our_status": "testing",
+  "our_status": "released",
   "priority": "P3-enhancement",
   "target_release": "nightly",
   "our_branch": null,
@@ -53,6 +53,16 @@
       "branch": null,
       "release": "nightly",
       "comment_posted": true
+    },
+    {
+      "seq": 5,
+      "date": "2026-12-09",
+      "type": "released",
+      "description": "Closed under D10 fixed/completed after 7 days without regressions on 2026-12-02 nightly build 3814",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -82,12 +92,21 @@
       "is_ours": true,
       "analyzed": true,
       "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABwsO00g",
+      "author": "robertpopa22",
+      "date": "2026-12-09T19:05:33Z",
+      "snippet": "fixed\n\n`File -> Options... -> Connections -> Pin Smart Groups to top of connection tree` shipped on 2 December in x64 nightly build 3814 (`fe7d384` / `e3928d9`, and remains in the current [rolling nightly](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly) `1.84.0.3823`, `adf6cbf`). With seven days passed and no issues reported, we are closing this request as completed to keep the open list focused on active work.\n\nWhat was checked here: automated unit tests plus an isolated Windows...",
+      "is_ours": true,
+      "analyzed": true,
+      "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-02T07:09:53Z",
+  "comments_cursor": "2026-12-09T19:05:34Z",
   "unread_comments": 0,
   "needs_action": false,
   "waiting_for_us": false,
-  "last_synced": "2026-12-02T07:09:53Z",
+  "last_synced": "2026-12-09T19:06:07Z",
   "notes": "2026-12-01: Reporter judaspriest confirmed (2026-12-01T14:31:31Z) that hiding Recent/Smart Groups during search when entries do not match is acceptable, so an opt-in Pin Smart Groups to top of connection tree setting in Options -> Connections with existing filter semantics fulfills the request without extra search sub-options."
 }

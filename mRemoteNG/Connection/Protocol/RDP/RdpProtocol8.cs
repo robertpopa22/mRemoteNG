@@ -46,8 +46,9 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private bool _smartSizeOffByUser;
         private System.Windows.Forms.Timer? _adaptiveRetryTimer;
         private int _adaptiveRetries;
-        internal const int AdaptiveRetryMs = 2000;
-        internal const int AdaptiveMaxRetries = 15;
+        private uint _deferredRemoteScale;
+        internal static readonly int[] AdaptiveRetryDelaysMs =
+            [2000, 2000, 3000, 5000, 5000, 8000, 10000, 10000, 15000, 15000, 15000];
         private Size _adaptiveTarget;
         private Size _remoteDesktopSize;
         private bool _adaptiveDisabled;
@@ -258,6 +259,13 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 return;
             }
 
+            if (IsAutoReconnectInProgress)
+            {
+                _adaptiveRetryTimer?.Stop();
+                DevLog.Write("SKIP: automatic reconnection in progress");
+                return;
+            }
+
             if (Control == null || InterfaceControl == null || Control.IsDisposed || InterfaceControl.IsDisposed)
             {
                 DevLog.Write($"SKIP: controls disposed");
@@ -368,6 +376,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
             base.BeginWindowedFullscreenSizing();
             // Windowed fullscreen always runs at the full size.
             _appliedRemoteScale = 0;
+            _deferredRemoteScale = 0;
         }
 
         internal override void UpdateWindowedFullscreenSizing()
@@ -420,6 +429,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
             // The full size was written back above; a reduced level comes back on the next pass.
             _appliedRemoteScale = 0;
+            _deferredRemoteScale = 0;
             if (AdaptiveRemoteScale(DesktopScaleFactor) < DesktopScaleFactor)
                 ScheduleDebouncedResize();
             else
@@ -679,15 +689,26 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 }
 
                 RdpAdaptiveResolutionDecision? decision = feed(_adaptive);
-                if (decision == null)
-                    return;
-
                 bool enabled = AdaptiveResolutionEnabled;
-                RuntimeDiagnostics.RdpResolutionDecision(DiagnosticSession, decision, baseScale,
-                    _adaptiveLadder[decision.FromLevel], _adaptiveLadder[decision.ToLevel], enabled);
+                if (decision != null)
+                {
+                    _adaptiveRetries = 0;
+                    _deferredRemoteScale = 0;
+                    RuntimeDiagnostics.RdpResolutionDecision(DiagnosticSession, decision, baseScale,
+                        _adaptiveLadder[decision.FromLevel], _adaptiveLadder[decision.ToLevel], enabled);
+                }
+
+                if (IsAutoReconnectInProgress)
+                {
+                    _adaptiveRetryTimer?.Stop();
+                    return;
+                }
+
                 // Fullscreen or a fixed resolution keeps the base scale; nothing to re-lay out then.
                 uint applied = _appliedRemoteScale == 0 ? baseScale : _appliedRemoteScale;
-                if (enabled && AdaptiveRemoteScale(baseScale) != applied)
+                uint desired = AdaptiveRemoteScale(baseScale);
+                bool retryRunning = _adaptiveRetryTimer is { Enabled: true };
+                if (ShouldApplyAdaptiveScale(enabled, IsAutoReconnectInProgress, desired, applied, decision != null, retryRunning))
                     DoResizeClient();
             }
             catch (Exception ex)
@@ -733,34 +754,60 @@ namespace mRemoteNG.Connection.Protocol.RDP
             _remoteDesktopSize = Size.Empty;
             _appliedRemoteScale = 0;
             _adaptiveRetries = 0;
+            _deferredRemoteScale = 0;
+            _adaptiveRetryTimer?.Stop();
             UpscaleFixedSession();
             if (AdaptiveResolutionEnabled && _adaptive is { Level: > 0 })
                 ScheduleDebouncedResize();
         }
 
+        internal static bool ShouldApplyAdaptiveScale(
+            bool enabled,
+            bool autoReconnectInProgress,
+            uint desiredScale,
+            uint appliedScale,
+            bool hasNewDecision,
+            bool retryTimerRunning) =>
+            enabled &&
+            !autoReconnectInProgress &&
+            desiredScale != appliedScale &&
+            (hasNewDecision || !retryTimerRunning);
+
+        internal static int? NextAdaptiveRetryDelayMs(int completedRetries) =>
+            completedRetries >= 0 && completedRetries < AdaptiveRetryDelaysMs.Length
+                ? AdaptiveRetryDelaysMs[completedRetries]
+                : null;
+
+        internal static bool ShouldLogDeferredAdaptiveScale(uint previouslyDeferredScale, uint targetScale) =>
+            previouslyDeferredScale != targetScale;
+
         /// <summary>
         /// The control answers "not ready" for a while after an automatic reconnection, also after
-        /// it has raised OnLoginComplete (field, 2026-10-20: refused 0.1 s after logon). The step is
-        /// asked again every two seconds, a bounded number of times; the next decision or logon
-        /// asks again after that.
+        /// it has raised OnLoginComplete (field, 2026-10-20: refused 0.1 s after logon; field,
+        /// 2026-12-09: refused past 30 s on a 30 % loss mobile link while the DisplayControl
+        /// channel finished opening). Retries back off across 90 s after logon, and a later link
+        /// probe applies any still-pending scale once the retry timer has stopped.
         /// </summary>
         private void ScheduleAdaptiveRetry()
         {
-            if (_adaptiveRetries >= AdaptiveMaxRetries)
+            if (IsAutoReconnectInProgress || NextAdaptiveRetryDelayMs(_adaptiveRetries) is not int delayMs)
                 return;
             _adaptiveRetries++;
             if (_adaptiveRetryTimer == null)
             {
-                _adaptiveRetryTimer = new System.Windows.Forms.Timer { Interval = AdaptiveRetryMs };
+                _adaptiveRetryTimer = new System.Windows.Forms.Timer();
                 _adaptiveRetryTimer.Tick += AdaptiveRetryTimer_Tick;
             }
             _adaptiveRetryTimer.Stop();
+            _adaptiveRetryTimer.Interval = delayMs;
             _adaptiveRetryTimer.Start();
         }
 
         private void AdaptiveRetryTimer_Tick(object? sender, EventArgs e)
         {
             _adaptiveRetryTimer?.Stop();
+            if (IsAutoReconnectInProgress)
+                return;
             if (Control == null || Control.IsDisposed || InterfaceControl == null || InterfaceControl.IsDisposed)
                 return;
             DoResizeClient();
@@ -886,6 +933,8 @@ namespace mRemoteNG.Connection.Protocol.RDP
         {
             uint previous = _appliedRemoteScale == 0 ? baseScale : _appliedRemoteScale;
             _appliedRemoteScale = remoteScale;
+            _deferredRemoteScale = 0;
+            _adaptiveRetryTimer?.Stop();
             if (previous != remoteScale)
                 RuntimeDiagnostics.RdpResolutionApplied(DiagnosticSession, "applied", baseScale, previous,
                     remoteScale, target.Width, target.Height, null);
@@ -894,20 +943,29 @@ namespace mRemoteNG.Connection.Protocol.RDP
         /// <summary>
         /// A control that refuses the smaller size is not asked again for this session, and the
         /// session goes back to the panel size; the legacy fallback would reconnect instead.
-        /// "Not ready" (0x8000FFFF) is the control between a drop and its reconnection: the step
-        /// waits for the next logon instead.
+        /// "Not ready" (0x8000FFFF) occurs after a reconnection before the DisplayControl channel
+        /// is ready: log the deferral once for the target scale and back off across the post-logon
+        /// retry window.
         /// </summary>
         protected void AdaptiveUpdateFailed(uint width, uint height, uint desktopScale, Exception ex)
         {
             _adaptiveUpdateRefused = true;
             bool notReady = ex.HResult == unchecked((int)0x8000FFFF);
-            RuntimeDiagnostics.RdpResolutionApplied(DiagnosticSession, notReady ? "deferred" : "failed", DesktopScaleFactor,
-                _appliedRemoteScale, desktopScale, (int)width, (int)height, ex.HResult);
             if (notReady)
             {
+                if (ShouldLogDeferredAdaptiveScale(_deferredRemoteScale, desktopScale))
+                {
+                    _deferredRemoteScale = desktopScale;
+                    RuntimeDiagnostics.RdpResolutionApplied(DiagnosticSession, "deferred", DesktopScaleFactor,
+                        _appliedRemoteScale, desktopScale, (int)width, (int)height, ex.HResult);
+                }
                 ScheduleAdaptiveRetry();
                 return;
             }
+            _deferredRemoteScale = 0;
+            _adaptiveRetryTimer?.Stop();
+            RuntimeDiagnostics.RdpResolutionApplied(DiagnosticSession, "failed", DesktopScaleFactor,
+                _appliedRemoteScale, desktopScale, (int)width, (int)height, ex.HResult);
             _adaptiveDisabled = true;
             ScheduleDebouncedResize();
         }
