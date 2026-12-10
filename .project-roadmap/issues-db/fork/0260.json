@@ -2,13 +2,13 @@
   "number": 260,
   "repo": "robertpopa22/mRemoteNG",
   "title": "[v1.84.0 (Release 3716) x64 STABLE] External Tools: Firefox Integration does not work",
-  "state": "open",
+  "state": "closed",
   "labels": [],
   "author": "judaspriest",
   "created_at": "2026-12-04T07:46:25Z",
-  "github_updated_at": "2026-12-08T20:54:12Z",
+  "github_updated_at": "2026-12-10T17:40:59Z",
   "body_snippet": "Hello :-)\n\nThis issue is ongoing and never worked before.\n\nThanks to #222 and to @robertpopa22 who fixed this issue, I want to create now an External Tool with Mozilla Firefox ESR (Extended Support Release), that is also pinned to the \"symbol bar\" - it's an url which shall be opened in Firefox ESR and also integrated inside the mRemoteNG Panel.\n\nOS = Windows 11 25H2\nMozilla Firefox ESR = 153.5.1esr (64bit)\n\nFirefox Command Line Options:\n[https://wiki.mozilla.org/Firefox/CommandLineOptions](url)\n...",
-  "our_status": "testing",
+  "our_status": "released",
   "priority": null,
   "target_release": "nightly",
   "our_branch": null,
@@ -33,6 +33,16 @@
       "branch": null,
       "release": "nightly",
       "comment_posted": true
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-10",
+      "type": "released",
+      "description": "Reporter confirmed Firefox docking on nightly 20261209 file version 3824",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -42,14 +52,32 @@
       "date": "2026-12-08T20:54:12Z",
       "snippet": "Thank you for posting both External Tool definitions and both `mRemoteNG Connection Manager.log` excerpts—the exact sequence of `Event Connection closed` followed by `Tracking process changed from PID 3756 to PID 7528` and `ObjectDisposedException` on `InterfaceControl` pinned down what happened in both tries.\r\n\r\n### 1. Why the first try failed (`-CreateProfile ... && firefox.exe ...`)\r\nExternal Tools launches `firefox.exe` directly (`UseShellExecute = false`) rather than through `cmd.exe`, so `...",
       "is_ours": true,
-      "analyzed": false,
+      "analyzed": true,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABxHWrng",
+      "author": "judaspriest",
+      "date": "2026-12-10T15:25:32Z",
+      "snippet": "Hello @robertpopa22 ,\n\nI'm very sorry for my late answer. I can confirm that the current nightly from 2026-12-09 aka mRemoteNG v1.84.0 (Release 3824) solves the already closed incident #222 and also solves this problem.\n\nBy simply creating the external application like this:\n\nName: Firefox ESR Test\nFile Name: C:\\Program Files\\Mozilla Firefox\\firefox.exe\nParameter: -new-instance -no-remote -profile \"%LOCALAPPDATA%\\mRemoteNG\\Firefox-Schorsch\" --kiosk https://github.com/\nWorking Directory: ---\nIcon...",
+      "is_ours": false,
+      "analyzed": true,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABxLFMmw",
+      "author": "robertpopa22",
+      "date": "2026-12-10T17:40:53Z",
+      "snippet": "fixed\r\n\r\nThank you for retesting on the 9 December nightly and for trying all four argument lines, including the ones that create the profile directory on the first click. On file version 1.84.0.3824 (commit `579ff83`, which contains `5c0c1af03`) you saw Firefox ESR open inside the panel and fit it, with `Try to integrate` and `Show On Toolbar` checked and `Run Elevated` unchecked. That is the report we are closing.\r\n\r\nThe same docking change is what `#222` hit when the new browser process owns ...",
+      "is_ours": true,
+      "analyzed": true,
       "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-08T20:54:12Z",
+  "comments_cursor": "2026-12-10T17:40:59Z",
   "unread_comments": 0,
   "needs_action": false,
   "waiting_for_us": false,
-  "last_synced": "2026-12-08T20:55:18Z",
-  "notes": "2026-12-04: Fix class. IntegratedProgram/ExternalProcessProtocolBase subscribes _process.Exited += ProcessExited before window discovery finishes; Firefox launcher PID exits immediately after spawning browser PID, firing Event_Closed and disposing InterfaceControl before SetParent, then Close() kills the newly spawned Firefox window."
+  "last_synced": "2026-12-10T17:41:54Z",
+  "notes": "2026-12-10: judaspriest confirmed 1.84.0.3824 (579ff83, contains 5c0c1af03). Closed fixed. Run Elevated stays off on the integrated path on purpose. Antigravity quota, no review."
 }
