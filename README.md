@@ -317,8 +317,8 @@ triaged and classified:
 - **wontfix** — classified as out-of-scope (upstream limitation, requires hardware, or not reproducible)
 - **duplicate** — merged with another issue tracking the same root cause
 
-**The fork's own inbox (checked 2026-12-02).** Since the fork started accepting reports directly,
-**121 issues have been opened by external reporters and 118 are closed**; 3 issues are open,
+**The fork's own inbox (checked 2026-12-11).** Since the fork started accepting reports directly,
+**121 issues have been opened by external reporters and 119 are closed**; 2 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 
