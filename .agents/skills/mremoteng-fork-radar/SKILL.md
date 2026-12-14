@@ -48,8 +48,8 @@ For `triage` and `preapprove`, use `--review-root` for a clean linked worktree
 detached at the Radar revision. Set explicit `FORK_INTEL_<PROVIDER>_MODEL`
 and `FORK_INTEL_<PROVIDER>_EFFORT` for the selected providers. Confirm access,
 subscription terms and native CLI evidence with a limited probe before running
-against live candidates. The runner uses the absence of transcript events,
-measured by `--timeout`, to detect a stall. It records the model and session
+against live candidates. The runner's `--timeout` counts seconds without transcript progress. A transcript
+that is still advancing is not stopped (D14). It records the model and session
 and keeps an uncertain dispatch for review instead of replaying it.
 
 Refresh older screened entries to establish patch completeness. A verdict
@@ -72,7 +72,8 @@ Keep outreach to fork authors within its separate authorization.
 1. Verify authorization and read the full diff for the exact SHA and its
    provenance. Check license and authorship, compare against local behavior,
    and confirm the selected scope and absence of unapproved dependencies,
-   telemetry or interactive tests. Read related commits if behavior depends on
+   telemetry or interactive tests. Apply the `TargetFramework` dependency rule in
+   [mremoteng-fix-repo](../mremoteng-fix-repo/SKILL.md). Read related commits if behavior depends on
    them. If the candidate needs a materially different port, show the difference
    before proceeding.
 2. Record the current branch, HEAD, index and WIP. Create an isolated detached

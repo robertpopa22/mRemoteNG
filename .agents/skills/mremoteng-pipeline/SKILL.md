@@ -38,7 +38,9 @@ python .project-roadmap/scripts/iis_orchestrator.py analyzer-warnings --dry-run 
 ```
 
 For a detailed cached report use the IIS reporting commands below. Include
-unfinished maintainer actions and the cache date.
+unfinished maintainer actions and the cache date. Those lines are a reading of
+the register, not proof the promise is still open. Reconciliation belongs to
+[mremoteng-fix-repo](../mremoteng-fix-repo/SKILL.md).
 
 ```powershell
 python .project-roadmap/scripts/iis_orchestrator.py analyze --repos upstream --show-all

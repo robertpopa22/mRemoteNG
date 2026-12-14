@@ -74,6 +74,7 @@ the run for each workflow and the actual nightly tag:
 
 ```powershell
 gh run list --repo robertpopa22/mRemoteNG --commit $revision --limit 30 --json databaseId,workflowName,status,conclusion,headSha,url
+gh api repos/robertpopa22/mRemoteNG/commits/$revision/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'
 gh release view nightly --repo robertpopa22/mRemoteNG --json name,tagName,targetCommitish,assets,body,url
 git ls-remote origin 'refs/tags/nightly' 'refs/tags/nightly^{}'
 ```
@@ -82,11 +83,12 @@ git ls-remote origin 'refs/tags/nightly' 'refs/tags/nightly^{}'
   (Gitleaks) individually. Record missing, skipped, running and failed runs as
   such. For a failed run, inspect `gh run view <id> --repo robertpopa22/mRemoteNG --log-failed`.
   PR Validation build and startup results are distinct from the Nightly suite.
-- For Sonar, match its analysis revision to the SHA, then read the Quality Gate
-  and conditions for that analysis. If only the latest project gate is available
-  and its revision cannot be matched, record the gate for the requested SHA as
-  unverified. Preserve thresholds and exclusions. Document a false positive
-  separately with source evidence.
+- The Actions workflow conclusion is not the Sonar quality gate. The gate for
+  that SHA is the `SonarCloud Code Analysis` check-run. If that check is missing,
+  the gate is unverified. If its conclusion is not `success`, the gate failed.
+  Then match the analysis conditions to the same SHA when that output is available.
+  Preserve thresholds and exclusions. Document a false positive separately with
+  source evidence.
 - For CodeQL and Gitleaks, read the analysis or job outcome for the requested SHA.
   Keep the reviewed historical Gitleaks fingerprints in
   [the existing list](../../../.gitleaksignore). Investigate any new finding and

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-09-29",
-  "note": "Maintainer obligations, independent of inbound-comment flags. Sync does not clear these. Mark done only with linked completion evidence.",
+  "reviewed_at": "2026-12-14",
+  "note": "Maintainer obligations, independent of inbound-comment flags. Sync does not clear these. Mark done only with linked completion evidence. A closed issue whose close leaves a remainder stays here.",
   "actions": [
     {
       "id": "fork-167-disclosure",
@@ -43,11 +43,19 @@
       "id": "fork-200",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "waiting-reporter",
+      "status": "done",
       "owner": "reporter / maintainer",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/200",
-      "next_action": "Verified fix published. Await the reporter original sequence; issue remains open.",
+      "next_action": "None. Closed fixed on 2026-10-02.",
+      "completion_evidence": {
+        "issue": 200,
+        "closed_at": "2026-10-02T06:07:15Z",
+        "state_reason": "COMPLETED",
+        "outcome": "fixed",
+        "close_comment": "Closing — fixed in nightly 20260929.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/200"
+      },
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/200#issuecomment-5889455669",
       "evidence": ".project-roadmap/COMPLETION-STATUS-2026-09-29.md",
       "published_build": {
@@ -60,11 +68,19 @@
       "id": "fork-198",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "in-progress",
+      "status": "done",
       "owner": "maintainer",
-      "reviewed_at": "2026-09-30",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/198#issuecomment-5906730267",
-      "next_action": "New 96/192 DPI log received and read. Reproduce halved point sizes and stale checkbox DPI; trace creation/show/monitor transitions before a further fix.",
+      "next_action": "None. Closed unanswered on 2026-10-24.",
+      "completion_evidence": {
+        "issue": 198,
+        "closed_at": "2026-10-24T05:57:46Z",
+        "state_reason": "NOT_PLANNED",
+        "outcome": "unanswered",
+        "close_comment": "unanswered — closing.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/198"
+      },
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/198#issuecomment-5889463817",
       "evidence": ".project-roadmap/ISSUE-198-LOG-2026-09-30.md",
       "published_build": {
@@ -77,11 +93,19 @@
       "id": "fork-196",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "waiting-reporter",
+      "status": "done",
       "owner": "reporter / maintainer",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/196",
-      "next_action": "Diagnostics published. Await the two setting-result lines and a matching Entra sign-in result; no auth fix claimed.",
+      "next_action": "None. Closed unanswered on 2026-10-07.",
+      "completion_evidence": {
+        "issue": 196,
+        "closed_at": "2026-10-07T18:29:40Z",
+        "state_reason": "NOT_PLANNED",
+        "outcome": "unanswered",
+        "close_comment": "Closing — unanswered.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/196"
+      },
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/196#issuecomment-5889460841",
       "evidence": ".project-roadmap/COMPLETION-STATUS-2026-09-29.md",
       "published_build": {
@@ -96,9 +120,9 @@
       "priority": "P2-bug",
       "status": "blocked",
       "owner": "maintainer",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/192",
-      "next_action": "Verified pristine v1.82.0 sample and submission explanation are ready. Microsoft portal requires maintainer sign-in; public signing requires provider/legal-publisher selection. No submission receipt or public signer yet.",
+      "next_action": "Crash issue closed fixed in v1.84.0 on 2026-10-02. Vendor submission still has no receipt; portal sign-in and a public signer remain outstanding.",
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/192#issuecomment-5887659794",
       "evidence": ".project-roadmap/COMPLETION-STATUS-2026-09-29.md"
     },
@@ -106,11 +130,19 @@
       "id": "fork-177",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "waiting-reporter",
+      "status": "done",
       "owner": "maintainer",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/177",
-      "next_action": "Lab repaired and four connected Windows splitter drags passed; result published. Await sizing mode and capture of transient artifact; persistent screenshots do not settle it.",
+      "next_action": "None. Closed not reproduced on 2026-10-02.",
+      "completion_evidence": {
+        "issue": 177,
+        "closed_at": "2026-10-02T06:07:10Z",
+        "state_reason": "NOT_PLANNED",
+        "outcome": "not reproduced",
+        "close_comment": "Closing — not reproduced.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/177"
+      },
       "evidence": ".project-roadmap/COMPLETION-STATUS-2026-09-29.md",
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/177#issuecomment-5888837848"
     },
@@ -136,11 +168,11 @@
       "id": "fork-179-ux",
       "repo": "fork",
       "priority": "P3-enhancement",
-      "status": "waiting-reporter",
+      "status": "human-review-required",
       "owner": "maintainer",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/179",
-      "next_action": "OK/Apply/Cancel proposal published for human discussion; await affected-user feedback before implementation.",
+      "next_action": "Issue closed 2026-09-29 after the human-discussion acknowledgment. OK/Apply/Cancel stays unimplemented until a new discussion. The close is not authorization to implement it.",
       "evidence": ".project-roadmap/COMPLETION-STATUS-2026-09-29.md",
       "published_response": "https://github.com/robertpopa22/mRemoteNG/issues/179#issuecomment-5888643736"
     },
@@ -150,32 +182,46 @@
       "priority": "P2-bug",
       "status": "human-review-required",
       "owner": "human maintainer (Robert Popa)",
-      "reviewed_at": "2026-09-30",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/182#issuecomment-5898279242",
-      "next_action": "New reporter measured +1000 MB after 13 further closes. Script verdict reproduced as incorrect and corrected separately; allocation cause unknown. Review longer Windows-target retention and existing acceptance threshold before any product fix. Earlier panel/shutdown symptoms remain open.",
+      "next_action": "GitHub issue closed 2026-10-02 by a commit keyword. The close comment says retained memory is not fixed. No new reporter comment through 2026-12-13. Allocation cause still unknown; no product fix until human review.",
       "evidence": ".project-roadmap/ISSUE-182-REVIEW-2026-09-30.md"
     },
     {
       "id": "fork-197-follow-up",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "waiting-reporter",
+      "status": "done",
       "owner": "reporter",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/197",
-      "next_action": "Await the September 25 evidence request. One follow-up no earlier than October 2; no speculative fix or closure over contradictory feedback.",
-      "follow_up_not_before": "2026-10-02"
+      "next_action": "None. Closed unanswered on 2026-10-02.",
+      "completion_evidence": {
+        "issue": 197,
+        "closed_at": "2026-10-02T06:07:11Z",
+        "state_reason": "NOT_PLANNED",
+        "outcome": "unanswered",
+        "close_comment": "Closing — unanswered.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/197"
+      }
     },
     {
       "id": "fork-165-follow-up",
       "repo": "fork",
       "priority": "P2-bug",
-      "status": "waiting-reporter",
+      "status": "done",
       "owner": "reporter",
-      "reviewed_at": "2026-09-29",
+      "reviewed_at": "2026-12-14",
       "source": "https://github.com/robertpopa22/mRemoteNG/issues/165",
-      "next_action": "Await the September 25 evidence request. One follow-up no earlier than October 2; no speculative fix or closure over contradictory feedback.",
-      "follow_up_not_before": "2026-10-02"
+      "next_action": "None. Closed unanswered on 2026-10-02.",
+      "completion_evidence": {
+        "issue": 165,
+        "closed_at": "2026-10-02T06:07:07Z",
+        "state_reason": "NOT_PLANNED",
+        "outcome": "unanswered",
+        "close_comment": "Closing — unanswered.",
+        "url": "https://github.com/robertpopa22/mRemoteNG/issues/165"
+      }
     }
   ]
 }
