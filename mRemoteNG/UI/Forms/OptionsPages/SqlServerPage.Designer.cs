@@ -1244,7 +1244,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             picboxLogo.Name = "picboxLogo";
             picboxLogo.Padding = new System.Windows.Forms.Padding(5);
             picboxLogo.Size = new System.Drawing.Size(94, 76);
-            picboxLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            picboxLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             picboxLogo.TabIndex = 0;
             picboxLogo.TabStop = false;
             // 

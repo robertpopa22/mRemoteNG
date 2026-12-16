@@ -111,5 +111,78 @@ namespace mRemoteNGSpecs.Fixtures
 
             AssertNoCrash("after scrolling the SQL Server options page");
         }
+
+        [Test]
+        [Issues("#261")]
+        public void TheSqlServerLogoPreservesItsProportionsWhenTheOptionsPaneIsWide()
+        {
+            OpenOptions();
+
+            AutomationElement? sqlEntry = null;
+            UiWait.Until(() =>
+            {
+                try
+                {
+                    AutomationElement? pages = MainWindow.FindFirstDescendant(cf => cf.ByAutomationId("lstOptionPages"));
+                    sqlEntry = pages?.FindFirstDescendant(cf => cf.ByName("SQL Server").And(cf.ByControlType(ControlType.ListItem)));
+                    return sqlEntry is not null;
+                }
+                catch (COMException)
+                {
+                    return false;
+                }
+            }, "SQL Server entry in lstOptionPages", TimeSpan.FromSeconds(15));
+
+            sqlEntry!.Patterns.SelectionItem.Pattern.Select();
+            UiWait.Settle(MainWindow);
+
+            AutomationElement useSql = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkUseSQLServer"), "Use SQL Server checkbox");
+            if (useSql.Patterns.Toggle.Pattern.ToggleState.Value != ToggleState.On)
+                useSql.Patterns.Toggle.Pattern.Toggle();
+            UiWait.Settle(MainWindow);
+
+            AutomationElement pane = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("pnlMain"), "options host pane");
+            AutomationElement logo = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("picboxLogo"), "SQL Server logo");
+            AutomationElement expandButton = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("btnExpandOptions"), "Advanced/Simple toggle button");
+
+            Rectangle paneRect = pane.BoundingRectangle;
+            Rectangle logoRect = logo.BoundingRectangle;
+            double aspectRatio = logoRect.Height > 0 ? (double)logoRect.Width / logoRect.Height : double.PositiveInfinity;
+
+            string summary = $"paneRect={paneRect} logoRect={logoRect} aspectRatio={aspectRatio:F3}";
+            TestContext.Out.WriteLine(summary);
+
+            string evidenceDir = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", "issue-261");
+            Directory.CreateDirectory(evidenceDir);
+            string shotPath = Path.Combine(evidenceDir, "sql-page-logo.png");
+            Capture.Element(MainWindow).ToFile(shotPath);
+            TestContext.AddTestAttachment(shotPath, "SQL Server Options page with Use SQL Server checked");
+
+            expandButton.AsButton().Invoke();
+            UiWait.Settle(MainWindow);
+            Rectangle logoAdvancedRect = logo.BoundingRectangle;
+            expandButton.AsButton().Invoke();
+            UiWait.Settle(MainWindow);
+            Rectangle logoSimpleAgainRect = logo.BoundingRectangle;
+
+            string fullSummary = summary + $" logoAdvancedRect={logoAdvancedRect} logoSimpleAgainRect={logoSimpleAgainRect}";
+            File.WriteAllText(Path.Combine(evidenceDir, "measurements.txt"), fullSummary + Environment.NewLine);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(logoRect.Width, Is.GreaterThan(0), "SQL Server logo width must be positive");
+                Assert.That(logoRect.Height, Is.GreaterThan(0), "SQL Server logo height must be positive");
+                Assert.That(logoRect.Width, Is.LessThan(paneRect.Width / 2),
+                            $"SQL Server logo stretched across the Options pane ({fullSummary})");
+                Assert.That(aspectRatio, Is.LessThanOrEqualTo(1.5),
+                            $"SQL Server logo aspect ratio is horizontally distorted ({fullSummary})");
+                Assert.That(logoAdvancedRect.Size, Is.EqualTo(logoRect.Size),
+                            $"SQL Server logo size changed in Advanced mode ({fullSummary})");
+                Assert.That(logoSimpleAgainRect.Size, Is.EqualTo(logoRect.Size),
+                            $"SQL Server logo size changed returning to Simple mode ({fullSummary})");
+            });
+
+            AssertNoCrash("after inspecting the SQL Server logo layout");
+        }
     }
 }

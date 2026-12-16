@@ -148,4 +148,45 @@ public class AdaptiveLayoutTests
             Assert.That(input.Text, Is.EqualTo("synthetic"));
         });
     }
+
+    [Test]
+    public void PictureBoxesKeepTheirWidthAndAspectModeWhenTheContainerWidens()
+    {
+        using var panel = new Panel { Size = new Size(400, 260) };
+        using var bitmap = new Bitmap(64, 64);
+        var logo = new PictureBox
+        {
+            Image = bitmap,
+            Location = new Point(47, 20),
+            Size = new Size(94, 76),
+            SizeMode = PictureBoxSizeMode.StretchImage,
+        };
+        var label = new Label { Text = "Server name or IP:", Location = new Point(10, 120) };
+        var input = new TextBox { Location = new Point(140, 120), Width = 180 };
+        var statusIcon = new mRemoteNG.UI.Controls.MrngPictureBox
+        {
+            Location = new Point(10, 170),
+            Size = new Size(32, 32),
+            SizeMode = PictureBoxSizeMode.CenterImage,
+        };
+        var statusText = new Label { Text = "Details", Location = new Point(50, 172) };
+        panel.Controls.AddRange([logo, label, input, statusIcon, statusText]);
+
+        AdaptiveLayout.Prepare(panel);
+        panel.PerformLayout();
+        int initialInputWidth = input.Width;
+
+        panel.Width = 1100;
+        panel.PerformLayout();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(logo.Anchor & AnchorStyles.Right, Is.EqualTo(AnchorStyles.None));
+            Assert.That(logo.SizeMode, Is.EqualTo(PictureBoxSizeMode.Zoom));
+            Assert.That(logo.Size, Is.EqualTo(new Size(94, 76)));
+            Assert.That(statusIcon.Anchor & AnchorStyles.Right, Is.EqualTo(AnchorStyles.None));
+            Assert.That(statusIcon.Size, Is.EqualTo(new Size(32, 32)));
+            Assert.That(input.Width, Is.GreaterThan(initialInputWidth));
+        });
+    }
 }

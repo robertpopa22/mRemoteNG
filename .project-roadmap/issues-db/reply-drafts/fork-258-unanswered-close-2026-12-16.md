@@ -1,0 +1,8 @@
+unanswered
+
+The 8 December comment asked for a retest of the `20261208` portable x64 [nightly build](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly) (`1.84.0.3823`, commit `8430442aa` / `adf6cbf`) after localizing the `Configuration` panel properties, descriptions, dropdown values, and inheritance categories. More than seven days have passed with no further reply on this thread, so we are closing `#258` as unanswered to keep the open list focused on active work.
+
+What was checked here: 4,205+ automated checks (including reflection checks over every browsable `Configuration` property, command, and enum description in `Language.fr.resx`) plus an isolated Windows Server 2025 lab UI run (`OverrideUICulture=fr`, 96 DPI) clicking through `Propriétés`, `Héritage`, `Propriétés par défaut`, and `Héritage par défaut` with zero English fallbacks or duplicate category headers. What was not checked here: your Windows 11 25H2 `fr-FR` desktop at 4K / 200% DPI scaling across every dialog and `Options` page (for instance, we noticed while working on `#261` that `Options -> SQL Server` still has untranslated English captions). If you spot remaining English labels there or anywhere else in the French UI and would like us to address them, please comment here and we will reopen `#258` right away.
+
+If this project helps you, please star it: https://github.com/robertpopa22/mRemoteNG
+Qodo's free open-source plan requires at least 200 stars on this repository (or on another public repository in the same GitHub organization). Other tools we use ask for more. A star is what keeps those tools available.

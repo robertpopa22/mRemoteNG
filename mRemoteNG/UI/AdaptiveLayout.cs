@@ -263,7 +263,16 @@ internal static class AdaptiveLayout
                 {
                     Control child = row[column];
                     child.Margin = new Padding(3);
-                    child.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                    if (child is PictureBox picture)
+                    {
+                        picture.Anchor &= ~AnchorStyles.Right;
+                        if (picture.SizeMode == PictureBoxSizeMode.StretchImage)
+                            picture.SizeMode = PictureBoxSizeMode.Zoom;
+                    }
+                    else
+                    {
+                        child.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                    }
                     if (Flexible(child))
                     {
                         child.Dock = DockStyle.Fill;
