@@ -2,15 +2,15 @@
   "number": 258,
   "repo": "robertpopa22/mRemoteNG",
   "title": "French translation missing in some parts of the application",
-  "state": "open",
+  "state": "closed",
   "labels": [
     "bug"
   ],
   "author": "jblion",
   "created_at": "2026-11-30T20:27:46Z",
-  "github_updated_at": "2026-12-08T20:54:23Z",
+  "github_updated_at": "2026-12-16T13:40:49Z",
   "body_snippet": "**What happens** (and what you expected instead):\n\nFrench translation is missing in various parts of the application.\n* In all menus\n* In options menus: \n\n\"Démarrer / Quitter\" panel :\n\n<img width=\"1294\" height=\"658\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4dd80575-9aea-419b-af93-b97bf546634c\" />\n\n\"Apparence\" panel :\n\n<img width=\"1604\" height=\"686\" alt=\"image\" src=\"https://github.com/user-attachments/assets/64e86a01-1f8d-4ce4-bdf3-fff84e0234a3\" />\n\n\"Connexions\" panel : \n\n<img ...",
-  "our_status": "testing",
+  "our_status": "wontfix",
   "priority": null,
   "target_release": "nightly",
   "our_branch": null,
@@ -65,6 +65,16 @@
       "branch": null,
       "release": "nightly",
       "comment_posted": true
+    },
+    {
+      "seq": 6,
+      "date": "2026-12-16",
+      "type": "wontfix",
+      "description": "D10 unanswered. The 8 December retest ask is still the latest word.",
+      "pr": null,
+      "branch": null,
+      "release": null,
+      "comment_posted": true
     }
   ],
   "comments": [
@@ -83,8 +93,8 @@
       "date": "2026-12-02T09:15:33Z",
       "snippet": "Hi, \n\nThis issue and #259 are not correlated. They are 2 different issues.\nThe automated test should be cleaned up to remove the theme change step.",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
     },
     {
       "id": "IC_kwDORKxwDc8AAAABuHlb5w",
@@ -92,7 +102,7 @@
       "date": "2026-12-03T19:35:22Z",
       "snippet": "You are right—thank you for calling that out. `#258` and `#259` are independent issues, and piggybacking the French menu/toolbar checks onto the `#259` theme-switch test coupled two unrelated scenarios.\r\n\r\nWe split the UI acceptance coverage into two separate fixtures (commit `9970f40b3`):\r\n- `ThemeSwitchAcceptanceTests` (`#259` only, default English UI): tests only switching from the dark Windows theme to the configured light theme.\r\n- `FrenchUiLocalizationAcceptanceTests` (`#258` only, `Overri...",
       "is_ours": true,
-      "analyzed": false,
+      "analyzed": true,
       "action_needed": false
     },
     {
@@ -101,8 +111,8 @@
       "date": "2026-12-05T11:43:25Z",
       "snippet": "Configuration panel is not totally translated. Here are some screenshots: \n\n<img width=\"662\" height=\"1244\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2331afb2-f7e1-47af-bb2e-0e57a6ecd636\" />\n\n<img width=\"652\" height=\"1588\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fb3ea028-3f90-4287-acf9-f2da02d842a8\" />\n\n<img width=\"652\" height=\"1576\" alt=\"image\" src=\"https://github.com/user-attachments/assets/583a59c2-70c7-48e2-ad7a-2e5525a7bff4\" />\n\n<img width=\"630\" height=\"...",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
     },
     {
       "id": "IC_kwDORKxwDc8AAAABwOE5gw",
@@ -110,14 +120,23 @@
       "date": "2026-12-08T20:54:23Z",
       "snippet": "Thank you for clarifying that `#258` and `#259` are separate issues, for pointing out the theme-switch step in the earlier test (which we removed so the French UI check now asserts directly at startup), and especially for posting the four `Configuration` panel screenshots—having `Properties`, `Inheritance`, `Default Properties`, and `Default Inheritance` side by side immediately exposed four separate mechanisms that our earlier menu/toolbar/Options pass had not touched:\r\n\r\n1. **Hard-coded Englis...",
       "is_ours": true,
-      "analyzed": false,
+      "analyzed": true,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDORKxwDc8AAAABz0mVPA",
+      "author": "robertpopa22",
+      "date": "2026-12-16T13:40:48Z",
+      "snippet": "unanswered\r\n\r\nThe 8 December comment asked for a retest of the `20261208` portable x64 [nightly build](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly) (`1.84.0.3823`, commit `8430442aa` / `adf6cbf`) after localizing the `Configuration` panel properties, descriptions, dropdown values, and inheritance categories. More than seven days have passed with no further reply on this thread, so we are closing `#258` as unanswered to keep the open list focused on active work.\r\n\r\nWhat was che...",
+      "is_ours": true,
+      "analyzed": true,
       "action_needed": false
     }
   ],
-  "comments_cursor": "2026-12-08T20:54:23Z",
-  "unread_comments": 2,
-  "needs_action": true,
+  "comments_cursor": "2026-12-16T13:40:49Z",
+  "unread_comments": 0,
+  "needs_action": false,
   "waiting_for_us": false,
-  "last_synced": "2026-12-08T20:55:18Z",
-  "notes": "2026-12-08: Reporter jblion posted 4 screenshots of Configuration panel in French (Properties, Inheritance, Default Properties, Default Inheritance) showing untranslated DisplayName/LocalizedDisplayName/LocalizedDisplayNameInherit rows and duplicate Connexion category headers. Classifying as fix (triaged)."
+  "last_synced": "2026-12-16T13:40:50Z",
+  "notes": "D10 unanswered. Seven days of silence after the 8 December retest ask for build 1.84.0.3823. GitHub reason not planned."
 }

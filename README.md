@@ -318,7 +318,7 @@ triaged and classified:
 - **duplicate** — merged with another issue tracking the same root cause
 
 **The fork's own inbox (checked 2026-12-16).** Since the fork started accepting reports directly,
-**122 issues have been opened by external reporters and 119 are closed**; 3 issues are open,
+**122 issues have been opened by external reporters and 120 are closed**; 2 issues are open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
 

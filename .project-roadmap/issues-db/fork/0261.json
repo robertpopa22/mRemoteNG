@@ -8,11 +8,11 @@
   ],
   "author": "jblion",
   "created_at": "2026-12-14T19:37:53Z",
-  "github_updated_at": "2026-12-14T19:37:53Z",
+  "github_updated_at": "2026-12-16T13:50:07Z",
   "body_snippet": "**What happens** (and what you expected instead):\n\nSQL Server logo is stretched\n\n<img width=\"2632\" height=\"1510\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a9f44d1e-a56f-4d8c-a012-b0f06a35cafa\" />\n\n**Steps to reproduce:**\n\n1. Use 200% upscaling\n2. Open options\n3. Go to SQL Server section\n4. TIck the checkbox\n\n**Version and build** (copy Help → About; include portable or installed, x86/x64/ARM64):\n\n1.84 - build 3831\n\n**Environment** (OS version; RDP/SSH/VNC target if relevant; an...",
-  "our_status": "triaged",
+  "our_status": "testing",
   "priority": null,
-  "target_release": null,
+  "target_release": "nightly",
   "our_branch": null,
   "our_pr": null,
   "iterations": [
@@ -25,13 +25,33 @@
       "branch": null,
       "release": null,
       "comment_posted": false
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-16",
+      "type": "testing",
+      "description": "Fixed PictureBox aspect preservation in AdaptiveLayout.ReflowRows and SqlServerPage (d19b101ab); shipped in nightly 20261216 (1.84.0.3834) and requested reporter confirmation.",
+      "pr": null,
+      "branch": null,
+      "release": "nightly",
+      "comment_posted": true
     }
   ],
-  "comments": [],
-  "comments_cursor": "2026-12-14T19:37:53Z",
+  "comments": [
+    {
+      "id": "IC_kwDORKxwDc8AAAABz02FwA",
+      "author": "robertpopa22",
+      "date": "2026-12-16T13:50:07Z",
+      "snippet": "Thank you for reporting this and for attaching the `vs2015light` 200%-DPI screenshot with the four-step reproduction—seeing the `SQL Server` banner stretched edge-to-edge across the widened `Options` pane pinpointed the exact layout path immediately.\r\n\r\n### Why it happened\r\nWhen `Options` builds `SQL Server`, `AdaptiveLayout` converts `pnlServerBlock` into a responsive table layout so text boxes and panels widen cleanly when `Options` is resized. In that reflow pass (`AdaptiveLayout.ReflowRows`)...",
+      "is_ours": true,
+      "analyzed": true,
+      "action_needed": false
+    }
+  ],
+  "comments_cursor": "2026-12-16T13:50:07Z",
   "unread_comments": 0,
-  "needs_action": true,
-  "waiting_for_us": true,
-  "last_synced": "2026-12-16T13:04:48Z",
+  "needs_action": false,
+  "waiting_for_us": false,
+  "last_synced": "2026-12-16T13:50:07Z",
   "notes": "2026-12-16: Reproducible layout bug in Options -> SQL Server (SqlServerPage picboxLogo stretched horizontally across panel width by AdaptiveLayout.ReflowRows). Classifying as fix."
 }
