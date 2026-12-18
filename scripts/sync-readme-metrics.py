@@ -90,12 +90,14 @@ def main():
 
     external, closed, open_count = fork_issue_counts()
     if external:
+        open_phrase = (f"{open_count} issue is open" if open_count == 1
+                       else f"{open_count} issues are open")
         text, _ = apply(
             text,
             r"\*\*\d+ issues have been opened by external reporters and \d+ are closed\*\*; "
-            r"\d+ issues are open",
+            r"\d+ issues? (?:is|are) open",
             f"**{external} issues have been opened by external reporters and {closed} are "
-            f"closed**; {open_count} issues are open")
+            f"closed**; {open_phrase}")
         text, _ = apply(text, r"\d+ reports from this fork's own users are closed with \d+ open",
                         f"{closed} reports from this fork's own users are closed with {open_count} open")
 
