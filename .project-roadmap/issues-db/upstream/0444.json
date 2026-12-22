@@ -10,9 +10,9 @@
   ],
   "author": "tjgng",
   "created_at": "2017-03-08T04:22:26Z",
-  "github_updated_at": "2026-02-26T14:13:31Z",
+  "github_updated_at": "2026-12-21T14:36:30Z",
   "body_snippet": "<!-- Feature Request -->\r\n<!-- If you file a feature request, please delete the bug section -->\r\nAs per https://mremoteng.atlassian.net/browse/MR-328 it would be nice to be able to save and provide domain username and password to pass onto VNC.",
-  "our_status": "released",
+  "our_status": "testing",
   "priority": "P4-debt",
   "target_release": null,
   "our_branch": null,
@@ -41,6 +41,12 @@
       "date": "2026-03-02",
       "type": "released",
       "description": "Bulk verified: commit 83cc7009 exists (MEDIUM confidence)"
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-22",
+      "type": "testing",
+      "description": "Retracted inaccurate Feb-2026 batch claim and implemented UltraVNC MS-Logon IV (0x77, X25519 + BLAKE2b + XChaCha20-Poly1305) and MS-Logon III (0x76, X25519 + SHA-256 + BCrypt DES-CBC), categorical refusal of retired MS-Logon I/II (0x70/0x71/0xFFFFFFFA), terminal auth reconnect halt, and Config grid VNCAuthMode/Username/Domain exposure; verified against official signed UltraVNC 1.8.3.4 in WinSrv2025 Hyper-V lab."
     }
   ],
   "comments": [
@@ -50,8 +56,8 @@
       "date": "2019-02-21T16:22:20Z",
       "snippet": "if somebody is still looking for this I'm using a workaround:\r\n\r\n![mremoteng - confcons xml](https://user-images.githubusercontent.com/33110530/53185612-5a3c9b80-35cd-11e9-966a-d6833bcb59bc.jpg)\r\n\r\nlike this I can use one external tool for all PCs that are using the same credentials with username and password (e.g. in domain)\r\n",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
     },
     {
       "id": "MDEyOklzc3VlQ29tbWVudDQ5MjkxNzA3Mw==",
@@ -59,8 +65,8 @@
       "date": "2019-05-16T04:59:56Z",
       "snippet": "> if somebody is still looking for this I'm using a workaround:\r\n> \r\n> ![mremoteng - confcons xml](https://user-images.githubusercontent.com/33110530/53185612-5a3c9b80-35cd-11e9-966a-d6833bcb59bc.jpg)\r\n> \r\n> like this I can use one external tool for all PCs that are using the same credentials with username and password (e.g. in domain)\r\n\r\nHave you found a way to bring VNC to the foreground when connecting? If I choose to integrate it will bring it to the foreground sometimes, other times it will...",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
     },
     {
       "id": "IC_kwDOAAcIMM41lytP",
@@ -68,8 +74,8 @@
       "date": "2021-08-15T19:33:00Z",
       "snippet": "As commented on the linked thread in the first comment VncSharpNG does not support MS-Logon, thats why the username field is not visible.\r\nWe will have to get rid of VNCSharp before being able to implement this, so it depends on #2025 ",
       "is_ours": false,
-      "analyzed": false,
-      "action_needed": true
+      "analyzed": true,
+      "action_needed": false
     },
     {
       "id": "IC_kwDOAAcIMM7sPAuF",
@@ -77,14 +83,23 @@
       "date": "2026-02-26T01:41:58Z",
       "snippet": "**Fix available for testing**\n\nA fix for this issue has been implemented in our community fork (`robertpopa22/mRemoteNG`, branch `main`). A beta build including this fix is available from the fork's Releases page.\n\nPlease test and report if this resolves your issue.\n\n---\n\n> *We sincerely appreciate the mRemoteNG maintainers and the wonderful community that has kept this project alive and thriving for over a decade. Your work powers thousands of IT professionals worldwide, including us. Our fork ...",
       "is_ours": true,
-      "analyzed": false,
+      "analyzed": true,
+      "action_needed": false
+    },
+    {
+      "id": "IC_kwDOAAcIMM8AAAAB18_xKA",
+      "author": "Czester0",
+      "date": "2026-12-21T14:36:30Z",
+      "snippet": "@robertpopa22 I don’t know what the situation was like a year ago, but in my opinion, nothing has changed. The problem still persists. I doubt anyone nowadays uses the built-in UltraVNC password, which could always be cracked; meanwhile, it’s a pity that mRemoteNG doesn’t support MS-Logon. I’m not sure if anything else has changed, but I do know that neither the original version nor your fork addresses this issue.",
+      "is_ours": false,
+      "analyzed": true,
       "action_needed": false
     }
   ],
-  "comments_cursor": "2026-02-26T14:13:31Z",
-  "unread_comments": 3,
-  "needs_action": true,
+  "comments_cursor": "2026-12-21T14:36:30Z",
+  "unread_comments": 0,
+  "needs_action": false,
   "waiting_for_us": false,
-  "last_synced": "2026-03-07T07:13:19Z",
+  "last_synced": "2026-12-22T09:50:00Z",
   "notes": "AI triage: MS-Logon authentication for UltraVNC is a legitimate feature request blocked by the VncSharp dependency, which needs to be replaced per #2025 before this can be implemented\nApproach: Depends on #2025 (replace VncSharpNG with a VNC library that supports MS-Logon authentication). Once replaced, expose the Username field in the VNC connection properties UI and pass MS-Logon credentials to the new VNC library."
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.ComponentModel;
@@ -361,7 +362,7 @@ namespace mRemoteNG.Connection.Protocol.VNC
                 bool viewOnly = _info.VNCViewOnly || Force.HasFlag(ConnectionInfo.Force.ViewOnly);
                 if (requiresProxyHandshake || TestConnect(connectHost, connectPort, 5000))
                 {
-                    ConnectVnc(_vnc, connectHost, _info, viewOnly);
+                    ConnectAndAuthenticateVnc(_vnc, connectHost, connectPort, _info, viewOnly, isBackgroundReconnect: false);
                 }
                 else
                 {
@@ -370,14 +371,12 @@ namespace mRemoteNG.Connection.Protocol.VNC
                         "Verify the VNC server is running and the port is correct.");
                 }
 
-                // VncSharpCore's GetPassword returned null (we set it above), so its
-                // internal Authenticate() was skipped. If the server requires a password,
-                // perform VNC DES authentication ourselves using BCrypt (no weak-key
-                // restriction) and then initialize the VNC session via reflection (#54).
-                PerformManualVncAuth(_vnc, _info);
-
                 // Install the lock-key filter after Connect() creates the VncClient.
                 // Fixes Caps Lock sending 't' instead of toggle (issue #227).
+                if (_lockKeyFilter != null)
+                {
+                    Application.RemoveMessageFilter(_lockKeyFilter);
+                }
                 _lockKeyFilter = new VncLockKeyFilter(_vnc);
                 Application.AddMessageFilter(_lockKeyFilter);
             }
@@ -799,147 +798,325 @@ namespace mRemoteNG.Connection.Protocol.VNC
             }
         }
 
-        /// <summary>
-        /// Connects using the standard VncSharpCore overload: Connect(host, viewOnly, scaled).
-        /// This is the same call the upstream mRemoteNG uses (v1.78.2-dev).
-        /// Timeout protection is handled by TestConnect() TCP probe before this method
-        /// is called, so unreachable servers fail fast without freezing the UI (#636).
-        /// </summary>
-        private static void ConnectVnc(VncSharpCore.RemoteDesktop vnc, string hostName, ConnectionInfo info, bool viewOnly)
+        internal AuthMode ResolveEffectiveAuthMode(ConnectionInfo info)
         {
-            bool smartSizeEnabled = info.VNCSmartSizeMode != SmartSizeMode.SmartSNo;
-            vnc.Connect(hostName, viewOnly, smartSizeEnabled);
+            if (info.Protocol == ProtocolType.ARD || this is ARD.ProtocolARD)
+                return AuthMode.AuthVNC;
+
+            return info.VNCAuthMode;
         }
 
-        /// <summary>
-        /// Performs VNC authentication manually using BCrypt DES (no weak-key restriction).
-        /// VncSharpCore's GetPassword was set to return null, so its internal
-        /// Authenticate() was skipped. We read the challenge from the RFB stream,
-        /// encrypt with VncDesHelper, send the response, and call Initialize() (#54).
-        /// </summary>
-        private static void PerformManualVncAuth(VncSharpCore.RemoteDesktop vnc, ConnectionInfo info)
+        private static bool CanShowInteractiveCredentialDialog(bool isBackgroundReconnect)
         {
-            // Check if authentication is pending (securityType == 2)
-            var rdField = typeof(VncSharpCore.RemoteDesktop)
-                .GetField("passwordPending", BindingFlags.NonPublic | BindingFlags.Instance);
-            bool pending = rdField != null && (bool)(rdField.GetValue(vnc) ?? false);
-            if (!pending) return; // No auth needed (securityType == 1)
+            return !isBackgroundReconnect &&
+                   Environment.UserInteractive &&
+                   FrmMain.IsCreated &&
+                   FrmMain.Default.Visible &&
+                   !FrmMain.Default.IsDisposed;
+        }
 
-            string password = info.Password ?? string.Empty;
+        private void ConnectAndAuthenticateVnc(
+            VncSharpCore.RemoteDesktop vnc,
+            string hostName,
+            int connectPort,
+            ConnectionInfo info,
+            bool viewOnly,
+            bool isBackgroundReconnect)
+        {
+            ValidateVncSharpCoreReflectionBindings();
 
-            // Get VncClient from RemoteDesktop
-            var vncClientField = typeof(VncSharpCore.RemoteDesktop)
-                .GetField("vnc", BindingFlags.NonPublic | BindingFlags.Instance);
-            object? vncClient = vncClientField?.GetValue(vnc);
-            if (vncClient == null) throw new InvalidOperationException("VncClient is null after Connect.");
+            AuthMode effectiveAuthMode = ResolveEffectiveAuthMode(info);
+            bool noCredentialsForced = Force.HasFlag(ConnectionInfo.Force.NoCredentials);
+            bool alwaysPrompt = info.AlwaysPromptForCredentials;
+            bool smartSizeEnabled = info.VNCSmartSizeMode != SmartSizeMode.SmartSNo;
 
-            // Get RfbProtocol from VncClient
-            var rfbField = vncClient.GetType()
-                .GetField("rfb", BindingFlags.NonPublic | BindingFlags.Instance);
-            object? rfb = rfbField?.GetValue(vncClient);
-            if (rfb == null) throw new InvalidOperationException("RfbProtocol is null.");
-
-            // Read 16-byte challenge
-            var readChallenge = rfb.GetType()
-                .GetMethod("ReadSecurityChallenge", BindingFlags.Public | BindingFlags.Instance);
-            byte[]? challenge = readChallenge?.Invoke(rfb, null) as byte[];
-            if (challenge == null || challenge.Length != 16)
-                throw new InvalidOperationException("Failed to read VNC security challenge.");
-
-            // Encrypt using BCrypt DES (allows weak keys)
-            byte[] response = VncDesHelper.EncryptChallenge(password, challenge);
-
-            // Send response
-            var writeResponse = rfb.GetType()
-                .GetMethod("WriteSecurityResponse", BindingFlags.Public | BindingFlags.Instance);
-            writeResponse?.Invoke(rfb, [response]);
-
-            // Read security result
-            var readResult = rfb.GetType()
-                .GetMethod("ReadSecurityResult", BindingFlags.Public | BindingFlags.Instance);
-            uint result = (uint)(readResult?.Invoke(rfb, null) ?? 1u);
-
-            if (result != 0)
-            {
-                // Check server version for failure reason
-                var serverVersionProp = rfb.GetType()
-                    .GetProperty("ServerVersion", BindingFlags.Public | BindingFlags.Instance);
-                float serverVersion = (float)(serverVersionProp?.GetValue(rfb) ?? 0f);
-                string reason = "Authentication failed.";
-                if (serverVersion >= 3.8f)
-                {
-                    var readReason = rfb.GetType()
-                        .GetMethod("ReadSecurityFailureReason", BindingFlags.Public | BindingFlags.Instance);
-                    reason = readReason?.Invoke(rfb, null) as string ?? reason;
-                }
-                throw new InvalidOperationException($"VNC authentication failed: {reason}");
-            }
-
-            rdField?.SetValue(vnc, false);
-
-            // Replicate RemoteDesktop.Initialize() step by step. We cannot call it
-            // directly because SetState(Connected) loads an embedded cursor resource
-            // ("Resources.vnccursor.cur") that is missing from VncSharpCore on .NET 10,
-            // causing ArgumentNullException("stream"). Instead we set the state field
-            // directly and use Cursors.Cross as a safe substitute.
+            var rfb = new VncSharpCore.RfbProtocol();
+            bool ownershipTransferred = false;
             try
             {
-                // 1. VncClient.Initialize — sends ClientInit, reads ServerInit
-                var vncInitMethod = vncClient.GetType()
-                    .GetMethod("Initialize", BindingFlags.Public | BindingFlags.Instance,
-                        null, [typeof(int), typeof(int)], null);
-                vncInitMethod?.Invoke(vncClient, [vnc.BitsPerPixel, vnc.Depth]);
+                rfb.Connect(hostName, connectPort);
 
-                // 2. Set state = Connected (skip Cursor resource load)
-                var stateField = typeof(VncSharpCore.RemoteDesktop)
-                    .GetField("state", BindingFlags.NonPublic | BindingFlags.Instance);
-                stateField?.SetValue(vnc, 2); // RuntimeState.Connected = 2
-                vnc.Cursor = System.Windows.Forms.Cursors.Cross;
+                VncHandshakeOutcome outcome = UltraVncMsLogonAuthenticator.PerformHandshake(
+                    rfb.Reader.BaseStream,
+                    effectiveAuthMode,
+                    getWindowsCredentials: () => ResolveWindowsCredentialsForHandshake(info, noCredentialsForced, alwaysPrompt, isBackgroundReconnect),
+                    getVncPassword: () => ResolveVncPasswordForHandshake(info, noCredentialsForced, alwaysPrompt, isBackgroundReconnect),
+                    writeRepeaterProxyAddress: rfb.WriteProxyAddress);
 
-                // 3. SetupDesktop — creates the desktop bitmap
-                var setupDesktop = typeof(VncSharpCore.RemoteDesktop)
-                    .GetMethod("SetupDesktop", BindingFlags.NonPublic | BindingFlags.Instance);
-                setupDesktop?.Invoke(vnc, null);
+                LogMsLogonTransportNotices(info, outcome);
 
-                // 4. Fire ConnectComplete event
-                var framebufferProp = vncClient.GetType()
-                    .GetProperty("Framebuffer", BindingFlags.Public | BindingFlags.Instance);
-                object? fb = framebufferProp?.GetValue(vncClient);
+                if (vnc.InvokeRequired)
+                {
+                    ObjectDisposedException.ThrowIf(vnc.IsDisposed, vnc);
+
+                    vnc.Invoke(new Action(() =>
+                    {
+                        AttachAuthenticatedRfbSession(vnc, rfb, outcome.NegotiatedMinorVersion, viewOnly, smartSizeEnabled);
+                        ownershipTransferred = true;
+                    }));
+                }
+                else
+                {
+                    AttachAuthenticatedRfbSession(vnc, rfb, outcome.NegotiatedMinorVersion, viewOnly, smartSizeEnabled);
+                    ownershipTransferred = true;
+                }
+            }
+            finally
+            {
+                if (!ownershipTransferred)
+                {
+                    try { rfb.Close(); } catch { /* best-effort socket teardown on failed handshake */ }
+                }
+            }
+        }
+
+        private static (string? Domain, string? Username, string? Password) ResolveWindowsCredentialsForHandshake(
+            ConnectionInfo info,
+            bool noCredentialsForced,
+            bool alwaysPrompt,
+            bool isBackgroundReconnect)
+        {
+            if (noCredentialsForced || alwaysPrompt)
+            {
+                if (!CanShowInteractiveCredentialDialog(isBackgroundReconnect))
+                {
+                    throw new VncAuthenticationException(
+                        "VNC Windows authentication (MS-Logon) requires interactive credentials and will not fall back to saved credentials.",
+                        isTerminalAuthFailure: true);
+                }
+
+                string defaultUser = noCredentialsForced ? string.Empty : (info.Username ?? string.Empty);
+                string defaultDomain = noCredentialsForced ? string.Empty : (info.Domain ?? string.Empty);
+                return PromptWindowsCredentialsOnUiThread(defaultUser, defaultDomain);
+            }
+
+            string? storedDomain = info.Domain;
+            string? storedUser = info.Username;
+            string? storedPassword = info.Password;
+
+            if ((string.IsNullOrWhiteSpace(storedUser) || string.IsNullOrEmpty(storedPassword)) &&
+                CanShowInteractiveCredentialDialog(isBackgroundReconnect))
+            {
+                return PromptWindowsCredentialsOnUiThread(storedUser ?? string.Empty, storedDomain ?? string.Empty);
+            }
+
+            return (storedDomain, storedUser, storedPassword);
+        }
+
+        private static (string? Domain, string? Username, string? Password) PromptWindowsCredentialsOnUiThread(
+            string defaultUser,
+            string defaultDomain)
+        {
+            if (FrmMain.Default.InvokeRequired)
+            {
+                return ((string? Domain, string? Username, string? Password))FrmMain.Default.Invoke(
+                    new Func<(string?, string?, string?)>(() => PromptWindowsCredentialsOnUiThread(defaultUser, defaultDomain)));
+            }
+
+            using var dlg = new FrmConnectWithCredentials(defaultUser, defaultDomain);
+            if (dlg.ShowDialog(FrmMain.Default) != DialogResult.OK)
+            {
+                throw new VncAuthenticationException(
+                    "VNC Windows authentication was cancelled by the user.",
+                    isTerminalAuthFailure: true);
+            }
+
+            return (dlg.Domain, dlg.Username, dlg.Password);
+        }
+
+        private static string? ResolveVncPasswordForHandshake(
+            ConnectionInfo info,
+            bool noCredentialsForced,
+            bool alwaysPrompt,
+            bool isBackgroundReconnect)
+        {
+            if (noCredentialsForced || alwaysPrompt)
+            {
+                if (!CanShowInteractiveCredentialDialog(isBackgroundReconnect))
+                {
+                    throw new VncAuthenticationException(
+                        "VNC password authentication requires interactive credentials and will not fall back to saved credentials.",
+                        isTerminalAuthFailure: true);
+                }
+
+                return PromptVncPasswordOnUiThread(info.Name);
+            }
+
+            string? storedPassword = info.Password;
+            if (string.IsNullOrEmpty(storedPassword) && CanShowInteractiveCredentialDialog(isBackgroundReconnect))
+            {
+                return PromptVncPasswordOnUiThread(info.Name);
+            }
+
+            return storedPassword ?? string.Empty;
+        }
+
+        private static string? PromptVncPasswordOnUiThread(string? connectionName)
+        {
+            if (FrmMain.Default.InvokeRequired)
+            {
+                return (string?)FrmMain.Default.Invoke(
+                    new Func<string?>(() => PromptVncPasswordOnUiThread(connectionName)));
+            }
+
+            var entered = MiscTools.PasswordDialog(connectionName, verify: false);
+            if (!entered.Any())
+                return null;
+
+            return entered.First().ConvertToUnsecureString();
+        }
+
+        private void LogMsLogonTransportNotices(ConnectionInfo info, VncHandshakeOutcome outcome)
+        {
+            if (outcome.AuthKind is not (VncNegotiatedAuthKind.UltraVncMsLogonIV or VncNegotiatedAuthKind.UltraVncMsLogonIII))
+                return;
+
+            bool hasSshTunnel = InterfaceControl?.SSHTunnelInfo != null ||
+                                !string.IsNullOrWhiteSpace(info.SSHTunnelConnectionName);
+
+            if (outcome.AuthKind == VncNegotiatedAuthKind.UltraVncMsLogonIII)
+            {
+                Runtime.MessageCollector.AddMessage(
+                    Messages.MessageClass.WarningMsg,
+                    $"VNC connection '{info.Name}' authenticated with UltraVNC MS-Logon III (0x76, X25519 + DES-CBC). " +
+                    "Upgrade the UltraVNC server to 1.8.3.4+ for MS-Logon IV (0x77, XChaCha20-Poly1305 AEAD).",
+                    true);
+            }
+
+            if (!hasSshTunnel)
+            {
+                Runtime.MessageCollector.AddMessage(
+                    Messages.MessageClass.WarningMsg,
+                    $"VNC connection '{info.Name}' used UltraVNC MS-Logon without an SSH tunnel. " +
+                    "UltraVNC MS-Logon encrypts credentials with an unauthenticated ephemeral X25519 key (no server certificate/host-key check) and leaves framebuffer traffic unencrypted; configure an SSH Tunnel for untrusted networks.",
+                    true);
+            }
+        }
+
+        private static void ValidateVncSharpCoreReflectionBindings()
+        {
+            if (RfbVerMajorField == null ||
+                RfbVerMinorField == null ||
+                VncClientRfbField == null ||
+                RemoteDesktopVncField == null ||
+                RemoteDesktopPasswordPendingField == null ||
+                RemoteDesktopStateField == null ||
+                RemoteDesktopDesktopPolicyField == null ||
+                RemoteDesktopSetupDesktopMethod == null ||
+                RemoteDesktopOnConnectCompleteMethod == null ||
+                RemoteDesktopVncUpdateMethod == null ||
+                RemoteDesktopConnectionLostMethod == null ||
+                RemoteDesktopServerCutTextMethod == null ||
+                VncClientUpdateEvent == null ||
+                VncConnectEventArgsType == null)
+            {
+                throw new InvalidOperationException("Incompatible VncSharpCore assembly layout: required RFB integration members are missing.");
+            }
+        }
+
+        private static readonly FieldInfo? RfbVerMajorField =
+            typeof(VncSharpCore.RfbProtocol).GetField("verMajor", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? RfbVerMinorField =
+            typeof(VncSharpCore.RfbProtocol).GetField("verMinor", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? VncClientRfbField =
+            typeof(VncSharpCore.VncClient).GetField("rfb", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? RemoteDesktopVncField =
+            typeof(VncSharpCore.RemoteDesktop).GetField("vnc", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? RemoteDesktopPasswordPendingField =
+            typeof(VncSharpCore.RemoteDesktop).GetField("passwordPending", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? RemoteDesktopStateField =
+            typeof(VncSharpCore.RemoteDesktop).GetField("state", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo? RemoteDesktopDesktopPolicyField =
+            typeof(VncSharpCore.RemoteDesktop).GetField("desktopPolicy", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? RemoteDesktopSetupDesktopMethod =
+            typeof(VncSharpCore.RemoteDesktop).GetMethod("SetupDesktop", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? RemoteDesktopOnConnectCompleteMethod =
+            typeof(VncSharpCore.RemoteDesktop).GetMethod("OnConnectComplete", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? RemoteDesktopVncUpdateMethod =
+            typeof(VncSharpCore.RemoteDesktop).GetMethod("VncUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? RemoteDesktopConnectionLostMethod =
+            typeof(VncSharpCore.RemoteDesktop).GetMethod("VncClientConnectionLost", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? RemoteDesktopServerCutTextMethod =
+            typeof(VncSharpCore.RemoteDesktop).GetMethod("VncServerCutText", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly EventInfo? VncClientUpdateEvent =
+            typeof(VncSharpCore.VncClient).GetEvent("VncUpdate", BindingFlags.Public | BindingFlags.Instance);
+        private static readonly Type? VncConnectEventArgsType =
+            typeof(VncSharpCore.RemoteDesktop).Assembly.GetType("VncSharpCore.ConnectEventArgs");
+
+        /// <summary>
+        /// Attaches an already-authenticated <see cref="VncSharpCore.RfbProtocol"/> stream to
+        /// <paramref name="vnc"/> and completes session initialization without loading
+        /// VncSharpCore's missing embedded cursor resource (<c>Resources.vnccursor.cur</c>).
+        /// Must run on the control's UI thread.
+        /// </summary>
+        private static void AttachAuthenticatedRfbSession(
+            VncSharpCore.RemoteDesktop vnc,
+            VncSharpCore.RfbProtocol rfb,
+            int negotiatedMinorVersion,
+            bool viewOnly,
+            bool smartSizeEnabled)
+        {
+            HardStopVncClientWithoutHandle(vnc);
+
+            RfbVerMajorField!.SetValue(rfb, 3);
+            RfbVerMinorField!.SetValue(rfb, negotiatedMinorVersion);
+
+            var vncClient = new VncSharpCore.VncClient();
+            // Assign rfb BEFORE setting ViewOnly so VncDefaultInputPolicy binds the live RfbProtocol.
+            VncClientRfbField!.SetValue(vncClient, rfb);
+            vncClient.ViewOnly = viewOnly;
+
+            var lostHandler = (EventHandler)Delegate.CreateDelegate(typeof(EventHandler), vnc, RemoteDesktopConnectionLostMethod!);
+            var cutTextHandler = (EventHandler)Delegate.CreateDelegate(typeof(EventHandler), vnc, RemoteDesktopServerCutTextMethod!);
+            vncClient.ConnectionLost += lostHandler;
+            vncClient.ServerCutText += cutTextHandler;
+
+            RemoteDesktopPasswordPendingField!.SetValue(vnc, false);
+            RemoteDesktopVncField!.SetValue(vnc, vncClient);
+            vnc.ViewOnly = viewOnly;
+            vnc.Scaled = smartSizeEnabled;
+
+            try
+            {
+                // 1. VncClient.Initialize — sends ClientInit, reads ServerInit, sets encodings & pixel format.
+                vncClient.Initialize(vnc.BitsPerPixel, vnc.Depth);
+
+                // 2. Set state = RuntimeState.Connected (2) without loading missing Resources.vnccursor.cur.
+                object connectedState = RemoteDesktopStateField!.FieldType.IsEnum
+                    ? Enum.ToObject(RemoteDesktopStateField.FieldType, 2)
+                    : 2;
+                RemoteDesktopStateField.SetValue(vnc, connectedState);
+                vnc.Cursor = Cursors.Cross;
+
+                // 3. SetupDesktop — creates the local desktop bitmap.
+                RemoteDesktopSetupDesktopMethod!.Invoke(vnc, null);
+
+                // 4. Refresh scroll bounds now that Framebuffer dimensions are populated, and fire ConnectComplete.
+                object? fb = vncClient.Framebuffer;
                 if (fb != null)
                 {
                     int w = (int)(fb.GetType().GetProperty("Width")?.GetValue(fb) ?? 800);
                     int h = (int)(fb.GetType().GetProperty("Height")?.GetValue(fb) ?? 600);
-                    string name = fb.GetType().GetProperty("DesktopName")?.GetValue(fb) as string ?? "";
-                    var onConnect = typeof(VncSharpCore.RemoteDesktop)
-                        .GetMethod("OnConnectComplete", BindingFlags.NonPublic | BindingFlags.Instance);
-                    var argsType = typeof(VncSharpCore.RemoteDesktop).Assembly
-                        .GetType("VncSharpCore.ConnectEventArgs");
-                    if (argsType != null && onConnect != null)
-                    {
-                        var args = Activator.CreateInstance(argsType, w, h, name);
-                        onConnect.Invoke(vnc, [args]);
-                    }
+                    string name = fb.GetType().GetProperty("DesktopName")?.GetValue(fb) as string ?? string.Empty;
+                    object? args = Activator.CreateInstance(VncConnectEventArgsType!, w, h, name);
+                    if (args != null)
+                        RemoteDesktopOnConnectCompleteMethod!.Invoke(vnc, [args]);
                 }
 
-                // 5. Hook VncUpdate and start the worker thread
-                var vncUpdateEvent = vncClient.GetType().GetEvent("VncUpdate");
-                var vncUpdateHandler = typeof(VncSharpCore.RemoteDesktop)
-                    .GetMethod("VncUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (vncUpdateEvent != null && vncUpdateHandler != null)
+                object? policy = RemoteDesktopDesktopPolicyField!.GetValue(vnc);
+                if (policy?.GetType().GetProperty("AutoScrollMinSize")?.GetValue(policy) is System.Drawing.Size minSize)
                 {
-                    var del = Delegate.CreateDelegate(vncUpdateEvent.EventHandlerType!, vnc, vncUpdateHandler);
-                    vncUpdateEvent.AddEventHandler(vncClient, del);
+                    vnc.AutoScrollMinSize = minSize;
                 }
 
-                // Ensure the control handle exists before the worker thread starts.
-                // The worker calls Control.Invoke on disconnect — if no handle exists,
-                // it throws InvalidOperationException.
-                if (!vnc.IsHandleCreated)
-                    _ = vnc.Handle; // forces handle creation
+                // 5. Hook VncUpdate, ensure control window handle exists, and start the RFB update thread.
+                Delegate updateDel = Delegate.CreateDelegate(VncClientUpdateEvent!.EventHandlerType!, vnc, RemoteDesktopVncUpdateMethod!);
+                VncClientUpdateEvent.AddEventHandler(vncClient, updateDel);
 
-                var startUpdates = vncClient.GetType()
-                    .GetMethod("StartUpdates", BindingFlags.Public | BindingFlags.Instance);
-                startUpdates?.Invoke(vncClient, null);
+                if (!vnc.IsHandleCreated)
+                    _ = vnc.Handle;
+
+                vncClient.StartUpdates();
             }
             catch (TargetInvocationException ex) when (ex.InnerException != null)
             {
@@ -1117,8 +1294,7 @@ namespace mRemoteNG.Connection.Protocol.VNC
                 if (_vnc == null || _info == null) { _reconnectAttemptInProgress = false; return; }
                 _vnc.VncPort = connectPort;
                 bool viewOnly = _info.VNCViewOnly || Force.HasFlag(ConnectionInfo.Force.ViewOnly);
-                ConnectVnc(_vnc, connectHost, capturedInfo, viewOnly);
-                PerformManualVncAuth(_vnc, capturedInfo);
+                ConnectAndAuthenticateVnc(_vnc, connectHost, connectPort, capturedInfo, viewOnly, isBackgroundReconnect: true);
 
                 // Reconnect succeeded — perform UI-thread-only cleanup via BeginInvoke.
                 var control = Control;
@@ -1135,9 +1311,15 @@ namespace mRemoteNG.Connection.Protocol.VNC
 
                             if (_vnc != null)
                             {
+                                if (_lockKeyFilter != null)
+                                    Application.RemoveMessageFilter(_lockKeyFilter);
                                 _lockKeyFilter = new VncLockKeyFilter(_vnc);
                                 Application.AddMessageFilter(_lockKeyFilter);
                             }
+
+                            FrmMain.ClipboardChanged -= VNCEvent_ClipboardChanged;
+                            if (_info?.VNCClipboardRedirect != false)
+                                FrmMain.ClipboardChanged += VNCEvent_ClipboardChanged;
                         }
                         finally
                         {
@@ -1150,13 +1332,45 @@ namespace mRemoteNG.Connection.Protocol.VNC
                     _reconnectAttemptInProgress = false;
                 }
             }
+            catch (VncAuthenticationException authEx) when (authEx.IsTerminalAuthFailure)
+            {
+                _reconnectAttemptInProgress = false;
+                DisposeProxyTunnel();
+                CleanupTraceListener();
+                StopReconnectOnTerminalAuthFailure();
+                Runtime.MessageCollector.AddMessage(
+                    Messages.MessageClass.ErrorMsg,
+                    string.Format(CultureInfo.InvariantCulture, Language.AutomaticReconnectError, capturedInfo.Hostname) +
+                    Environment.NewLine + authEx.Message,
+                    false);
+            }
             catch (Exception ex)
             {
                 _reconnectAttemptInProgress = false;
                 DisposeProxyTunnel();
+                CleanupTraceListener();
                 Runtime.MessageCollector.AddExceptionMessage(
                     string.Format(CultureInfo.InvariantCulture, Language.AutomaticReconnectError, capturedInfo.Hostname),
                     ex, Messages.MessageClass.WarningMsg, false);
+            }
+        }
+
+        private void StopReconnectOnTerminalAuthFailure()
+        {
+            var control = Control;
+            if (control != null && !control.IsDisposed && control.IsHandleCreated)
+            {
+                control.BeginInvoke(new Action(() =>
+                {
+                    tmrReconnect.Enabled = false;
+                    if (ReconnectGroup != null && !ReconnectGroup.IsDisposed)
+                        ReconnectGroup.DisposeReconnectGroup();
+                    ReconnectGroup = null;
+                }));
+            }
+            else
+            {
+                tmrReconnect.Enabled = false;
             }
         }
 

@@ -16,9 +16,32 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
             ConnectionInfo.VNCAuthMode = ProtocolVNC.AuthMode.AuthWin;
             ExpectedPropertyList.AddRange(new []
             {
-                nameof(ConnectionInfo.Username),
-                nameof(ConnectionInfo.Domain),
+                nameof(mRemoteNG.Connection.ConnectionInfo.Username),
+                nameof(mRemoteNG.Connection.ConnectionInfo.Domain),
             });
+
+            RunVerification();
+        }
+
+        [Test]
+        public void UserDomainPropertiesHidden_WhenAuthModeIsVnc()
+        {
+            ConnectionInfo.VNCAuthMode = ProtocolVNC.AuthMode.AuthVNC;
+            RunVerification();
+        }
+
+        [Test]
+        public void VncAuthModeAndUserDomainHidden_WhenProtocolIsArdEvenIfAuthWinSet()
+        {
+            ConnectionInfo.Protocol = ProtocolType.ARD;
+            ConnectionInfo.VNCAuthMode = ProtocolVNC.AuthMode.AuthWin;
+
+            ConfigWindow.SelectedTreeNode = ConnectionInfo;
+            var visible = ConfigWindow.VisibleObjectProperties;
+
+            Assert.That(visible, Does.Not.Contain(nameof(mRemoteNG.Connection.ConnectionInfo.VNCAuthMode)));
+            Assert.That(visible, Does.Not.Contain(nameof(mRemoteNG.Connection.ConnectionInfo.Username)));
+            Assert.That(visible, Does.Not.Contain(nameof(mRemoteNG.Connection.ConnectionInfo.Domain)));
         }
 
         [TestCase(ProtocolVNC.ProxyType.ProxyHTTP)]

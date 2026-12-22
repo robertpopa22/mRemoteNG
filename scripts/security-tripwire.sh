@@ -60,6 +60,7 @@ mRemoteNG/Security/
 mRemoteNG/Config/DatabaseConnectors/
 mRemoteNG/Connection/Protocol/PuttyBase\.cs
 mRemoteNG/Connection/Protocol/Http/
+mRemoteNG/Connection/Protocol/VNC/
 mRemoteNG/Credential/
 mRemoteNG/Config/Serializers/CredentialSerializer
 Crypto
