@@ -52,13 +52,14 @@ namespace mRemoteNG.UI
             return GetConnectionIcon(connectionInfo);
         }
 
-        private static string BuildConnectionIconName(string icon, bool connected, bool isTemplate = false, HostReachabilityStatus reachability = HostReachabilityStatus.Unknown)
+        private static string BuildConnectionIconName(string icon, bool connected, bool isTemplate = false, HostReachabilityStatus? reachability = null)
         {
             string status = connected ? "Play" : isTemplate ? "Template" : "Default";
             string reachSuffix = reachability switch
             {
                 HostReachabilityStatus.Reachable => "_On",
                 HostReachabilityStatus.Unreachable => "_Off",
+                HostReachabilityStatus.Unknown => "_Unknown",
                 _ => ""
             };
             return $"Connection_{icon}_{status}{reachSuffix}";
@@ -77,102 +78,56 @@ namespace mRemoteNG.UI
             bool isTemplate = connection.IsTemplate;
             bool replaceIcon = connected && OptionsAppearancePage.Default.ReplaceIconOnConnect;
             bool showHostStatus = OptionsConnectionsPage.Default.ShowHostStatus;
-            var reachability = showHostStatus ? connection.HostReachabilityStatus : HostReachabilityStatus.Unknown;
+            HostReachabilityStatus? reachability = showHostStatus ? connection.HostReachabilityStatus : null;
 
             string name = isTemplate
                 ? BuildConnectionIconName(connection.Icon, false, true)
                 : replaceIcon
-                    ? BuildConnectionIconNameReplace(connection.Icon)
+                    ? $"Connection_{connection.Icon}_Replace"
                     : BuildConnectionIconName(connection.Icon, connected, false, reachability);
             if (ImageList.Images.ContainsKey(name)) return name;
-            Icon? image = ConnectionIcon.FromString(connection.Icon);
+            using Icon? image = ConnectionIcon.FromString(connection.Icon);
             if (image == null)
             {
                 return DefaultConnectionIcon;
             }
 
-            // Base variants — guard with ContainsKey to avoid duplicates when
-            // reachability changes and we re-enter for a new suffixed key (#2311).
-            void AddIfMissing(string key, Image img)
+            // The session and host badges are independent, including while a tab is open (#193).
+            Size size = ImageList.ImageSize;
+            using Icon scaled = new(image, size);
+            using Bitmap source = scaled.ToBitmap();
+            Bitmap result = new(replaceIcon && !isTemplate ? Properties.Resources.Run_16x : source, size);
+            using (Graphics gr = Graphics.FromImage(result))
             {
-                if (!ImageList.Images.ContainsKey(key))
-                    ImageList.Images.Add(key, img);
+                if (isTemplate)
+                {
+                    float scale = size.Width / 16f;
+                    gr.ScaleTransform(scale, scale);
+                    using Font font = new("Arial", 7, FontStyle.Bold, GraphicsUnit.Pixel);
+                    using SolidBrush background = new(Color.FromArgb(41, 11, 64));
+                    gr.FillRectangle(background, 9, 9, 7, 7);
+                    gr.DrawString("T", font, Brushes.White, 9, 8);
+                }
+                else if (!replaceIcon)
+                {
+                    if (connected)
+                        gr.DrawImage(Properties.Resources.ConnectedOverlay, new Rectangle(Point.Empty, size));
+                    var badge = reachability switch
+                    {
+                        HostReachabilityStatus.Reachable => Properties.Resources.HostStatus_On,
+                        HostReachabilityStatus.Unreachable => Properties.Resources.HostStatus_Off,
+                        HostReachabilityStatus.Unknown => Properties.Resources.HostStatus_Check,
+                        _ => null
+                    };
+                    if (badge != null)
+                    {
+                        int side = (int)Math.Round(size.Width * 0.625);
+                        gr.DrawImage(badge, new Rectangle(size.Width - side, size.Height - side, side, side));
+                    }
+                }
             }
-
-            AddIfMissing(BuildConnectionIconName(connection.Icon, false), image.ToBitmap());
-            AddIfMissing(BuildConnectionIconName(connection.Icon, true), Overlay(image, Properties.Resources.ConnectedOverlay));
-            AddIfMissing(BuildConnectionIconName(connection.Icon, false, true), CreateTemplateIcon(image));
-            AddIfMissing(BuildConnectionIconNameReplace(connection.Icon), CreateReplaceIcon());
-
-            // Host status variants — generate both On and Off so transitions are just lookups.
-            // The connected ("Play") base needs them too: a connection with an open tab asks for
-            // Connection_X_Play_Off, and a key nobody ever added silently paints no badge at all,
-            // which reads as "fine" for a host that is actually down (#193).
-            if (showHostStatus)
-            {
-                AddIfMissing(BuildConnectionIconName(connection.Icon, false, false, HostReachabilityStatus.Reachable),
-                    OverlayBottomRight(image, Properties.Resources.HostStatus_On));
-                AddIfMissing(BuildConnectionIconName(connection.Icon, false, false, HostReachabilityStatus.Unreachable),
-                    OverlayBottomRight(image, Properties.Resources.HostStatus_Off));
-                AddIfMissing(BuildConnectionIconName(connection.Icon, true, false, HostReachabilityStatus.Reachable),
-                    OverlayBottomRight(Overlay(image, Properties.Resources.ConnectedOverlay), Properties.Resources.HostStatus_On));
-                AddIfMissing(BuildConnectionIconName(connection.Icon, true, false, HostReachabilityStatus.Unreachable),
-                    OverlayBottomRight(Overlay(image, Properties.Resources.ConnectedOverlay), Properties.Resources.HostStatus_Off));
-            }
-
+            ImageList.Images.Add(name, result);
             return name;
-        }
-
-        private static string BuildConnectionIconNameReplace(string icon)
-        {
-            return $"Connection_{icon}_Replace";
-        }
-
-        private static Bitmap CreateReplaceIcon()
-        {
-            return new Bitmap(Properties.Resources.Run_16x, new Size(16, 16));
-        }
-
-        private static Bitmap CreateTemplateIcon(Icon baseIcon)
-        {
-            Bitmap result = new(baseIcon.ToBitmap(), new Size(16, 16));
-            using (Graphics gr = Graphics.FromImage(result))
-            {
-                // Draw a small "T" badge in the bottom-right corner
-                using Font font = new("Arial", 7, FontStyle.Bold, GraphicsUnit.Pixel);
-                using SolidBrush bgBrush = new(Color.FromArgb(200, 70, 130, 180));
-                using SolidBrush fgBrush = new(Color.White);
-                gr.FillRectangle(bgBrush, 9, 9, 7, 7);
-                gr.DrawString("T", font, fgBrush, 9, 8);
-            }
-
-            return result;
-        }
-
-        private static Bitmap Overlay(Icon background, Image foreground)
-        {
-            Bitmap result = new(background.ToBitmap(), new Size(16, 16));
-            using (Graphics gr = Graphics.FromImage(result))
-            {
-                gr.DrawImage(foreground, new Rectangle(0, 0, foreground.Width, foreground.Height));
-            }
-
-            return result;
-        }
-
-        private static Bitmap OverlayBottomRight(Icon background, Image badge) =>
-            OverlayBottomRight(background.ToBitmap(), badge);
-
-        private static Bitmap OverlayBottomRight(Image background, Image badge)
-        {
-            Bitmap result = new(background, new Size(16, 16));
-            using (Graphics gr = Graphics.FromImage(result))
-            {
-                int badgeSize = 8;
-                gr.DrawImage(badge, new Rectangle(16 - badgeSize, 16 - badgeSize, badgeSize, badgeSize));
-            }
-
-            return result;
         }
 
         private static void FillImageList(ImageList imageList)

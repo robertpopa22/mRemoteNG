@@ -334,6 +334,16 @@ namespace mRemoteNG.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap OpticalGlass {
+            get {
+                object obj = ResourceManager.GetObject("OpticalGlass", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Header_dark {
             get {
                 object obj = ResourceManager.GetObject("Header_dark", resourceCulture);
@@ -464,7 +474,7 @@ namespace mRemoteNG.Properties {
         /// <summary>
         ///   Looks up a localized string similar to &lt;Application xmlns:xsi=&apos;http://www.w3.org/2001/XMLSchema-instance&apos;&gt;
         ///    &lt;VisualElements
-        ///        BackgroundColor=&apos;#343A40&apos;
+        ///        BackgroundColor=&apos;#1B052D&apos;
         ///        ShowNameOnSquare150x150Logo=&apos;on&apos;
         ///        ForegroundText=&apos;light&apos;
         ///        Square150x150Logo=&apos;VisualElements_150.png&apos;

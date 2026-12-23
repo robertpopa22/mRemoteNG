@@ -42,6 +42,8 @@ namespace mRemoteNGTests.UI
             return connection;
         }
 
+        [TestCase(HostReachabilityStatus.Unknown, false)]
+        [TestCase(HostReachabilityStatus.Unknown, true)]
         [TestCase(HostReachabilityStatus.Reachable, false)]
         [TestCase(HostReachabilityStatus.Unreachable, false)]
         [TestCase(HostReachabilityStatus.Reachable, true)]
@@ -58,6 +60,16 @@ namespace mRemoteNGTests.UI
             Assert.That(images.ImageList.Images.ContainsKey(key), Is.True,
                         $"the tree was handed '{key}', which the image list does not hold");
             Assert.That(images.GetImage(connection), Is.Not.Null);
+        }
+
+        [Test]
+        public void UnknownAndDisabledMonitoringUseDifferentIcons()
+        {
+            using StatusImageList images = new();
+            var connection = Connection(HostReachabilityStatus.Unknown, false);
+            Assert.That(images.GetKey(connection), Does.EndWith("_Unknown"));
+            OptionsConnectionsPage.Default.ShowHostStatus = false;
+            Assert.That(images.GetKey(connection), Does.EndWith("_Default"));
         }
 
         [Test]

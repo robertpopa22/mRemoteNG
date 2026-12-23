@@ -33,14 +33,14 @@ namespace mRemoteNG.UI.Forms
             //
             // pbLogo
             //
-            pbLogo.BackColor = System.Drawing.Color.FromArgb(52, 58, 64);
+            pbLogo.BackColor = System.Drawing.Color.FromArgb(14, 3, 25);
             pbLogo.BackgroundImage = Properties.Resources.Header_dark;
-            pbLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            pbLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             pbLogo.Dock = System.Windows.Forms.DockStyle.Top;
             pbLogo.Location = new System.Drawing.Point(0, 0);
             pbLogo.Name = "pbLogo";
             pbLogo.Size = new System.Drawing.Size(584, 120);
-            pbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             pbLogo.TabIndex = 1;
             pbLogo.TabStop = false;
             //

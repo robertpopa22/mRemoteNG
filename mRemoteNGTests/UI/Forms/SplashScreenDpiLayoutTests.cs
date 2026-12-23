@@ -1,5 +1,4 @@
 using System.Drawing;
-using mRemoteNG.App.Info;
 using mRemoteNG.UI.Forms;
 using NUnit.Framework;
 
@@ -12,38 +11,35 @@ namespace mRemoteNGTests.UI.Forms
     [TestFixture]
     public class SplashScreenDpiLayoutTests
     {
-        private static SizeF Measure(string text, Font font, int dpi)
+        [TestCase(96, 1920)]
+        [TestCase(120, 1920)]
+        [TestCase(144, 1920)]
+        [TestCase(192, 1920)]
+        [TestCase(192, 800)]
+        public void ArtworkAndBothLinesRenderSeparately(int dpi, int availableWidth)
         {
-            using Bitmap bitmap = new(1, 1);
+            Size canvas = FrmSplashScreenNew.FittedCanvasSize(dpi, new Size(availableWidth, 1080));
+            Assert.That(canvas.Width, Is.LessThanOrEqualTo(availableWidth));
+            using Bitmap bitmap = new(canvas.Width, canvas.Height);
             bitmap.SetResolution(dpi, dpi);
             using Graphics g = Graphics.FromImage(bitmap);
-            return g.MeasureString(text, font);
-        }
+            FrmSplashScreenNew.DrawSplash(g, canvas, "12.345.678");
 
-        [TestCase(96)]
-        [TestCase(144)]
-        [TestCase(192)]
-        public void TheTextLinesFitTheCanvasWithoutOverlapping(int dpi)
-        {
-            using Font versionFont = new("Segoe UI", 16f);
-            using Font subtitleFont = new("Segoe UI", 14f, FontStyle.Bold);
-            using Font taglineFont = new("Segoe UI", 11f, FontStyle.Italic);
-            SizeF version = Measure($"v. {GeneralAppInfo.ApplicationVersion} — Community Edition", versionFont, dpi);
-            SizeF subtitle = Measure("Multi-Remote Next Generation Connection Manager", subtitleFont, dpi);
-            SizeF tagline = Measure("AI-assisted open source · 16 protocols · .NET 10", taglineFont, dpi);
-
-            Size canvas = FrmSplashScreenNew.CanvasSize(dpi);
-            var tops = FrmSplashScreenNew.LineTops(dpi);
+            bool HasInk(int left, int top, int right, int bottom)
+            {
+                for (int y = top * canvas.Height / 240; y < bottom * canvas.Height / 240; y++)
+                    for (int x = left * canvas.Width / 900; x < right * canvas.Width / 900; x++)
+                        if (bitmap.GetPixel(x, y).B > 160) return true;
+                return false;
+            }
 
             Assert.Multiple(() =>
             {
-                // MeasureString pads each line; allow the padding GDI+ adds at the bottom.
-                float slack = 0.25f * dpi / 96f * 16f;
-                Assert.That(tops.Version + version.Height - slack, Is.LessThanOrEqualTo(tops.Subtitle), "version runs into the subtitle");
-                Assert.That(tops.Subtitle + subtitle.Height - slack, Is.LessThanOrEqualTo(tops.Tagline), "subtitle runs into the tagline");
-                Assert.That(tops.Tagline + tagline.Height - slack, Is.LessThanOrEqualTo(canvas.Height), "tagline runs off the canvas");
-                Assert.That(subtitle.Width, Is.LessThan(canvas.Width));
-                Assert.That(version.Width, Is.LessThan(canvas.Width));
+                Assert.That(HasInk(100, 40, 350, 200), Is.True, "missing monogram");
+                Assert.That(HasInk(445, 55, 875, 135), Is.True, "missing title");
+                Assert.That(HasInk(445, 132, 875, 137), Is.False, "lines overlap");
+                Assert.That(HasInk(445, 137, 875, 179), Is.True, "missing edition");
+                Assert.That(HasInk(875, 0, 900, 240), Is.False, "right edge clipped");
             });
         }
 
