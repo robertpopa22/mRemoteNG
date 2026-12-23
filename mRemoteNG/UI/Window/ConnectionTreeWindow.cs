@@ -50,7 +50,7 @@ namespace mRemoteNG.UI.Window
         {
             WindowType = WindowType.Tree;
             DockPnl = panel;
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.ASPWebSite_16x);
+            SetWindowGlyph(Properties.Resources.ASPWebSite_16x);
             InitializeComponent();
             InitializeSyncStatusLabel();
             SetMenuEventHandlers();

@@ -286,7 +286,7 @@ namespace mRemoteNG.UI.Window
             WindowType = WindowType.Config;
             DockPnl = panel;
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Settings_16x);
+            SetWindowGlyph(Properties.Resources.Settings_16x);
             ApplyLanguage();
         }
 

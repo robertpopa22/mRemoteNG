@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using mRemoteNG.App.Diagnostics;
+using mRemoteNG.Themes;
 
 namespace mRemoteNG.UI.Forms.OptionsPages
 {
@@ -14,6 +15,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private readonly Func<Bitmap?> _iconProvider;
         private readonly Func<OptionsPage> _factory;
         private Bitmap? _scaledIcon;
+        private int _iconRevision;
 
         public OptionsPageDescriptor(
             string pageKey,
@@ -47,13 +49,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         public Bitmap GetScaledIcon(DisplayProperties display)
         {
             ArgumentNullException.ThrowIfNull(display);
-            if (_scaledIcon != null)
+            if (_scaledIcon != null && _iconRevision == ThemeResourceManager.Revision)
             {
                 return _scaledIcon;
             }
 
             Bitmap source = _iconProvider() ?? Properties.Resources.F1Help_16x;
+            _scaledIcon?.Dispose();
             _scaledIcon = display.ScaleImage(source);
+            _iconRevision = ThemeResourceManager.Revision;
             return _scaledIcon;
         }
 

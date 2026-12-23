@@ -208,7 +208,11 @@ namespace mRemoteNG.UI.Forms
                 .Select(descriptor => TextRenderer.MeasureText(descriptor.PageName, lstOptionPages.Font).Width)
                 .DefaultIfEmpty(120)
                 .Max() + padding;
-            lstOptionPages.Width = Math.Min(wanted, Math.Max(120 * DeviceDpi / 96, ClientSize.Width / 3));
+            // Leave room for the full-width theme picker and its arrow at large font sizes.
+            int contentWidth = TextRenderer.MeasureText(OsAppTheme.LightThemeName, lstOptionPages.Font).Width
+                               + LogicalToDeviceUnits(72);
+            int limit = Math.Min(ClientSize.Width / 3, ClientSize.Width - contentWidth);
+            lstOptionPages.Width = Math.Min(wanted, Math.Max(LogicalToDeviceUnits(120), limit));
             lstOptionPages.RowHeight = Math.Max(25 * DeviceDpi / 96, lstOptionPages.Font.Height + 8 * DeviceDpi / 96);
         }
 
@@ -240,6 +244,7 @@ namespace mRemoteNG.UI.Forms
             if (IsDisposed) return;
             ThemeManager themeManager = ThemeManager.getInstance();
             bool dark = OsAppTheme.CaptionIsDark(themeManager.ActiveTheme);
+            lstOptionPages.Invalidate();
             if (themeManager.ActiveAndExtended && themeManager.ActiveTheme.ExtendedPalette is { } palette)
             {
                 BackColor = pnlMain.BackColor = pnlBottom.BackColor = palette.getColor("Dialog_Background");

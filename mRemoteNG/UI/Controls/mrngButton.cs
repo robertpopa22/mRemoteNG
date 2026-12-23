@@ -158,14 +158,13 @@ namespace mRemoteNG.UI.Controls
                 pevent.Graphics.DrawRectangle(borderPen, 1, 1, Width - 2, Height - 2);
             pevent.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             pevent.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
-            //Warning. the app doesnt use many images in buttons so this positions are kinda tailored just for the used by the app
-            //not by general usage of iamges in buttons
+            // Scale when painting so the button retains the live theme bitmap.
             if (Image != null)
             {
                 SizeF stringSize = pevent.Graphics.MeasureString(Text, Font);
-
-                pevent.Graphics.DrawImageUnscaled(Image, Width / 2 - (int)stringSize.Width / 2 - Image.Width,
-                                             Height / 2 - Image.Height / 2);
+                Size size = LogicalToDeviceUnits(Image.Size);
+                pevent.Graphics.DrawImage(Image, (Width - (int)stringSize.Width) / 2 - size.Width,
+                                          (Height - size.Height) / 2, size.Width, size.Height);
             }
 
             TextRenderer.DrawText(pevent.Graphics, Text, Font, ClientRectangle, fore,

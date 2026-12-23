@@ -6,6 +6,7 @@ using mRemoteNG.App;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Properties;
+using mRemoteNG.Themes;
 using mRemoteNG.Tree.Root;
 
 namespace mRemoteNG.UI
@@ -14,6 +15,7 @@ namespace mRemoteNG.UI
     public class StatusImageList : IDisposable
     {
         public ImageList ImageList { get; }
+        private int _iconRevision = ThemeResourceManager.Revision;
 
         public StatusImageList()
         {
@@ -44,12 +46,29 @@ namespace mRemoteNG.UI
 
         public string GetKey(ConnectionInfo? connectionInfo)
         {
+            RefreshTheme();
             if (connectionInfo == null) return "";
             if (connectionInfo is RootPuttySessionsNodeInfo) return "PuttySessions";
             if (connectionInfo is RootNodeInfo) return "Root";
             if (connectionInfo is ContainerInfo) return "Folder";
 
             return GetConnectionIcon(connectionInfo);
+        }
+
+        internal void RefreshTheme()
+        {
+            if (_iconRevision == ThemeResourceManager.Revision) return;
+            _iconRevision = ThemeResourceManager.Revision;
+            var images = ImageList.Images;
+            var keys = images.Keys;
+            for (int i = 0; i < images.Count; i++)
+            {
+                var key = keys[i];
+                if (key == "Root") images[i] = Properties.Resources.ASPWebSite_16x;
+                else if (key == "Folder") images[i] = Properties.Resources.FolderClosed_16x;
+                else if (key?.EndsWith("_Replace", StringComparison.Ordinal) == true)
+                    images[i] = Properties.Resources.Run_16x;
+            }
         }
 
         private static string BuildConnectionIconName(string icon, bool connected, bool isTemplate = false, HostReachabilityStatus? reachability = null)

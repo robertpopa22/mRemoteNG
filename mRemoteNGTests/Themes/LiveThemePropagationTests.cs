@@ -72,6 +72,39 @@ public class LiveThemePropagationTests
     }
 
     [Test]
+    public void OpticalGlassSwitchesExistingGlyphsAndTheTreeWithoutChangingKeys()
+    {
+        var manager = ThemeManager.getInstance();
+        var light = ThemeSerializer.LoadFromXmlFile(FindThemeFile(OsAppTheme.LightThemeName + ".vstheme"));
+        var dark = ThemeSerializer.LoadFromXmlFile(FindThemeFile(OsAppTheme.DarkThemeName + ".vstheme"));
+        manager.ActiveTheme = light;
+        var glyph = mRemoteNG.Properties.Resources.Settings_16x;
+        using var tree = new mRemoteNG.UI.StatusImageList();
+        using var panel = new ErrorAndInfoWindow();
+        static int BrightPixels(Bitmap bitmap)
+        {
+            int count = 0;
+            for (int x = 0; x < bitmap.Width; x++)
+            for (int y = 0; y < bitmap.Height; y++)
+            {
+                var pixel = bitmap.GetPixel(x, y);
+                if (pixel.A > 100 && pixel.R > 210 && pixel.G > 210) count++;
+            }
+            return count;
+        }
+        foreach (var target in new[] { light, dark, light })
+        {
+            manager.ActiveTheme = target;
+            tree.RefreshTheme();
+            using var folder = (Bitmap)tree.ImageList.Images["Folder"]!;
+            using var caption = panel.Icon!.ToBitmap();
+            Assert.That(BrightPixels(caption) > 0, Is.EqualTo(target == dark));
+            Assert.That(BrightPixels(glyph) > 0, Is.EqualTo(target == dark));
+            Assert.That(BrightPixels(folder) > 0, Is.EqualTo(target == dark));
+        }
+    }
+
+    [Test]
     public void DetachedOptionsPages_UpdateBackColorAndChildSurfacesOnLiveThemeSwitch()
     {
         ThemeManager manager = ThemeManager.getInstance();

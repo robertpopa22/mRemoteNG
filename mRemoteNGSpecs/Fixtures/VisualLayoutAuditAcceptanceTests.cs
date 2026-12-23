@@ -119,13 +119,14 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
                     Assert.That(header.BoundingRectangle.Contains(checkbox.BoundingRectangle), Is.True,
                         $"Windows theme checkbox {checkbox.BoundingRectangle} fits header {header.BoundingRectangle}");
                     Assert.That(checkbox.AsCheckBox().IsChecked, Is.EqualTo(followWindows));
-                    string expected = followWindows ? (windowsLight == 0 ? "vs2015darkNG" : "vs2015lightNG") : "vs2015Light";
+                    string expected = followWindows ? (windowsLight == 0 ? "Optical Glass 2027 Dark" : "Optical Glass 2027 Light") : "vs2015Light";
                     var theme = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("cboTheme"), "selected theme");
                     Assert.That(theme.Patterns.Value.Pattern.Value.Value, Is.EqualTo(expected));
                     apply.AsButton().Invoke();
                     var settings = System.Xml.Linq.XDocument.Load(Path.Combine(Deployment.SettingsPath, "mRemoteNG.settings"));
                     string? savedManualTheme = settings.Descendants("setting").FirstOrDefault(s => string.Equals((string?)s.Attribute("name"), "ThemeName", StringComparison.Ordinal))?.Value;
-                    Assert.That(savedManualTheme, Is.EqualTo("vs2015Light"), "following Windows preserves the manual choice when applying Options");
+                    Assert.That(savedManualTheme, Is.EqualTo(followWindows ? "Optical Glass 2027 Light" : "vs2015Light"),
+                        "following Windows preserves the manual choice when applying Options");
                 }
             }
         }

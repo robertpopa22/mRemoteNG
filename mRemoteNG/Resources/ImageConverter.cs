@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
 namespace mRemoteNG.Resources
@@ -6,16 +7,21 @@ namespace mRemoteNG.Resources
     [SupportedOSPlatform("windows")]
     static class ImageConverter
     {
-        /// <summary>
-        /// Draws an Icon from a Bitmap
-        /// </summary>
-        /// <param name="SVGString"></param>
-        /// <returns></returns>
+        [DllImport("user32.dll")]
+        private static extern bool DestroyIcon(System.IntPtr icon);
+
         internal static Icon GetImageAsIcon(Bitmap bitmap)
         {
-            Icon icon = Icon.FromHandle(bitmap.GetHicon());
-
-            return icon;
+            var handle = bitmap.GetHicon();
+            try
+            {
+                using var borrowed = Icon.FromHandle(handle);
+                return (Icon)borrowed.Clone();
+            }
+            finally
+            {
+                _ = DestroyIcon(handle);
+            }
         }
     }
 }

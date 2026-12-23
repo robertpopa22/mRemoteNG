@@ -33,7 +33,7 @@ namespace mRemoteNG.UI.Window
             WindowType = WindowType.Update;
             DockPnl = panel;
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.RunUpdate_16x);
+            SetWindowGlyph(Properties.Resources.RunUpdate_16x);
             FontOverrider.FontOverride(this);
         }
 

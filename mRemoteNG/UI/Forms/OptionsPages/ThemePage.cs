@@ -209,14 +209,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 Dock = DockStyle.Fill,
                 Text = Language.MatchWindowsAppTheme
             };
-            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowCount = 3;
             tableLayoutPanel1.RowStyles[0].SizeType = SizeType.AutoSize;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            tableLayoutPanel1.Controls.Add(chkFollowOsTheme, 0, 1);
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tableLayoutPanel1.Controls.Add(chkFollowOsTheme, 0, 2);
             tableLayoutPanel1.SetColumnSpan(chkFollowOsTheme, 3);
             tlpMain.RowStyles[0] = new RowStyle(SizeType.AutoSize);
             tableLayoutPanel1.AutoSize = true;
             tableLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tableLayoutPanel1.SizeChanged += FitThemePicker;
+            cboTheme.FontChanged += FitThemePicker;
+            VisibleChanged += FitThemePicker;
+            FitThemePicker(this, EventArgs.Empty);
             chkFollowOsTheme.CheckedChanged += (_, _) =>
             {
                 if (_followOsChanging || chkFollowOsTheme == null)
@@ -237,6 +242,26 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 cboTheme.SelectedItem = _themeManager.ActiveTheme;
                 cboTheme_SelectionChangeCommitted(this, EventArgs.Empty);
             };
+        }
+
+        private void FitThemePicker(object? sender, EventArgs e)
+        {
+            if (!Visible || IsDisposed || Disposing) return;
+            int nameWidth = Math.Max(TextRenderer.MeasureText(OsAppTheme.LightThemeName, cboTheme.Font).Width,
+                                     TextRenderer.MeasureText(OsAppTheme.DarkThemeName, cboTheme.Font).Width);
+            int preferred = nameWidth + cboTheme.LogicalToDeviceUnits(24);
+            cboTheme.DropDownWidth = Math.Max(preferred, cboTheme.Width);
+            int actions = btnThemeNew.Width + btnThemeNew.Margin.Horizontal +
+                          btnThemeDelete.Width + btnThemeDelete.Margin.Horizontal;
+            bool stack = tableLayoutPanel1.ClientSize.Width < preferred + actions + cboTheme.Margin.Horizontal;
+            int span = stack ? 3 : 1;
+            if (tableLayoutPanel1.GetColumnSpan(cboTheme) == span) return;
+
+            tableLayoutPanel1.SuspendLayout();
+            tableLayoutPanel1.SetColumnSpan(cboTheme, span);
+            tableLayoutPanel1.SetRow(btnThemeNew, stack ? 1 : 0);
+            tableLayoutPanel1.SetRow(btnThemeDelete, stack ? 1 : 0);
+            tableLayoutPanel1.ResumeLayout();
         }
 
         #region Private Methods

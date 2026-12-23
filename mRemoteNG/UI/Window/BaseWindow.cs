@@ -1,5 +1,6 @@
 ﻿using mRemoteNG.Themes;
 using WeifenLuo.WinFormsUI.Docking;
+using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using mRemoteNG.Messages;
@@ -10,16 +11,36 @@ namespace mRemoteNG.UI.Window
     [SupportedOSPlatform("windows")]
     public class BaseWindow : DockContent
     {
+        private Bitmap? _windowGlyph;
+        private Icon? _windowIcon;
+
+        protected void SetWindowGlyph(Bitmap glyph)
+        {
+            _windowGlyph = glyph;
+            var previous = _windowIcon;
+            Icon = _windowIcon = Resources.ImageConverter.GetImageAsIcon(glyph);
+            previous?.Dispose();
+        }
+
+        private void OnThemeChanged()
+        {
+            if (IsDisposed || Disposing) return;
+            if (_windowGlyph != null) SetWindowGlyph(_windowGlyph);
+            ApplyTheme();
+        }
+
         public BaseWindow()
         {
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().ThemeChanged += OnThemeChanged;
         }
 
         protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
-                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+                ThemeManager.getInstance().ThemeChanged -= OnThemeChanged;
+                _windowIcon?.Dispose();
+                _windowIcon = null;
             }
             base.Dispose(disposing);
         }

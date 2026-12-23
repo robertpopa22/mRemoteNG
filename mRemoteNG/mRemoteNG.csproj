@@ -611,6 +611,10 @@
     <None Update="Schemas\mremoteng_default_settings_v1_0.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <EmbeddedResource Include="Resources\Dark\*_16x.png;Resources\Light\*_16x.png" />
+    <None Update="Themes\Optical Glass 2027 *.vstheme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Themes\darcula.vstheme">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

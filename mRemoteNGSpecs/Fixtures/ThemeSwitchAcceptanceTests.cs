@@ -37,7 +37,7 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         {
             ["CheckForUpdatesAsked"] = "True",
             ["FollowOsTheme"] = "True",
-            ["ThemeName"] = "vs2015Light",
+            ["ThemeName"] = "Optical Glass 2027 Light",
         });
     }
 
@@ -73,6 +73,7 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         UiWait.FindRequired(list, cf => cf.ByName("Theme"), "Theme page").Patterns.SelectionItem.Pattern.Select();
         UiWait.Settle(MainWindow);
         Observe("before", observations, directory);
+        AssertPalette("Dark", list);
 
         var follow = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("chkFollowOsTheme"), "Match the Windows app theme").AsCheckBox();
         Assert.That(follow.IsChecked, Is.True, "the scenario starts following Windows");
@@ -80,6 +81,7 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
         UiWait.Settle(MainWindow);
         observations.Add($"theme after={UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("cboTheme"), "theme").Patterns.Value.Pattern.Value.Value}");
         Observe("after", observations, directory);
+        AssertPalette("Light", list);
 
         // Switch across multiple prebuilt Options pages (Appearance, Backup, SQL Server) to verify non-Theme pages switched to light.
         AutomationElement pnlMain = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("pnlMain"), "Options page host");
@@ -113,7 +115,30 @@ public class ThemeSwitchAcceptanceTests : UiAcceptanceTestBase
             Assert.That(sqlBg.GetBrightness(), Is.GreaterThan(0.5f), $"Options SQL Server page kept dark background: {sqlBg}");
             Assert.That(configScrollBg.GetBrightness(), Is.GreaterThan(0.5f), $"Configuration PropertyGrid scrollbar kept dark theme: {configScrollBg}");
         });
+        UiWait.FindRequired(list, cf => cf.ByName("Theme"), "Theme page").Patterns.SelectionItem.Pattern.Select();
+        UiWait.Settle(MainWindow);
+        follow.Toggle();
+        UiWait.Settle(MainWindow);
+        Observe("restored", observations, directory);
+        AssertPalette("Dark", list);
         AssertNoCrash("after switching the theme and inspecting Options pages and Config scrollbar");
+    }
+
+    private void AssertPalette(string variant, AutomationElement list)
+    {
+        var theme = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("cboTheme"), "theme");
+        Assert.That(theme.Patterns.Value.Pattern.Value.Value, Is.EqualTo($"Optical Glass 2027 {variant}"));
+        using Bitmap icons = Capture.Element(list).Bitmap;
+        int accentPixels = 0;
+        for (int x = 0; x < Math.Min(icons.Width, 32); x++)
+        for (int y = 0; y < icons.Height; y++)
+        {
+            Color p = icons.GetPixel(x, y);
+            if (string.Equals(variant, "Dark", StringComparison.Ordinal) ? p.R < 100 && p.G > 200 && p.B > 205
+                                  : p.R is > 95 and < 155 && p.G < 75 && p.B > 175)
+                accentPixels++;
+        }
+        Assert.That(accentPixels, Is.GreaterThan(4), $"missing {variant} glyph accents on Options pages");
     }
 
     private Color MeasurePageBackground(AutomationElement list, AutomationElement pnlMain, string pageTitle, string fileName, string directory, List<string> observations)

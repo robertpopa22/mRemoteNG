@@ -11,8 +11,8 @@ namespace mRemoteNG.Themes
     [SupportedOSPlatform("windows")]
     internal static class OsAppTheme
     {
-        public const string LightThemeName = "vs2015lightNG";
-        public const string DarkThemeName = "vs2015darkNG";
+        public const string LightThemeName = "Optical Glass 2027 Light";
+        public const string DarkThemeName = "Optical Glass 2027 Dark";
 
         public static bool PrefersLight(int? appsUseLightTheme) =>
             appsUseLightTheme is null or not 0;

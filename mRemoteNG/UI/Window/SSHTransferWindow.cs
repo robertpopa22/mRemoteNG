@@ -353,10 +353,7 @@ namespace mRemoteNG.UI.Window
         {
             ApplyTheme();
             ApplyLanguage();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.SyncArrow_16x);
-            DisplayProperties display = new();
-            if (btnTransfer.Image is not null)
-                btnTransfer.Image = display.ScaleImage(btnTransfer.Image);
+            SetWindowGlyph(Properties.Resources.SyncArrow_16x);
         }
 
         private void ApplyLanguage()

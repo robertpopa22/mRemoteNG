@@ -92,7 +92,9 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         private void ThemeManagerOnThemeChanged()
         {
+            _statusImageList.RefreshTheme();
             ApplyTheme();
+            Invalidate();
         }
 
         private void ApplyTheme()

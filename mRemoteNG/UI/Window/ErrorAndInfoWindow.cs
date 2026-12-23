@@ -36,12 +36,12 @@ namespace mRemoteNG.UI.Window
             DockPnl = panel;
             _display = new DisplayProperties();
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.StatusInformation_16x);
+            SetWindowGlyph(Properties.Resources.StatusInformation_16x);
             lblMsgDate.Width = _display.ScaleWidth(lblMsgDate.Width);
             _themeManager = ThemeManager.getInstance();
+            imgListMC.ImageSize = _display.ScaleSize(imgListMC.ImageSize);
             ApplyTheme();
             LayoutVertical();
-            FillImageList();
             ApplyLanguage();
             lvErrorCollector.Enter += LvErrorCollector_Enter;
         }
@@ -83,6 +83,7 @@ namespace mRemoteNG.UI.Window
         {
             base.ApplyTheme();
             if (lvErrorCollector == null || IsDisposed || Disposing) return;
+            FillImageList();
             ThemeManager themeManager = ThemeManager.getInstance();
             MremoteNGThemeBase.ApplyToTransientToolStrip(
                 themeManager.ThemingActive ? themeManager.ActiveTheme.Theme : themeManager.DefaultTheme.Theme,
@@ -120,7 +121,7 @@ namespace mRemoteNG.UI.Window
 
         private void FillImageList()
         {
-            imgListMC.ImageSize = _display.ScaleSize(imgListMC.ImageSize);
+            imgListMC.Images.Clear();
             imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.Test_16x));
             imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.StatusInformation_16x));
             imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.LogWarning_16x));

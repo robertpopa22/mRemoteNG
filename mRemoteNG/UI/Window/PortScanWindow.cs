@@ -34,13 +34,10 @@ namespace mRemoteNG.UI.Window
                 _portScanner?.Dispose();
                 _scanResultsTimer.Dispose();
             };
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.SearchAndApps_16x);
+            SetWindowGlyph(Properties.Resources.SearchAndApps_16x);
             WindowType = WindowType.PortScan;
             DockPnl = new DockContent();
             ApplyTheme();
-            DisplayProperties display = new();
-            if (btnScan.Image is not null)
-                btnScan.Image = display.ScaleImage(btnScan.Image);
         }
 
         #endregion

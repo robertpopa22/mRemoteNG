@@ -47,8 +47,8 @@ namespace mRemoteNG.Themes
             SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
 
             LoadThemes();
-            SetActive();
             _themeActive = true;
+            SetActive();
         }
 
         private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
@@ -346,7 +346,11 @@ namespace mRemoteNG.Themes
             _applyingColorMode = true;
             try
             {
-                WindowTitleBar.ApplyToOpenForms(OsAppTheme.CaptionIsDark(ActiveTheme));
+                bool dark = _highContrastActive
+                    ? OsAppTheme.CaptionIsDark(System.Drawing.SystemColors.Window)
+                    : OsAppTheme.CaptionIsDark(ActiveTheme);
+                ThemeResourceManager.ApplyPalette(dark, _highContrastActive);
+                WindowTitleBar.ApplyToOpenForms(dark);
             }
             finally
             {
@@ -387,9 +391,9 @@ namespace mRemoteNG.Themes
         }
 
         public ThemeInfo DefaultTheme =>
-            themes != null && themes.ContainsKey("vs2015Light") && themes["vs2015Light"] is ThemeInfo cached
+            themes?[OsAppTheme.LightThemeName] is ThemeInfo cached
                 ? cached
-                : new ThemeInfo("vs2015Light", new VS2015LightTheme(), "",
+                : themes?["vs2015Light"] as ThemeInfo ?? new ThemeInfo("vs2015Light", new VS2015LightTheme(), "",
                                 VisualStudioToolStripExtender.VsVersion.Vs2015);
 
         public ThemeInfo HighContrastTheme =>
