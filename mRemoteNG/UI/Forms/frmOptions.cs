@@ -201,6 +201,14 @@ namespace mRemoteNG.UI.Forms
             return descriptors;
         }
 
+        private sealed class PageIconRenderer : BrightIdeasSoftware.BaseRenderer
+        {
+            public override void DrawText(System.Drawing.Graphics g, System.Drawing.Rectangle r, string txt)
+            {
+                // Keep the underlying text for navigation, tooltips and screen readers.
+            }
+        }
+
         private void FitPageNavigation()
         {
             int padding = 40 * DeviceDpi / 96;
@@ -212,7 +220,13 @@ namespace mRemoteNG.UI.Forms
             int contentWidth = TextRenderer.MeasureText(OsAppTheme.LightThemeName, lstOptionPages.Font).Width
                                + LogicalToDeviceUnits(72);
             int limit = Math.Min(ClientSize.Width / 3, ClientSize.Width - contentWidth);
-            lstOptionPages.Width = Math.Min(wanted, Math.Max(LogicalToDeviceUnits(120), limit));
+            bool iconsOnly = limit < LogicalToDeviceUnits(120);
+            if (iconsOnly != (PageName.Renderer is PageIconRenderer))
+            {
+                PageName.Renderer = iconsOnly ? new PageIconRenderer() : null;
+                lstOptionPages.CellToolTipGetter = iconsOnly ? (_, model) => ((OptionsPageDescriptor)model).PageName : null;
+            }
+            lstOptionPages.Width = iconsOnly ? LogicalToDeviceUnits(46) : Math.Min(wanted, limit);
             lstOptionPages.RowHeight = Math.Max(25 * DeviceDpi / 96, lstOptionPages.Font.Height + 8 * DeviceDpi / 96);
         }
 

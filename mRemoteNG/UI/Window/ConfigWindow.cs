@@ -43,6 +43,7 @@ namespace mRemoteNG.UI.Window
         private ToolStripMenuItem _propertyGridContextMenuReset = null!;
         private ToolStripSeparator _toolStripSeparator1 = null!;
         private ConnectionInfoPropertyGrid _pGrid = null!;
+        private readonly GridViewport _gridHost = new() { Dock = DockStyle.Fill, AutoScroll = true };
         private ThemeManager? _themeManager;
         private int _cachedPropertyGridLabelWidth;
         private bool _applySplitterWidthQueued;
@@ -243,7 +244,10 @@ namespace mRemoteNG.UI.Window
             //Config
             //
             ClientSize = new Size(226, 530);
-            Controls.Add(_pGrid);
+            _gridHost.Controls.Add(_pGrid);
+            Controls.Add(_gridHost);
+            _gridHost.ClientSizeChanged += PGrid_Resize;
+            _pGrid.FontChanged += PGrid_Resize;
             Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, Convert.ToByte(0));
             HideOnClose = true;
             Name = "ConfigWindow";
@@ -589,8 +593,11 @@ namespace mRemoteNG.UI.Window
                 BeginInvoke((System.Windows.Forms.MethodInvoker)(() =>
                 {
                     _applySplitterWidthQueued = false;
+                    if (IsDisposed || Disposing || !_pGrid.Visible) return;
+                    int labelWidth = CalculateRequiredPropertyGridLabelWidth();
+                    FitGridViewport(labelWidth);
                     TryApplyCachedPropertyGridLabelWidth();
-                    EnsureMinimumPropertyGridLabelWidth();
+                    EnsureMinimumPropertyGridLabelWidth(labelWidth);
                 }));
             }
             catch (ObjectDisposedException)
@@ -601,6 +608,40 @@ namespace mRemoteNG.UI.Window
             {
                 _applySplitterWidthQueued = false;
             }
+        }
+
+        private sealed class GridViewport : Panel
+        {
+            // Focusing the grid view should not pan the toolbar out of sight.
+            protected override Point ScrollToControl(Control activeControl) =>
+                activeControl is PropertyGrid || activeControl.Parent is PropertyGrid
+                    ? DisplayRectangle.Location : base.ScrollToControl(activeControl);
+        }
+
+        private void FitGridViewport(int label)
+        {
+            // PropertyGrid only supports single-line rows. Let a narrow dock scroll the
+            // native editor, including its help pane, without shrinking the user's font.
+            int line = _pGrid.Font.Height;
+            int width = label + Math.Max(MinPropertyValueColumnWidth, line * 4) + SystemInformation.VerticalScrollBarWidth;
+            int height = _pGrid.LogicalToDeviceUnits(30) + line * (_pGrid.HelpVisible ? 7 : 2);
+            bool compact = line * 8 > _gridHost.Width || height > _gridHost.Height;
+            if (!compact || label == 0)
+            {
+                _gridHost.AutoScrollMinSize = Size.Empty;
+                _pGrid.Dock = DockStyle.Fill;
+                return;
+            }
+            _pGrid.Dock = DockStyle.None;
+            _gridHost.BackColor = _pGrid.ViewBackColor;
+            var minimum = new Size(width, height);
+            if (_gridHost.AutoScrollMinSize != minimum)
+            {
+                _gridHost.AutoScrollMinSize = minimum;
+                _gridHost.AutoScrollPosition = Point.Empty;
+            }
+            _pGrid.Bounds = new Rectangle(_gridHost.AutoScrollPosition,
+                new Size(Math.Max(width, _gridHost.ClientSize.Width), Math.Max(height, _gridHost.ClientSize.Height)));
         }
 
         private void CachePropertyGridLabelWidth()
@@ -627,12 +668,11 @@ namespace mRemoteNG.UI.Window
             TrySetPropertyGridLabelWidth(_pGrid, targetLabelWidth);
         }
 
-        private void EnsureMinimumPropertyGridLabelWidth()
+        private void EnsureMinimumPropertyGridLabelWidth(int requiredLabelWidth)
         {
             if (!_pGrid.IsHandleCreated || !_pGrid.Visible || _pGrid.SelectedObject == null)
                 return;
 
-            int requiredLabelWidth = CalculateRequiredPropertyGridLabelWidth();
             if (requiredLabelWidth <= MinPropertyNameColumnWidth)
                 return;
 
@@ -682,11 +722,12 @@ namespace mRemoteNG.UI.Window
 
             try
             {
-                object? gridView = typeof(PropertyGrid).GetField("gridView", NonPublicInstanceBinding)?.GetValue(propertyGrid);
+                object? gridView = propertyGrid.Controls.Cast<Control>().FirstOrDefault(c => c.GetType().Name == "PropertyGridView");
                 if (gridView == null)
                     return false;
 
-                PropertyInfo? internalLabelWidth = gridView.GetType().GetProperty("InternalLabelWidth", NonPublicInstanceBinding);
+                PropertyInfo? internalLabelWidth = gridView.GetType().GetProperty("LabelWidth")
+                    ?? gridView.GetType().GetProperty("InternalLabelWidth", NonPublicInstanceBinding);
                 if (internalLabelWidth?.GetValue(gridView) is int widthFromProperty && widthFromProperty > 0)
                 {
                     labelWidth = widthFromProperty;
@@ -715,7 +756,7 @@ namespace mRemoteNG.UI.Window
 
             try
             {
-                object? gridView = typeof(PropertyGrid).GetField("gridView", NonPublicInstanceBinding)?.GetValue(propertyGrid);
+                object? gridView = propertyGrid.Controls.Cast<Control>().FirstOrDefault(c => c.GetType().Name == "PropertyGridView");
                 if (gridView == null)
                     return false;
 
@@ -1064,6 +1105,7 @@ namespace mRemoteNG.UI.Window
         {
             Settings.Default.ShowConfigHelpText = _propertyGridContextMenuShowHelpText.Checked;
             _pGrid.HelpVisible = _propertyGridContextMenuShowHelpText.Checked;
+            QueueApplyPropertyGridSplitterWidth();
         }
 
         #endregion

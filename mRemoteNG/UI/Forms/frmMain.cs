@@ -2180,6 +2180,9 @@ namespace mRemoteNG.UI.Forms
             pnlDock.Visible = false;
 
             AppWindows.TreeForm?.Show(pnlDock, DockState.DockLeft);
+            // Only choose the initial split. Restoring a saved layout keeps the user's split.
+            if (Properties.OptionsAppearancePage.Default.UIFontSize >= 18)
+                pnlDock.DockLeftPortion = 0.37;
             // Show ConfigForm in its own pane below the Connections pane (#725)
             if (AppWindows.TreeForm?.DockHandler.Pane != null)
                 AppWindows.ConfigForm.Show(AppWindows.TreeForm.DockHandler.Pane, DockAlignment.Bottom, 0.35);

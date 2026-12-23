@@ -365,7 +365,9 @@ internal static class AdaptiveLayout
             {
                 RowStyle? style = row < table.RowStyles.Count ? table.RowStyles[row] : null;
                 height += style?.SizeType == SizeType.Absolute ? (int)Math.Ceiling(style.Height)
-                    : style?.SizeType == SizeType.Percent ? 100 * table.DeviceDpi / 96
+                    : style?.SizeType == SizeType.Percent ? table.Controls.Cast<Control>()
+                        .Where(c => table.GetRow(c) == row && table.GetRowSpan(c) == 1)
+                        .Select(c => c.MinimumSize.Height + c.Margin.Vertical).Append(100 * table.DeviceDpi / 96).Max()
                     : table.Controls.Cast<Control>().Where(c => table.GetRow(c) == row && table.GetRowSpan(c) == 1)
                         .Select(c => c.GetPreferredSize(new Size(Math.Max(1, c.Width), 0)).Height + c.Margin.Vertical).DefaultIfEmpty().Max();
             }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
@@ -38,6 +39,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
         private readonly ConnectionTreeSearchTextFilter _connectionTreeSearchTextFilter = new();
         private List<object>? _preFilterExpandedObjects;
         private bool _columnAutoResizeSuspended;
+        private bool _fittingNames;
 
         private bool _nodeInEditMode;
         private bool _allowEdit;
@@ -166,6 +168,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         private void SetupConnectionTreeView()
         {
+            TreeColumnRenderer = new NameRenderer();
             SetSmallImageList(_statusImageList.ImageList);
             AddColumns(_statusImageList.ImageGetter);
             LinkModelToView();
@@ -237,6 +240,38 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             BeforeLabelEdit += OnBeforeLabelEdit;
             AfterLabelEdit += OnAfterLabelEdit;
             FormatCell += ConnectionTree_FormatCell;
+            ClientSizeChanged += (_, _) =>
+            {
+                // In single-line mode column width only depends on the content and font.
+                if (TreeColumnRenderer.CanWrap || IsNarrowTree)
+                    FitNameColumn(this, EventArgs.Empty);
+            };
+            FontChanged += FitNameColumn;
+        }
+
+        private sealed class NameRenderer : TreeRenderer
+        {
+            protected override void DrawTextGdiPlus(Graphics g, Rectangle r, string txt)
+            {
+                var previous = g.TextRenderingHint;
+                try
+                {
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+                    base.DrawTextGdiPlus(g, r, txt);
+                }
+                finally
+                {
+                    g.TextRenderingHint = previous;
+                }
+            }
+        }
+
+        private bool IsNarrowTree => ClientSize.Width - 2 < 10 * Font.Height;
+
+        private void FitNameColumn(object? sender, EventArgs e)
+        {
+            if (IsHandleCreated && !IsDisposed && !_columnAutoResizeSuspended && Columns.Count > 0)
+                AutoResizeColumn(Columns[0]);
         }
 
         private void OnExpanding(object? sender, TreeBranchExpandingEventArgs e)
@@ -276,19 +311,47 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 return;
             }
 
-            int longestIndentationAndTextWidth = int.MinValue;
-            int horizontalScrollOffset = LowLevelScrollPosition.X;
-            const int padding = 10;
-
-            for (int i = 0; i < Items.Count; i++)
+            if (_fittingNames || !IsHandleCreated || ClientSize.Width < 1) return;
+            _fittingNames = true;
+            try
             {
-                int rowIndentation = Items[i].Position.X;
-                int rowTextWidth = TextRenderer.MeasureText(Items[i].Text, Font).Width;
-
-                longestIndentationAndTextWidth = Math.Max(rowIndentation + rowTextWidth, longestIndentationAndTextWidth);
+                int padding = SmallImageSize.Width + LogicalToDeviceUnits(8);
+                int width = Math.Max(1, ClientSize.Width - 2);
+                int natural = padding;
+                int height = -1;
+                int maxHeight = Math.Min(256, Font.Height * 4 + 10);
+                bool compact = IsNarrowTree;
+                using var graphics = CreateGraphics();
+                for (int i = 0; i < Items.Count; i++)
+                {
+                    var item = (OLVListItem)Items[i];
+                    int level = TreeModel.GetBranch(item.RowObject)?.Level ?? 1;
+                    int inset = level * TreeRenderer.PIXELS_PER_LEVEL + padding;
+                    int textWidth = TextRenderer.MeasureText(graphics, item.Text, Font).Width;
+                    int available = Math.Max(Font.Height, width - inset);
+                    if (compact && textWidth > available)
+                    {
+                        // WinForms list rows share one height. Keep a horizontal scroll path for
+                        // unusually deep paths or names that exceed four lines.
+                        int required = (int)Math.Ceiling(graphics.MeasureString(item.Text, Font, available).Height) + 4;
+                        if (required <= maxHeight)
+                        {
+                            height = Math.Max(height, required);
+                            textWidth = available;
+                        }
+                    }
+                    natural = Math.Max(natural, inset + textWidth);
+                }
+                bool wrap = height > 0;
+                TreeColumnRenderer.CanWrap = wrap;
+                TreeColumnRenderer.UseGdiTextRendering = !wrap;
+                if (column.Width != natural) column.Width = natural;
+                if (RowHeight != height) RowHeight = height;
             }
-
-            column.Width = longestIndentationAndTextWidth + SmallImageSize.Width + horizontalScrollOffset + padding;
+            finally
+            {
+                _fittingNames = false;
+            }
         }
 
         internal static IReadOnlyList<ContainerInfo> GetOrderedRootNodes(IReadOnlyList<ContainerInfo> rootNodes)

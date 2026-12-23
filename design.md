@@ -28,6 +28,15 @@ Capturi din aplicația Windows, cu o conexiune de test și panourile deschise î
 - **Selecția** acoperă rândul cu o nuanță de violet. Focusul de tastatură primește un contur distinct. Culoarea unei stări se însoțește de un simbol sau de text.
 - **Tipografia** respectă fontul și dimensiunea alese în aplicație. Păstrează spațiu pentru traduceri, diacritice, fonturi mărite și conturul de focus.
 
+## Ferestre mici și text mare
+
+La 800 × 600 și 24 pt, verifică în ambele teme rădăcina, conexiunea selectată din tastatură, panoul Config și paleta din Opțiuni. Dimensiunea se referă la fereastra aplicației.
+
+- La crearea aspectului implicit, de la 18 pt în sus, arborele și Config primesc 37% din lățime. O împărțire salvată de utilizator are prioritate.
+- În arbore, numele se împart pe cel mult patru rânduri în panourile înguste. Pentru denumiri mai lungi sau niveluri adânci rămâne disponibilă derularea orizontală.
+- Config păstrează editorul nativ și fontul ales. Când nu încap ambele coloane, derulează orizontal pentru valori și vertical pentru ajutor.
+- Când spațiul este limitat, navigarea din Opțiuni afișează pictograme cu denumiri la trecerea mouse-ului. Paleta așază codul hexazecimal sub etichetă, lângă mostra de culoare. Pentru culorile semitransparente, primele două cifre din `#AARRGGBB` indică opacitatea.
+
 ## Paletă
 
 Valorile sunt RGB hexazecimal. În fișierele `.vstheme`, prefixul `FF` reprezintă opacitatea completă.

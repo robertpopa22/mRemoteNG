@@ -142,7 +142,7 @@ public class LiveThemePropagationTests
         using var tester = new ConnectionTesterWindow();
         using var errors = new ErrorAndInfoWindow();
 
-        PropertyGrid grid = config.Controls.OfType<PropertyGrid>().Single();
+        PropertyGrid grid = config.Controls.Find("_pGrid", true).OfType<PropertyGrid>().Single();
         ListView activeList = activeConnections.Controls.OfType<ListView>().Single();
         ListView shortcutsList = shortcuts.Controls.OfType<ListView>().Single();
 

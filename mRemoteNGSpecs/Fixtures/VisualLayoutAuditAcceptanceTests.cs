@@ -8,6 +8,8 @@ using System.Runtime.Versioning;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Capturing;
 using FlaUI.Core.Definitions;
+using FlaUI.Core.Input;
+using FlaUI.Core.WindowsAPI;
 using mRemoteNGSpecs.Support;
 using NUnit.Framework;
 using Microsoft.Win32;
@@ -62,6 +64,48 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         if (_originalWindowsTheme is null) key.DeleteValue("AppsUseLightTheme", false);
         else key.SetValue("AppsUseLightTheme", _originalWindowsTheme, RegistryValueKind.DWord);
         _changedWindowsTheme = false;
+    }
+
+    [TestCase(1, true, 24.0)]
+    [TestCase(0, true, 24.0)]
+    public void LargeLabelsAt800By600(int windowsLight, bool followWindows, double fontSize)
+    {
+        using var dpiScope = new DpiScope();
+        string mode = windowsLight == 1 ? "Light" : "Dark";
+        string directory = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", "LargeLabels", mode);
+        Directory.CreateDirectory(directory);
+        MainWindow.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Normal);
+        var hwnd = new IntPtr(MainWindow.Properties.NativeWindowHandle.ValueOrDefault);
+        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 800, 600, 0x0040), Is.True);
+        UiWait.Settle(MainWindow);
+        Assert.That(MainWindow.BoundingRectangle.Size, Is.EqualTo(new Size(800, 600)));
+        Capture.Element(MainWindow).ToFile(Path.Combine(directory, "root.png"));
+        var tree = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("ConnectionTree"), "connections tree");
+        var row = UiWait.FindRequired(tree, cf => cf.ByName("Synthetic connection").And(cf.ByControlType(ControlType.ListItem)), "connection");
+        tree.Focus();
+        Keyboard.Press(VirtualKeyShort.HOME);
+        Keyboard.Release(VirtualKeyShort.HOME);
+        Keyboard.Press(VirtualKeyShort.DOWN);
+        Keyboard.Release(VirtualKeyShort.DOWN);
+        UiWait.Settle(MainWindow);
+        Capture.Element(MainWindow).ToFile(Path.Combine(directory, "connection.png"));
+        Assert.That(row.Patterns.SelectionItem.Pattern.IsSelected.Value, Is.True);
+        Assert.That(tree.BoundingRectangle.Contains(row.BoundingRectangle), Is.True, "The selected row must fit the tree viewport.");
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("File").And(cf.ByControlType(ControlType.MenuItem)), "File menu")
+            .Patterns.ExpandCollapse.Pattern.Expand();
+        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("Options...").And(cf.ByControlType(ControlType.MenuItem)), "Options").Click();
+        UiWait.Settle(MainWindow);
+        var list = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("lstOptionPages"), "Options pages");
+        UiWait.FindRequired(list, cf => cf.ByName("Theme"), "Theme page").Patterns.SelectionItem.Pattern.Select();
+        UiWait.Settle(MainWindow);
+        Capture.Element(MainWindow).ToFile(Path.Combine(directory, "theme.png"));
+        var theme = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("cboTheme"), "selected theme");
+        var palette = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("listPalette"), "palette");
+        var firstColor = palette.FindFirstChild(cf => cf.ByControlType(ControlType.ListItem));
+        Assert.That(firstColor, Is.Not.Null);
+        Assert.That(firstColor!.Name, Does.Contain("Dialog Foreground").And.Contain("#"));
+        Assert.That(theme.Patterns.Value.Pattern.Value.Value, Is.EqualTo($"Optical Glass 2027 {mode}"));
+        AssertNoCrash($"after inspecting {mode} at {fontSize} pt with Windows sync={followWindows}");
     }
 
     [TestCase(1, true, 8.25)]

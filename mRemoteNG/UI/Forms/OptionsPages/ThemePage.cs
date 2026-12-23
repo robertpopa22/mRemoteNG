@@ -221,6 +221,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel1.SizeChanged += FitThemePicker;
             cboTheme.FontChanged += FitThemePicker;
             VisibleChanged += FitThemePicker;
+            keyCol.AspectGetter = model => PaletteText((PseudoKeyColor)model, _stackPalette);
+            listPalette.ClientSizeChanged += FitPalette;
+            listPalette.FontChanged += FitPalette;
+            listPalette.VisibleChanged += FitPalette;
             FitThemePicker(this, EventArgs.Empty);
             chkFollowOsTheme.CheckedChanged += (_, _) =>
             {
@@ -242,6 +246,67 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 cboTheme.SelectedItem = _themeManager.ActiveTheme;
                 cboTheme_SelectionChangeCommitted(this, EventArgs.Empty);
             };
+        }
+
+        private bool _stackPalette;
+        private bool _fittingPalette;
+
+        internal static string PaletteText(PseudoKeyColor entry, bool stacked)
+        {
+            if (!stacked) return entry.Key;
+            var color = entry.Value;
+            string hex = color.A == 255 ? $"{color.ToArgb() & 0xFFFFFF:X6}" : $"{color.ToArgb():X8}";
+            return $"{entry.Key.Replace('_', ' ')}{Environment.NewLine}#{hex}";
+        }
+
+        private void FitPalette(object? sender, EventArgs e)
+        {
+            if (_fittingPalette || !listPalette.Visible || !listPalette.IsHandleCreated || IsDisposed || Disposing) return;
+            _fittingPalette = true;
+            try
+            {
+                var font = listPalette.Font;
+                int width = listPalette.ClientSize.Width - 2;
+                if (width <= font.Height) return;
+                int Measure(string text) => TextRenderer.MeasureText(text, font).Width + listPalette.LogicalToDeviceUnits(12);
+                int swatch = Measure(ColorCol.Text);
+                int value = Math.Max(Measure(ColorNameCol.Text), Measure("Color [A=255, R=255, G=255, B=255]"));
+                bool stacked = width < swatch + value + Math.Max(Measure(keyCol.Text), Measure("Dialog_Background"));
+                bool rebuild = _stackPalette != stacked;
+                _stackPalette = stacked;
+                if (rebuild)
+                {
+                    listPalette.HeaderStyle = stacked ? ColumnHeaderStyle.None : ColumnHeaderStyle.Clickable;
+                    keyCol.WordWrap = stacked;
+                    keyCol.CellVerticalAlignment = stacked ? System.Drawing.StringAlignment.Near : null;
+                }
+
+                int chip = stacked ? font.Height : swatch;
+                int name = stacked ? 0 : value;
+                int key = width - chip - name;
+                if (ColorNameCol.Width != name) ColorNameCol.Width = name;
+                if (ColorCol.Width != chip) ColorCol.Width = chip;
+                if (keyCol.Width != key) keyCol.Width = key;
+                int height = -1;
+                if (stacked)
+                {
+                    using var graphics = listPalette.CreateGraphics();
+                    height = font.Height * 2 + 6;
+                    foreach (PseudoKeyColor entry in listPalette.Objects ?? Array.Empty<PseudoKeyColor>())
+                    {
+                        var size = graphics.MeasureString(PaletteText(entry, true), font, Math.Max(font.Height, key - 10));
+                        height = Math.Max(height, (int)Math.Ceiling(size.Height) + 6);
+                    }
+                    height = Math.Min(256, height);
+                }
+                if (listPalette.RowHeight != height) listPalette.RowHeight = height;
+                listPalette.MinimumSize = new System.Drawing.Size(0, Math.Max(listPalette.LogicalToDeviceUnits(94), height + 6));
+                if (rebuild) listPalette.BuildList();
+            }
+            finally
+            {
+                _fittingPalette = false;
+            }
         }
 
         private void FitThemePicker(object? sender, EventArgs e)
@@ -345,6 +410,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             foreach (KeyValuePair<string, System.Drawing.Color> colorElem in ti.ExtendedPalette.ExtColorPalette)
                 colours.Add(new PseudoKeyColor(colorElem.Key, colorElem.Value));
             listPalette.SetObjects(colours);
+            FitPalette(this, EventArgs.Empty);
         }
 
         private void btnThemeNew_Click(object sender, EventArgs e)
