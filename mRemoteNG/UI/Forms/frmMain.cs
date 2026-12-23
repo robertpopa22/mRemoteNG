@@ -454,9 +454,7 @@ namespace mRemoteNG.UI.Forms
             string? startupConnectTo = StartupArgumentsInterpreter.StartupConnectTo;
             if (!string.IsNullOrWhiteSpace(startupConnectTo))
             {
-                RootNodeInfo? rootConnectionNode = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes
-                    .OfType<RootNodeInfo>()
-                    .FirstOrDefault();
+                RootNodeInfo? rootConnectionNode = GetConnectionRootNodeInfo();
                 if (rootConnectionNode != null)
                     new CommandLineConnectionOpener(Runtime.ConnectionInitiator, startupConnectTo, "--startup").Execute(rootConnectionNode);
             }
@@ -1252,9 +1250,7 @@ namespace mRemoteNG.UI.Forms
 
         private static RootNodeInfo? GetConnectionRootNodeInfo()
         {
-            return Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes
-                ?.OfType<RootNodeInfo>()
-                .FirstOrDefault(node => node.Type == RootNodeType.Connection);
+            return Runtime.ConnectionsService.ConnectionTreeModel?.GetRootConnectionNode();
         }
 
         private void EngageAutoLock(string reason)
@@ -1818,9 +1814,7 @@ namespace mRemoteNG.UI.Forms
             StartupArgumentsInterpreter interpreter = new(Runtime.MessageCollector);
             interpreter.ParseArguments(args);
 
-            RootNodeInfo? root = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes
-                .OfType<RootNodeInfo>()
-                .FirstOrDefault();
+            RootNodeInfo? root = GetConnectionRootNodeInfo();
 
             if (root == null)
                 return;

@@ -1,7 +1,8 @@
-﻿using System.Linq;
-using mRemoteNG.Connection;
+﻿using mRemoteNG.Connection;
 using mRemoteNG.Container;
+using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
+using mRemoteNG.Tree.Smart;
 
 namespace mRemoteNG.Config.Import
 {
@@ -36,9 +37,10 @@ namespace mRemoteNG.Config.Import
             if (destination is null)
                 return null;
 
-            // A PuTTY session, and the node holding them, are read from PuTTY's own saved sessions.
-            // Nothing can be imported into them, so imports go to the connection root instead.
-            if (destination is RootPuttySessionsNodeInfo or PuttySessionInfo)
+            // PuTTY saved sessions and virtual Smart Group nodes cannot hold imported connections,
+            // so imports go to the connection root instead.
+            if (destination is RootPuttySessionsNodeInfo or PuttySessionInfo
+                or SmartGroupRoot or ConnectedGroupNode or RecentGroupNode or SmartConnectionInfo)
                 destination = connectionRoot;
 
             if (destination is null)
@@ -61,7 +63,6 @@ namespace mRemoteNG.Config.Import
         /// does.
         /// </summary>
         public static RootNodeInfo? ConnectionRootOf(System.Collections.Generic.IEnumerable<ConnectionInfo>? rootNodes) =>
-            rootNodes?.OfType<RootNodeInfo>()
-                      .FirstOrDefault(root => root is not RootPuttySessionsNodeInfo);
+            ConnectionTreeModel.FindRootConnectionNode(rootNodes);
     }
 }

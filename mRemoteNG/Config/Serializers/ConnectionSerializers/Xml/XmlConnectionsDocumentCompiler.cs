@@ -37,11 +37,14 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             // If it is a sibling ContainerInfo, we add it as a child of XML root with IsRoot="true".
             foreach (ContainerInfo root in connectionTreeModel.RootNodes)
             {
-                if (root is RootNodeInfo)
+                if (root is Tree.Smart.SmartGroupRoot or RootPuttySessionsNodeInfo)
+                    continue;
+
+                if (root is RootNodeInfo rootNode && rootNode.Type == RootNodeType.Connection)
                 {
                     CompileRecursive(root, rootElement);
                 }
-                else
+                else if (root is not RootNodeInfo)
                 {
                     CompileRecursive(root, rootElement, true);
                 }
@@ -88,7 +91,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
 
         private static RootNodeInfo GetRootNodeFromConnectionTreeModel(ConnectionTreeModel connectionTreeModel)
         {
-            return (RootNodeInfo)connectionTreeModel.RootNodes.First(node => node is RootNodeInfo);
+            return connectionTreeModel.GetRootConnectionNode()
+                ?? throw new InvalidOperationException("Connection tree has no connection root node.");
         }
 
         private static RootNodeInfo GetRootNodeFromConnectionInfo(ConnectionInfo connectionInfo)

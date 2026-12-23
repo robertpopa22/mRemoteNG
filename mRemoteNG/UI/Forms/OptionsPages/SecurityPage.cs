@@ -137,7 +137,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private void BtnTestSettings_Click(object sender, EventArgs e)
         {
             Tree.ConnectionTreeModel? connectionTree = Runtime.ConnectionsService.ConnectionTreeModel;
-            if (connectionTree == null || !connectionTree.RootNodes.Any())
+            Tree.Root.RootNodeInfo? rootNode = connectionTree?.GetRootConnectionNode();
+            if (connectionTree == null || rootNode == null)
                 return;
 
             if (comboBoxEncryptionEngine.SelectedItem is not BlockCipherEngines engine
@@ -150,7 +151,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             int nodeCount = connectionTree.GetRecursiveChildList().Count;
 
             Stopwatch timer = Stopwatch.StartNew();
-            Container.ContainerInfo rootNode = connectionTree.RootNodes.First();
             serializer.Serialize(rootNode);
             timer.Stop();
 

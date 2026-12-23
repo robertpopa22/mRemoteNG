@@ -31,11 +31,10 @@ namespace mRemoteNG.Config.Connections
             try
             {
                 ICryptographyProvider cryptographyProvider = new CryptoProviderFactoryFromSettings().Build();
-                Serializers.ISerializer<Connection.ConnectionInfo, string> xmlConnectionsSerializer = XmlConnectionSerializerFactory.Build(cryptographyProvider, connectionTreeModel, _saveFilter, Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile);
-
-                RootNodeInfo? rootNode = connectionTreeModel.RootNodes.OfType<RootNodeInfo>().FirstOrDefault();
+                RootNodeInfo? rootNode = connectionTreeModel.GetRootConnectionNode();
                 if (rootNode == null)
                     throw new InvalidOperationException("Connection tree has no root node");
+                Serializers.ISerializer<Connection.ConnectionInfo, string> xmlConnectionsSerializer = XmlConnectionSerializerFactory.Build(cryptographyProvider, connectionTreeModel, _saveFilter, Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile);
                 string xml = xmlConnectionsSerializer.Serialize(rootNode);
 
                 if (string.IsNullOrEmpty(xml))

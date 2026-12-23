@@ -192,6 +192,13 @@ namespace mRemoteNG.UI.Window
             txtSearch.Size = new Size(txtSearch.Size.Width, 14);
             txtSearch.Multiline = false;
 
+            if (Runtime.ConnectionsService.IsConnectionsFileLoaded &&
+                Runtime.ConnectionsService.ConnectionTreeModel is { } existingModel &&
+                !ReferenceEquals(ConnectionTree.ConnectionTreeModel, existingModel))
+            {
+                BindLoadedModel(existingModel, runStartupSessionActions: false);
+            }
+
             SubscribeToSyncronizer();
             UpdateSyncStatusLabel();
         }
@@ -371,8 +378,15 @@ namespace mRemoteNG.UI.Window
                 return;
             }
 
-            var model = connectionsLoadedEventArgs.NewConnectionTreeModel;
-            if (model != null)
+            BindLoadedModel(connectionsLoadedEventArgs.NewConnectionTreeModel, runStartupSessionActions: true);
+
+            SubscribeToSyncronizer();
+            UpdateSyncStatusLabel();
+        }
+
+        internal void BindLoadedModel(ConnectionTreeModel? model, bool runStartupSessionActions)
+        {
+            if (model != null && !model.RootNodes.OfType<mRemoteNG.Tree.Smart.SmartGroupRoot>().Any())
             {
                 // The nodes of the tree this load replaces must stop listening, or the
                 // process-lifetime events they hold keep every earlier tree alive (#227).
@@ -395,11 +409,27 @@ namespace mRemoteNG.UI.Window
                 _recentNode = recent;
             }
 
-            ConnectionTree.ConnectionTreeModel = connectionsLoadedEventArgs.NewConnectionTreeModel;
-            ConnectionTree.SelectedObject = connectionsLoadedEventArgs.NewConnectionTreeModel.RootNodes.FirstOrDefault();
+            IEnumerable<IConnectionTreeDelegate> previousActions = ConnectionTree.PostSetupActions;
+            if (!runStartupSessionActions)
+            {
+                ConnectionTree.PostSetupActions =
+                [
+                    new PreviouslyOpenedFolderExpander(),
+                    new RootNodeExpander()
+                ];
+            }
 
-            SubscribeToSyncronizer();
-            UpdateSyncStatusLabel();
+            try
+            {
+                ConnectionTree.ConnectionTreeModel = model!;
+            }
+            finally
+            {
+                if (!runStartupSessionActions)
+                    ConnectionTree.PostSetupActions = previousActions;
+            }
+
+            ConnectionTree.SelectedObject = (object?)model?.GetRootConnectionNode() ?? model?.RootNodes.FirstOrDefault();
         }
 
         #endregion
@@ -412,21 +442,25 @@ namespace mRemoteNG.UI.Window
             mMenViewCollapseAllFolders.Click += (sender, args) =>
             {
                 ConnectionTree.CollapseAll();
-                ConnectionTree.Expand(ConnectionTree.GetRootConnectionNode());
+                if (ConnectionTree.GetRootConnectionNode() is { } rootNode)
+                    ConnectionTree.Expand(rootNode);
                 if (OptionsConnectionsPage.Default.PinSmartGroupsToTop && ConnectionTree.GetItemCount() > 0)
                     ConnectionTree.TopItemIndex = 0;
             };
             mMenSort.Click += (sender, args) =>
             {
+                if (ConnectionTree.GetRootConnectionNode() is not { } rootNode)
+                    return;
+
                 if (_sortedAz)
                 {
-                    ConnectionTree.SortRecursive(ConnectionTree.GetRootConnectionNode(), ListSortDirection.Ascending);
+                    ConnectionTree.SortRecursive(rootNode, ListSortDirection.Ascending);
                     mMenSort.Image = Properties.Resources.SortDescending_16x;
                     _sortedAz = false;
                 }
                 else
                 {
-                    ConnectionTree.SortRecursive(ConnectionTree.GetRootConnectionNode(), ListSortDirection.Descending);
+                    ConnectionTree.SortRecursive(rootNode, ListSortDirection.Descending);
                     mMenSort.Image = Properties.Resources.SortAscending_16x;
                     _sortedAz = true;
                 }

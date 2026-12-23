@@ -11,7 +11,8 @@ namespace mRemoteNG.Tree
     {
         public void Execute(IConnectionTree connectionTree)
         {
-            Root.RootNodeInfo rootNode = connectionTree.GetRootConnectionNode();
+            if (connectionTree.GetRootConnectionNode() is not { } rootNode)
+                return;
             System.Collections.Generic.IEnumerable<ContainerInfo> containerList = ConnectionTreeModel.GetRecursiveChildList(rootNode)
                                               .OfType<ContainerInfo>();
             System.Collections.Generic.IEnumerable<ContainerInfo> previouslyExpandedNodes = containerList.Where(container => container.IsExpanded);

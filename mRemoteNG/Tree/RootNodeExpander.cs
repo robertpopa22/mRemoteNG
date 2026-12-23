@@ -7,8 +7,8 @@ namespace mRemoteNG.Tree
     {
         public void Execute(IConnectionTree connectionTree)
         {
-            Root.RootNodeInfo rootConnectionNode = connectionTree.GetRootConnectionNode();
-            connectionTree.InvokeExpand(rootConnectionNode);
+            if (connectionTree.GetRootConnectionNode() is { } rootConnectionNode)
+                connectionTree.InvokeExpand(rootConnectionNode);
         }
     }
 }

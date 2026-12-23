@@ -47,6 +47,22 @@ namespace mRemoteNG.Tree
 
         public List<ContainerInfo> RootNodes { get; } = [];
 
+        /// <summary>
+        /// Finds the first genuine connection root (<see cref="RootNodeType.Connection"/>) in
+        /// <paramref name="rootNodes"/>, excluding PuTTY saved-session roots and virtual or
+        /// ordinary folder roots. Returns <see langword="null"/> when none is present.
+        /// </summary>
+        public static RootNodeInfo? FindRootConnectionNode(IEnumerable<ConnectionInfo>? rootNodes) =>
+            rootNodes?.OfType<RootNodeInfo>()
+                      .FirstOrDefault(root => root is not RootPuttySessionsNodeInfo && root.Type == RootNodeType.Connection);
+
+        public RootNodeInfo? GetRootConnectionNode() =>
+            FindRootConnectionNode(RootNodes);
+
+        public IEnumerable<RootNodeInfo> GetConnectionRoots() =>
+            RootNodes.OfType<RootNodeInfo>()
+                     .Where(root => root is not RootPuttySessionsNodeInfo && root.Type == RootNodeType.Connection);
+
         public void AddRootNode(ContainerInfo rootNode)
         {
             if (RootNodes.Contains(rootNode)) return;

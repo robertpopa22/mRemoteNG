@@ -35,7 +35,8 @@ namespace mRemoteNG.Tree
         {
             ArgumentNullException.ThrowIfNull(connectionTree);
 
-            Execute(connectionTree.GetRootConnectionNode());
+            if (connectionTree.GetRootConnectionNode() is { } rootNode)
+                Execute(rootNode);
         }
 
         public void Execute(RootNodeInfo rootConnectionNode)

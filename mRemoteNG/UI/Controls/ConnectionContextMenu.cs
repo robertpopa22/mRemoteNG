@@ -1066,7 +1066,7 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeToolsExternalApps.Enabled = false;
             _cMenTreeDuplicate.Enabled = false;
             _cMenTreeCreateLink.Enabled = false;
-            _cMenTreeDelete.Enabled = _connectionTree.ConnectionTreeModel.RootNodes.Count > 1;
+            _cMenTreeDelete.Enabled = _connectionTree.CanDeleteNode(_connectionTree.SelectedNode);
             _cMenTreeMoveUp.Enabled = false;
             _cMenTreeMoveDown.Enabled = false;
             _cMenTreeConnectWithOptionsViewOnly.Enabled = false;
@@ -1105,6 +1105,7 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeClearCachedRdpCredentials.Enabled = false;
             _cMenTreeOpenInBrowser.Enabled = false;
 
+            _cMenTreeDelete.Enabled = _connectionTree.CanDeleteNode(containerInfo);
             _cMenTreeConfigureDynamicSource.Visible = true;
             _cMenTreeRefreshDynamicSource.Visible = containerInfo.DynamicSource != DynamicSourceType.None;
         }
@@ -1252,6 +1253,8 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeImport.Enabled = false;
             _cMenTreeExportFile.Enabled = false;
             _cMenTreeLoadAdditionalFile.Enabled = false;
+
+            _cMenTreeDelete.Enabled = selectedNodes.Any(_connectionTree.CanDeleteNode);
         }
 
         private void ShowHideMenuItemsForEmpty()
@@ -1326,7 +1329,7 @@ namespace mRemoteNG.UI.Controls
             Show(_cMenTreeCopy, edits && _cMenTreeCopy.Enabled);
             Show(_cMenTreePaste, edits);
             Show(_cMenTreeRename, edits && _cMenTreeRename.Enabled);
-            Show(_cMenTreeDelete, edits && _cMenTreeDelete.Enabled);
+            Show(_cMenTreeDelete, (edits || scope == ContextMenuScope.Root) && _cMenTreeDelete.Enabled);
             Show(_cMenTreeMoveUp, (scope == ContextMenuScope.Multi || more) && _cMenTreeMoveUp.Enabled);
             Show(_cMenTreeMoveDown, (scope == ContextMenuScope.Multi || more) && _cMenTreeMoveDown.Enabled);
 
@@ -1901,76 +1904,45 @@ namespace mRemoteNG.UI.Controls
             }
         }
 
+        private ContainerInfo? ResolveImportContainer() =>
+            Config.Import.PortScanDestinationResolver.Resolve(
+                _connectionTree.SelectedNode,
+                _connectionTree.GetRootConnectionNode());
+
         private void OnImportFileClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromFile(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromFile(target);
         }
 
         private void OnImportTextListClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromTextList(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromTextList(target);
         }
 
         private void OnImportPuttyClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromPutty(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromPutty(target);
         }
 
         private void OnImportMtputtyClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromMtputty(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromMtputty(target);
         }
 
         private void OnImportSecureCRTClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromSecureCRT(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromSecureCRT(target);
         }
 
         private void OnImportRemoteDesktopManagerClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
-            Import.ImportFromRemoteDesktopManagerCsv(selectedNodeAsContainer);
+            if (ResolveImportContainer() is { } target)
+                Import.ImportFromRemoteDesktopManagerCsv(target);
         }
 
         private void OnImportActiveDirectoryClicked(object sender, EventArgs e)
@@ -1985,15 +1957,10 @@ namespace mRemoteNG.UI.Controls
 
         private void OnImportGuacamoleClicked(object sender, EventArgs e)
         {
-            ContainerInfo? selectedNodeAsContainer;
-            if (_connectionTree.SelectedNode == null)
-                selectedNodeAsContainer = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
-            else
-                selectedNodeAsContainer =
-                    _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            if (selectedNodeAsContainer == null) return;
+            if (ResolveImportContainer() is not { } target)
+                return;
 
-            using (var frm = new UI.Forms.FrmGuacamoleImport(selectedNodeAsContainer))
+            using (var frm = new UI.Forms.FrmGuacamoleImport(target))
             {
                 frm.ShowDialog();
             }

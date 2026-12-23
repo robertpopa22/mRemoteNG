@@ -48,12 +48,9 @@ namespace mRemoteNG.UI.Window
 
         private void BtnImport_Click(object sender, EventArgs e)
         {
-            Connection.ConnectionInfo? selectedNode = AppWindows.TreeForm?.SelectedNode;
-            ContainerInfo? importDestination;
-            if (selectedNode != null)
-                importDestination = selectedNode as ContainerInfo ?? selectedNode.Parent;
-            else
-                importDestination = Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.First();
+            ContainerInfo? importDestination = Config.Import.PortScanDestinationResolver.Resolve(
+                AppWindows.TreeForm?.SelectedNode,
+                Runtime.ConnectionsService.ConnectionTreeModel?.GetRootConnectionNode());
 
             var adPath = activeDirectoryTree.AdPath;
             if (string.IsNullOrEmpty(adPath) || importDestination == null) return;

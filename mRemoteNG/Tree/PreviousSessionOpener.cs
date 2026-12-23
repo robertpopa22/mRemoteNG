@@ -58,7 +58,14 @@ namespace mRemoteNG.Tree
             HashSet<string>? idsListedByLayout = _layoutListedConnectionIdLoader()?
                 .ToHashSet(StringComparer.Ordinal);
 
-            IEnumerable<ConnectionInfo> connectionInfoList = connectionTree.GetRootConnectionNode().GetRecursiveChildList()
+            Tree.Root.RootNodeInfo? rootNode = connectionTree.GetRootConnectionNode();
+            if (rootNode == null)
+            {
+                OpenPreviouslyConnectedQuickConnectSessions();
+                return;
+            }
+
+            IEnumerable<ConnectionInfo> connectionInfoList = rootNode.GetRecursiveChildList()
                                                    .Where(node => !(node is ContainerInfo));
             IEnumerable<ConnectionInfo> previouslyOpenedConnections = connectionInfoList
                 .Where(item =>

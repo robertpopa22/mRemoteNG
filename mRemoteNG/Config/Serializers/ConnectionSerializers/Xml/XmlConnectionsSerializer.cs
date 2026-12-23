@@ -31,7 +31,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
 
         public string Serialize(ConnectionTreeModel connectionTreeModel)
         {
-            RootNodeInfo rootNode = (RootNodeInfo)connectionTreeModel.RootNodes.First(node => node is RootNodeInfo);
+            RootNodeInfo rootNode = connectionTreeModel.GetRootConnectionNode()
+                ?? throw new InvalidOperationException("Connection tree has no connection root node.");
             return SerializeConnectionsData(rootNode);
         }
 

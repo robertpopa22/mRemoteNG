@@ -439,9 +439,9 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         #region ConnectionTree Behavior
 
-        public RootNodeInfo GetRootConnectionNode()
+        public RootNodeInfo? GetRootConnectionNode()
         {
-            return (RootNodeInfo)ConnectionTreeModel.RootNodes.First(item => item is RootNodeInfo);
+            return _connectionTreeModel?.GetRootConnectionNode();
         }
 
         public new void Invoke(Action action)
@@ -537,20 +537,20 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 SelectedNode?.GetTreeNodeType() == TreeNodeType.PuttySession)
                 return;
 
-            // the new node will survive filtering if filtering is active
-            _connectionTreeSearchTextFilter.SpecialInclusionList.Add(newNode);
-
             // use root node if no node is selected (or if a virtual Smart Groups item is selected)
-            ConnectionInfo parentNode = SelectedNode != null && !IsSmartGroupTreeItem(SelectedNode)
+            ConnectionInfo? parentNode = SelectedNode != null && !IsSmartGroupTreeItem(SelectedNode)
                 ? SelectedNode
                 : GetRootConnectionNode();
+            ContainerInfo? selectedContainer = parentNode as ContainerInfo;
+            ContainerInfo? parent = selectedContainer ?? parentNode?.Parent;
+            if (parent == null) return;
+
+            // the new node will survive filtering if filtering is active
+            _connectionTreeSearchTextFilter.SpecialInclusionList.Add(newNode);
             DefaultConnectionInfo.Instance.SaveTo(newNode);
             DefaultConnectionInheritance.SaveTo(newNode.Inheritance);
             if (Settings.Default.InhDefaultEverythingInherited)
                 newNode.Inheritance.TurnOnInheritanceCompletely();
-            ContainerInfo? selectedContainer = parentNode as ContainerInfo;
-            ContainerInfo? parent = selectedContainer ?? parentNode.Parent;
-            if (parent == null) return;
             newNode.SetParent(parent);
             // Default the new node's Panel to the parent folder's Panel (#1982)
             if (!newNode.Inheritance.Panel)
@@ -636,18 +636,19 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             {
                 foreach (ConnectionInfo copiedNode in _clipboardNodes)
                 {
-                    ConnectionInfo newNode = copiedNode.Clone();
                     if (IsSmartGroupTreeItem(SelectedNode))
                     {
-                        GetRootConnectionNode().AddChild(newNode);
+                        if (GetRootConnectionNode() is not { } rootNode)
+                            return;
+                        rootNode.AddChild(copiedNode.Clone());
                     }
                     else if (SelectedNode is ContainerInfo container)
                     {
-                        container.AddChild(newNode);
+                        container.AddChild(copiedNode.Clone());
                     }
                     else if (SelectedNode?.Parent != null)
                     {
-                        SelectedNode.Parent.AddChildBelow(newNode, SelectedNode);
+                        SelectedNode.Parent.AddChildBelow(copiedNode.Clone(), SelectedNode);
                     }
                 }
             });
@@ -685,26 +686,51 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             SelectedItem.BeginEdit();
         }
 
+        internal bool CanDeleteNode(ConnectionInfo? node)
+        {
+            if (IsReadOnly || node == null || _connectionTreeModel == null)
+                return false;
+
+            if (node is PuttySessionInfo || IsSmartGroupTreeItem(node))
+                return false;
+
+            if (node is RootNodeInfo rootNode)
+            {
+                if (rootNode is RootPuttySessionsNodeInfo || rootNode.Type != RootNodeType.Connection)
+                    return false;
+
+                if (ReferenceEquals(_connectionTreeModel, Runtime.ConnectionsService.ConnectionTreeModel))
+                    return Runtime.ConnectionsService.CanCloseAdditionalConnectionFile(rootNode);
+
+                List<RootNodeInfo> connectionRoots = _connectionTreeModel.GetConnectionRoots().ToList();
+                return connectionRoots.Count > 1 && !ReferenceEquals(connectionRoots[0], rootNode);
+            }
+
+            return node.Parent != null;
+        }
+
         public void DeleteSelectedNode()
         {
-            if (IsReadOnly) return;
+            if (IsReadOnly || _connectionTreeModel == null) return;
             ExecuteInBatchedSaveContext(() =>
             {
                 foreach (ConnectionInfo selectedNode in GetSelectedNodes())
                 {
+                    if (!CanDeleteNode(selectedNode))
+                        continue;
+
+                    if (!NodeDeletionConfirmer.Confirm(selectedNode))
+                        return;
+
                     if (selectedNode is RootNodeInfo rootNode)
                     {
-                        if (ConnectionTreeModel.RootNodes.Count > 1)
-                        {
-                            if (!NodeDeletionConfirmer.Confirm(selectedNode)) return;
-                            ConnectionTreeModel.RemoveRootNode(rootNode);
-                        }
+                        if (ReferenceEquals(_connectionTreeModel, Runtime.ConnectionsService.ConnectionTreeModel))
+                            Runtime.ConnectionsService.CloseAdditionalConnectionFile(rootNode);
+                        else
+                            _connectionTreeModel.RemoveRootNode(rootNode);
                         continue;
                     }
 
-                    if (selectedNode is PuttySessionInfo) continue;
-                    if (selectedNode.Parent == null) continue;
-                    if (!NodeDeletionConfirmer.Confirm(selectedNode)) return;
                     mRemoteNG.Tree.ConnectionTreeModel.DeleteNode(selectedNode);
                 }
             });
@@ -728,10 +754,11 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             clipboard.SetText(textToCopy);
         }
 
-        public void SortRecursive(ConnectionInfo sortTarget, ListSortDirection sortDirection)
+        public void SortRecursive(ConnectionInfo? sortTarget, ListSortDirection sortDirection)
         {
             if (IsReadOnly) return;
             sortTarget ??= GetRootConnectionNode();
+            if (sortTarget == null) return;
 
             Runtime.ConnectionsService.BeginBatchingSaves();
 

@@ -83,19 +83,9 @@ namespace mRemoteNG.UI.Forms
 
         private static ContainerInfo? GetDestinationContainer()
         {
-            var selectedNode = AppWindows.TreeForm?.SelectedNode;
-
-            if (selectedNode == null)
-            {
-                return Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.FirstOrDefault();
-            }
-
-            if (selectedNode is ContainerInfo container)
-            {
-                return container;
-            }
-
-            return selectedNode.Parent ?? Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.FirstOrDefault();
+            return Config.Import.PortScanDestinationResolver.Resolve(
+                AppWindows.TreeForm?.SelectedNode,
+                Runtime.ConnectionsService.ConnectionTreeModel?.GetRootConnectionNode());
         }
     }
 }

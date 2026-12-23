@@ -16,9 +16,9 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             SaveFilter? saveFilter = null,
             bool useFullEncryption = false)
         {
-            System.Security.SecureString encryptionKey = connectionTreeModel
-                .RootNodes.OfType<RootNodeInfo>()
-                .First().PasswordString
+            RootNodeInfo rootNode = connectionTreeModel.GetRootConnectionNode()
+                ?? throw new System.InvalidOperationException("Connection tree has no connection root node.");
+            System.Security.SecureString encryptionKey = rootNode.PasswordString
                 .ConvertToSecureString();
 
             XmlConnectionNodeSerializer28 connectionNodeSerializer = new(

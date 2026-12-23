@@ -297,16 +297,37 @@ namespace mRemoteNG.Connection
             }
         }
 
+        public bool CanCloseAdditionalConnectionFile(RootNodeInfo? rootNode)
+        {
+            if (ConnectionTreeModel == null || rootNode == null)
+                return false;
+            if (rootNode is RootPuttySessionsNodeInfo || rootNode.Type != RootNodeType.Connection)
+                return false;
+
+            List<RootNodeInfo> connectionRoots = ConnectionTreeModel.GetConnectionRoots().ToList();
+            if (connectionRoots.Count <= 1 || !connectionRoots.Contains(rootNode))
+                return false;
+
+            if (!string.IsNullOrEmpty(ConnectionFileName))
+            {
+                if (string.Equals(rootNode.Filename, ConnectionFileName, StringComparison.OrdinalIgnoreCase))
+                    return false;
+                if (string.IsNullOrEmpty(rootNode.Filename) && ReferenceEquals(connectionRoots[0], rootNode))
+                    return false;
+            }
+            else if (ReferenceEquals(connectionRoots[0], rootNode))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         public void CloseAdditionalConnectionFile(RootNodeInfo rootNode)
         {
-            if (ConnectionTreeModel == null || rootNode == null) return;
-            if (ConnectionTreeModel.RootNodes.Count <= 1) return;
+            if (!CanCloseAdditionalConnectionFile(rootNode)) return;
 
-            // Don't allow closing the primary connection file
-            if (string.Equals(rootNode.Filename, ConnectionFileName, StringComparison.OrdinalIgnoreCase))
-                return;
-
-            ConnectionTreeModel.RemoveRootNode(rootNode);
+            ConnectionTreeModel!.RemoveRootNode(rootNode);
             PersistAdditionalFileList();
         }
 
@@ -530,7 +551,7 @@ namespace mRemoteNG.Connection
             // Set Filename on root nodes if not set
             if (!useDatabase)
             {
-                foreach (var root in newConnectionTreeModel.RootNodes.OfType<RootNodeInfo>())
+                foreach (var root in newConnectionTreeModel.GetConnectionRoots())
                 {
                      if (string.IsNullOrEmpty(root.Filename)) root.Filename = connectionFileName;
                 }
@@ -677,14 +698,12 @@ namespace mRemoteNG.Connection
                 else
                 {
                     // XML Saving with support for multiple roots/files
-                    foreach (var rootNode in connectionTreeModel.RootNodes.OfType<RootNodeInfo>())
-                    {
-                        // PuTTY sessions are read-only (imported from registry) — never save them
-                        // to disk. Without this check, PuTTY root (which has an empty Filename)
-                        // would overwrite the main connections file with only PuTTY data.
-                        if (rootNode.Type == Tree.Root.RootNodeType.PuttySessions)
-                            continue;
+                    List<RootNodeInfo> connectionRoots = connectionTreeModel.GetConnectionRoots().ToList();
+                    if (connectionRoots.Count == 0)
+                        throw new InvalidOperationException("Connection tree has no connection root node.");
 
+                    foreach (var rootNode in connectionRoots)
+                    {
                         string targetFile = rootNode.Filename;
                         if (string.IsNullOrEmpty(targetFile)) targetFile = connectionFileName;
 
@@ -928,7 +947,7 @@ namespace mRemoteNG.Connection
             {
                 string cachePath = Path.Combine(SettingsFileInfo.SettingsPath, SettingsFileInfo.SqlConnectionsCache);
                 ConnectionTreeModel cacheModel = new();
-                foreach (RootNodeInfo root in connectionTreeModel.RootNodes.OfType<RootNodeInfo>())
+                foreach (RootNodeInfo root in connectionTreeModel.GetConnectionRoots())
                     cacheModel.AddRootNode(root);
                 XmlConnectionsSaver cacheSaver = new(cachePath, new SaveFilter());
                 cacheSaver.Save(cacheModel);

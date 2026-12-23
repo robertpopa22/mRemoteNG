@@ -13,7 +13,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         IEnumerable ExpandedObjects { get; set; }
 
-        RootNodeInfo GetRootConnectionNode();
+        RootNodeInfo? GetRootConnectionNode();
 
         void InvokeExpand(object model);
 

@@ -62,7 +62,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
 
                 _currentNodeIndex = 0;
 
-                ContainerInfo rootNode = connectionTreeModel.RootNodes.First(node => node is RootNodeInfo);
+                ContainerInfo rootNode = connectionTreeModel.GetRootConnectionNode()
+                    ?? throw new InvalidOperationException("Connection tree has no connection root node.");
 
                 return Serialize(rootNode);
             }
