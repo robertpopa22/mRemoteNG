@@ -36,9 +36,10 @@ namespace mRemoteNG.App
             // Smoke test: --version prints version and exits immediately (no GUI)
             if (args.Length > 0 && string.Equals(args[0], "--version", StringComparison.Ordinal))
             {
-                var version = Assembly.GetExecutingAssembly()
-                    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
-                    ?? Assembly.GetExecutingAssembly().GetName().Version?.ToString()
+                // Reading custom attributes here can load dependencies before the Assemblies resolver runs.
+                var assembly = Assembly.GetExecutingAssembly();
+                var version = FileVersionInfo.GetVersionInfo(assembly.Location).ProductVersion
+                    ?? assembly.GetName().Version?.ToString()
                     ?? "unknown";
                 Console.WriteLine(version);
                 Environment.Exit(0);

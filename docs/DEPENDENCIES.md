@@ -28,7 +28,7 @@ NuGet reported six distinct advisories before the update. The refreshed solution
 
 ## Local verification
 
-* Clean Release builds of the framework-dependent solution completed with zero warnings on x64, x86 and ARM64. The initial x64 build emitted 8 C# compiler warnings and 75 analyzer warnings (22 .NET, 35 Meziantou and 18 Roslynator). The x64 suite passed 4,232 of 4,232 tests.
+* Clean Release builds of the framework-dependent solution completed with zero warnings on x64, x86 and ARM64. The initial x64 build emitted 8 C# compiler warnings and 75 analyzer warnings (22 .NET, 35 Meziantou and 18 Roslynator). The x64 suite passed 4,233 of 4,233 tests.
 * The x64 Debug build also had zero compiler and analyzer warnings. MSBuild separately reported 78 instances of MSB3305 when importing the Windows RDP control's `get_UIParentWindowHandle` accessor. The application sets the handle through dynamic dispatch and does not call the getter. Debug keeps these import diagnostics visible. Release already uses `ResolveComReferenceSilent`.
 * The x64 Windows guest passed 14 of 14 selected UI scenarios, including startup, Quick Connect and the About page. The guest used its own .NET 10.0.11 runtime. Updating a project reference does not patch an installed runtime.
 * The WiX 7.0.1 build produced an x64 MSI. ICE61 flags the deliberate same-version upgrade policy described in [Package.wxs](../mRemoteNGInstaller/Package.wxs). The isolated guest passed installation, a same-version upgrade that replaced the application DLL, startup and uninstall.

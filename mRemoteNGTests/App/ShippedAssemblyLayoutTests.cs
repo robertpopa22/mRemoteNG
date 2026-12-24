@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
 using NUnit.Framework;
 
 namespace mRemoteNGTests.App
@@ -68,6 +70,41 @@ namespace mRemoteNGTests.App
                     }
                 }
             }
+        }
+
+        [Test]
+        public async Task VersionSwitchPrintsTheShippedVersionWithoutStartingTheUi()
+        {
+            string? output = FindApplicationOutput();
+            if (output == null)
+                Assert.Ignore("Application output not found — run build.ps1 first.");
+
+            string app = Path.Combine(output!, "mRemoteNG.exe");
+            string? expected = FileVersionInfo.GetVersionInfo(app).ProductVersion;
+            Assert.That(expected, Is.Not.Null.And.Not.Empty);
+
+            using Process process = new()
+            {
+                StartInfo = new ProcessStartInfo(app, "--version")
+                {
+                    WorkingDirectory = output!,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true
+                }
+            };
+            process.Start();
+            var stdout = process.StandardOutput.ReadToEndAsync();
+            var stderr = process.StandardError.ReadToEndAsync();
+            if (!process.WaitForExit(15000))
+            {
+                process.Kill();
+                Assert.Fail("--version did not exit within 15 seconds.");
+            }
+
+            Assert.That(process.ExitCode, Is.Zero, await stderr);
+            Assert.That((await stdout).Trim(), Is.EqualTo(expected));
         }
 
         [Test]
