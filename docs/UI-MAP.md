@@ -331,9 +331,11 @@ Try to integrate, Working Directory(+Browse), Options, Wait for exit, Variables 
 Authentication Type/Username/Password, Private Key File(+Browse), Passphrase.
 
 ### 4.4 About (`frmAbout`)
-Shown docked in `pnlDock` (not modal). Title "Fructus temporum" (tagline), Version/License/
-Copyright labels, links **Credits**/**Changelog**/**License**. "This Fork": **GitHub Page** /
-**Releases** / **Changelog**. "Maintained by": "Geseidl IT Solutions" + **geseidl.ro/en/servicii-it**.
+The docked page shows the Optical Glass emblem, Community Edition version and build details.
+**This Fork** groups **GitHub Page**, **Releases**, **Changelog** and the maintainer link for
+Geseidl IT Solutions. **The original mRemoteNG project** groups **Original Credits**,
+**Original Changelog**, **License** and copyright. The footer links to GitHub stars, the
+Geseidl Association and Qodo's open-source program. Narrow panes stack these sections vertically.
 
 ## 5. FlaUI Gotchas
 

@@ -79,6 +79,12 @@ Cele 62 de simboluri au perechi cu nume identice în [Light](mRemoteNG/Resources
 
 Pentru avertismente folosim un triunghi cu semn de exclamare, iar pentru erori un octogon cu o cruce. Pictogramele dispozitivelor, mărcile furnizorilor, pictogramele personalizate și monograma aplicației își păstrează identitatea în ambele teme. Numele fișierelor din [Icons](mRemoteNG/Icons) sunt referințe folosite de profiluri.
 
+## Pagina About
+
+[About](mRemoteNG/UI/Forms/FrmAbout.cs) folosește aceeași monogramă mR și aceeași funcție de desenare ca ecranul de pornire. Antetul păstrează proporțiile fibrelor și afișează versiunea curentă. Informațiile despre compilare și linkurile preiau culorile temei active.
+
+Secțiunile dedicate forkului și proiectului original se așază una sub alta când lățimea sau fontul o cer. Verifică în ambele teme accesul din tastatură la linkurile din partea de jos, inclusiv la 800 × 600 și 24 pt.
+
 ## Pornire și distribuție
 
 [Fundalul](mRemoteNG/Resources/OpticalGlass.png) de 2172 × 724 px conține monograma, fără textul versiunii. La 96 DPI, [formularul de pornire](mRemoteNG/UI/Forms/FrmSplashScreenNew.cs) folosește un cadru de 900 × 240 px. Imaginea se scalează proporțional, cu decupare simetrică sus și jos. Titlul folosește Segoe UI Semibold la 65 px, ediția și versiunea folosesc Segoe UI la 23 px. Coordonatele se scalează împreună cu cadrul și se limitează la zona de lucru.

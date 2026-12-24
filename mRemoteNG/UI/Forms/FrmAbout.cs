@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
+using System.Drawing;
 using System.Windows.Forms;
 using mRemoteNG.App.Info;
 using mRemoteNG.Themes;
 using mRemoteNG.Resources.Language;
-using mRemoteNG.Properties;
 using System.Runtime.Versioning;
 using mRemoteNG.UI.Window;
 using mRemoteNG.App;
@@ -16,13 +16,13 @@ namespace mRemoteNG.UI.Forms
     [SupportedOSPlatform("windows")]
     public partial class frmAbout : BaseWindow
     {
+        private static readonly string VersionNumber = GeneralAppInfo.GetBaseVersion(GeneralAppInfo.ApplicationVersion);
         public static frmAbout Instance { get; set; } = new frmAbout();
 
         public frmAbout()
         {
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.UIAboutBox_16x);
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            SetWindowGlyph(Properties.Resources.UIAboutBox_16x);
             ApplyLanguage();
             ApplyTheme();
         }
@@ -30,63 +30,167 @@ namespace mRemoteNG.UI.Forms
         // The live figures below are rewritten mechanically by scripts/sync-readme-metrics.py
         // (the same pass that keeps README.md honest) - do not hand-edit the numbers.
         private const string LiveStats = "4,223 automated checks · analyzer checks enabled · 121 external reports closed";
+        private string[] _buildDetails = [];
 
         private void ApplyLanguage()
         {
-            lblLicense.Text = Language.ReleasedUnderGPL;
-            base.Text = Language.MenuItem_About;
-            TabText = Language.MenuItem_About;
-            llChangelog.Text = Language.OriginalChangelog;
-            llCredits.Text = Language.OriginalCredits;
-            llLicense.Text = Language.License;
-            lblCopyright.Text = GeneralAppInfo.Copyright;
-            lblTitle.Text = "mRemoteNG Community Edition";
-            var puttyVersion = PuttyTypeDetector.GetPuttyVersion(GeneralAppInfo.PuttyPath);
-            var puttyVersionStr = (puttyVersion.Major > 0 || puttyVersion.Minor > 0)
-                ? $" | PuTTY {puttyVersion.Major}.{puttyVersion.Minor}"
-                : string.Empty;
-            lblVersion.Text = $@"Version {GeneralAppInfo.ApplicationVersion} [build {GeneralAppInfo.BuildId}]{puttyVersionStr} — .NET 10, 16 protocols{PortableSuffix()}";
+            SetFormText(Language.MenuItem_About);
+            pbLogo.AccessibleName = $"mRemoteNG Community Edition {VersionNumber}";
+            pbLogo.AccessibleDescription = GeneralAppInfo.ApplicationVersion;
+            var putty = PuttyTypeDetector.GetPuttyVersion(GeneralAppInfo.PuttyPath);
+            string puttyVersion = putty.Major > 0 || putty.Minor > 0 ? $"  ·  PuTTY {putty.Major}.{putty.Minor}" : "";
+            string portable = Runtime.ShowsAsPortable ? $"  ·  {Language.PortableEdition}" : "";
+            _buildDetails = [
+                $"Build {GeneralAppInfo.BuildId}  ·  {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}",
+                $".NET 10{puttyVersion}",
+                $"16 protocols{portable}"
+            ];
             lblStats.Text = LiveStats;
-            lblStory.Text =
-                "This fork is maintained by an AI-assisted pipeline at Geseidl IT Solutions: every " +
-                "report is investigated, fixed, built and tested automatically, with human review on " +
-                "anything security-sensitive. It stands - with respect and gratitude - on almost two " +
-                "decades of work by the mRemoteNG project: Felix Deimel, Riley McArdle, and the " +
-                "mRemoteNG Dev Team. Their links live on the right.";
-            lblForkHeader.Text = $@"{Language.ForkHeader} ({GeneralAppInfo.ForkOwner})";
+
+            lblForkHeader.Text = $"{Language.ForkHeader}  ·  {GeneralAppInfo.ForkOwner}";
             llForkGitHub.Text = Language.ForkGitHubPage;
             llForkReleases.Text = Language.ForkReleases;
             llForkChangelog.Text = Language.ForkChangelog;
-            llDonate.Text = "Support the Geseidl Association";
-            lblStarAsk.Text =
-                "Please star this repository. Qodo's free open-source plan needs at least 200 stars. " +
-                "Other tools we use ask for more.";
-            llStar.Text = "Star on GitHub";
-            lblOriginalHeader.Text = "The Original Project — thank you";
-            lblMaintainedBy.Text = Language.MaintainedBy;
-            lblMaintainer.Text = "Geseidl IT Solutions";
+            lblStory.Text = "An AI-assisted pipeline investigates reports, builds fixes and runs tests. " +
+                "People review changes that affect security.";
+            lblMaintainedBy.Text = $"{Language.MaintainedBy} Geseidl IT Solutions";
             llMaintainerWebsite.Text = "geseidl.ro/en/servicii-it";
+
+            lblOriginalHeader.Text = "The original mRemoteNG project";
+            llCredits.Text = Language.OriginalCredits;
+            llChangelog.Text = Language.OriginalChangelog;
+            llLicense.Text = Language.License;
+            lblCopyright.Text = $"Thank you to the original authors and contributors.\n© {GeneralAppInfo.Copyright}";
+            lblLicense.Text = Language.ReleasedUnderGPL;
+
+            llStar.Text = "Star on GitHub";
+            llDonate.Text = Language.MenuItem_SupportGeseidl;
+            const string plan = "Qodo's free open-source plan";
+            lblStarAsk.Text = $"{plan} requires 200 stars on this repository or another in the same GitHub organization. " +
+                "Other tools require more. Your star helps keep them available.";
+            lblStarAsk.LinkArea = new LinkArea(0, plan.Length);
         }
 
-        private static string PortableSuffix() =>
-            Runtime.ShowsAsPortable ? $" — {Language.PortableEdition}" : string.Empty;
-
-        private new void ApplyTheme()
+        protected internal override void ApplyTheme()
         {
-            if (!ThemeManager.getInstance().ThemingActive) return;
-            if (!ThemeManager.getInstance().ActiveAndExtended) return;
-            var palette = ThemeManager.getInstance().ActiveTheme.ExtendedPalette;
-            if (palette == null) return;
-            pnlBottom.BackColor = palette.getColor("Dialog_Background");
-            pnlBottom.ForeColor = palette.getColor("Dialog_Foreground");
+            base.ApplyTheme();
+            if (IsDisposed || Disposing) return;
+            var manager = ThemeManager.getInstance();
+            var palette = manager.ActiveAndExtended ? manager.ActiveTheme.ExtendedPalette : null;
+            Color accent = palette?.getColor("TextBox_Border_Focused") ?? SystemColors.HotTrack;
+            lblVersion.BackColor = palette?.getColor("List_Background") ?? SystemColors.Window;
+            lblVersion.ForeColor = palette?.getColor("List_Item_Foreground") ?? SystemColors.WindowText;
+            divider.BackColor = palette?.getColor("List_Item_Border") ?? SystemColors.ControlDark;
+            foreach (Control control in page.Controls)
+            {
+                if (control is not LinkLabel link) continue;
+                link.LinkColor = link.VisitedLinkColor = accent;
+                link.ActiveLinkColor = ForeColor;
+            }
         }
 
-        protected override void OnFormClosing(FormClosingEventArgs e)
+        private static void PaintBrand(object sender, PaintEventArgs e)
         {
-            base.OnFormClosing(e);
+            if (sender is PictureBox logo)
+                FrmSplashScreenNew.DrawSplash(e.Graphics, logo.ClientSize, VersionNumber);
+        }
 
-            // Don't cancel close when shown in DockPanel
-            // This allows the tab to close properly without showing connection close dialog
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            page.Layout += LayoutPage;
+            page.PerformLayout();
+        }
+
+        private Font? _heading;
+        private Font? _body;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                page.Layout -= LayoutPage;
+                _heading?.Dispose();
+                _body?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void LayoutPage(object sender, LayoutEventArgs args)
+        {
+            if (page.ClientSize.Width <= 0 || Disposing || IsDisposed) return;
+            int Px(int units) => LogicalToDeviceUnits(units);
+            int width = Math.Min(page.ClientSize.Width, Px(FrmSplashScreenNew.DesignWidth));
+            int left = (page.ClientSize.Width - width) / 2;
+            int gap = Math.Min(Px(24), width / 12);
+            int available = Math.Max(1, width - gap * 2);
+            bool columns = available >= Math.Max(Px(560), 36 * Font.Height);
+            int columnWidth = columns ? (available - gap) / 2 : available;
+
+            float bodySize = Math.Abs(Font.SizeInPoints - InterfaceFont.DefaultSize) < 0.05f ? 10f : Font.SizeInPoints;
+            if (_body == null || !_body.FontFamily.Equals(Font.FontFamily) || _body.Style != Font.Style ||
+                Math.Abs(_body.SizeInPoints - bodySize) > 0.05f)
+            {
+                _heading?.Dispose();
+                _body?.Dispose();
+                _body = new Font(Font.FontFamily, bodySize, Font.Style);
+                _heading = new Font(Font.FontFamily, Math.Min(InterfaceFont.MaxSize, bodySize * 1.2f), Font.Style | FontStyle.Bold);
+            }
+            foreach (Control control in page.Controls)
+                if (control is Label)
+                    control.Font = control == lblForkHeader || control == lblOriginalHeader ? _heading : _body;
+
+            // Measure the actual localized text. Links wrap as a group first, then individually.
+            int TextRow(Label label, int x, int y, int space, int padding = 0)
+            {
+                int height = label.GetPreferredSize(new Size(space, 0)).Height + 2 * padding;
+                label.SetBounds(x, y, space, height);
+                return y + height;
+            }
+
+            int Links(int x, int y, int space, params LinkLabel[] links)
+            {
+                int next = x, bottom = y;
+                foreach (var link in links)
+                {
+                    int w = Math.Min(space, link.GetPreferredSize(Size.Empty).Width + Px(4));
+                    if (next != x && next + w > x + space)
+                    {
+                        next = x;
+                        y = bottom + Px(6);
+                    }
+                    bottom = Math.Max(bottom, TextRow(link, next, y, w));
+                    next += w + Px(12);
+                }
+                return bottom;
+            }
+
+            int header = width * FrmSplashScreenNew.DesignHeight / FrmSplashScreenNew.DesignWidth;
+            pbLogo.SetBounds(left, 0, width, header);
+            string details = string.Join("   ·   ", _buildDetails);
+            lblVersion.Text = TextRenderer.MeasureText(details, lblVersion.Font).Width <= width
+                ? details : string.Join(Environment.NewLine, _buildDetails);
+            int y = TextRow(lblVersion, left, header, width, Px(10));
+            if (columns) y = TextRow(lblStats, left + gap, y + Px(12), available);
+            y += gap;
+            int first = left + gap;
+            int fork = TextRow(lblForkHeader, first, y, columnWidth);
+            fork = Links(first, fork + Px(9), columnWidth, llForkGitHub, llForkReleases, llForkChangelog);
+            fork = TextRow(lblStory, first, fork + Px(12), columnWidth);
+            fork = TextRow(lblMaintainedBy, first, fork + Px(10), columnWidth);
+            fork = Links(first, fork + Px(4), columnWidth, llMaintainerWebsite);
+
+            int second = columns ? first + columnWidth + gap : first;
+            int original = TextRow(lblOriginalHeader, second, columns ? y : fork + gap, columnWidth);
+            original = Links(second, original + Px(9), columnWidth, llCredits, llChangelog, llLicense);
+            original = TextRow(lblCopyright, second, original + Px(12), columnWidth);
+            original = TextRow(lblLicense, second, original + Px(10), columnWidth);
+
+            y = Math.Max(fork, original) + gap;
+            if (!columns) y = TextRow(lblStats, first, y, available) + gap;
+            divider.SetBounds(first, y, available, Math.Max(1, Px(1)));
+            y = Links(first, divider.Bottom + Px(16), available, llStar, llDonate);
+            page.Height = TextRow(lblStarAsk, first, y + Px(8), available) + gap;
         }
 
         private void llLicense_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

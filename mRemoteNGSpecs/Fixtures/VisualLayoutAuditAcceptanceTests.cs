@@ -48,6 +48,9 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         _changedWindowsTheme = true;
         Deployment.WriteConnectionsFile(new ConnectionsSeeder().Add("Synthetic connection", "127.0.0.1", mRemoteNG.Connection.Protocol.ProtocolType.RDP, 1).Build());
         var settings = new Dictionary<string, string>(StringComparer.Ordinal) { ["CheckForUpdatesAsked"] = "True", ["UIFontSize"] = fontSize.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        // The large quick-connect strip would push Help off the lab desktop.
+        if (fontSize > 20 && string.Equals(TestContext.CurrentContext.Test.MethodName, nameof(AboutPageLayout), StringComparison.Ordinal))
+            settings["QuickyTBVisible"] = "False";
         if (!followWindows)
         {
             settings["FollowOsTheme"] = "False";
@@ -64,6 +67,47 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         if (_originalWindowsTheme is null) key.DeleteValue("AppsUseLightTheme", false);
         else key.SetValue("AppsUseLightTheme", _originalWindowsTheme, RegistryValueKind.DWord);
         _changedWindowsTheme = false;
+    }
+
+    [TestCase(1, true, 8.25)]
+    [TestCase(0, true, 8.25)]
+    [TestCase(1, true, 24.0)]
+    [TestCase(0, true, 24.0)]
+    public void AboutPageLayout(int windowsLight, bool followWindows, double fontSize)
+    {
+        using var dpiScope = new DpiScope();
+        string mode = windowsLight == 1 ? "Light" : "Dark";
+        string directory = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", "About", mode);
+        Directory.CreateDirectory(directory);
+        MainWindow.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Normal);
+        var hwnd = new IntPtr(MainWindow.Properties.NativeWindowHandle.ValueOrDefault);
+        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 1000, 700, 0x0040), Is.True);
+        UiWait.Settle(MainWindow);
+        UiWait.FindRequired(MainWindow, cf => cf.ByName("Help").And(cf.ByControlType(ControlType.MenuItem)), "Help")
+            .Patterns.ExpandCollapse.Pattern.Expand();
+        UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("About...").And(cf.ByControlType(ControlType.MenuItem)), "About")
+            .Patterns.Invoke.Pattern.Invoke();
+        var about = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("frmAbout"), "About pane");
+        int width = fontSize > 20 ? 800 : 1000;
+        int height = fontSize > 20 ? 600 : 700;
+        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, width, height, 0x0040), Is.True);
+        UiWait.Settle(MainWindow);
+        Assert.That(MainWindow.BoundingRectangle.Size, Is.EqualTo(new Size(width, height)));
+        Capture.Element(MainWindow).ToFile(Path.Combine(directory, $"{width}.png"));
+        var logo = UiWait.FindRequired(about, cf => cf.ByAutomationId("pbLogo"), "Optical Glass emblem");
+        Assert.That(logo.Name, Does.StartWith("mRemoteNG Community Edition"));
+        Assert.That(about.BoundingRectangle.Contains(logo.BoundingRectangle), Is.True);
+        var links = about.FindAllDescendants(cf => cf.ByControlType(ControlType.Hyperlink));
+        Assert.That(links.Select(l => l.Name), Does.Contain("Original Credits").And.Contain("Star on GitHub"));
+        if (fontSize > 20)
+        {
+            var support = UiWait.FindRequired(about, cf => cf.ByAutomationId("llDonate"), "Support link");
+            support.Focus();
+            UiWait.Settle(MainWindow);
+            Capture.Element(MainWindow).ToFile(Path.Combine(directory, "links.png"));
+            Assert.That(about.BoundingRectangle.Contains(support.BoundingRectangle), Is.True);
+        }
+        AssertNoCrash($"About page, {mode}, {fontSize} pt, Windows sync={followWindows}");
     }
 
     [TestCase(1, true, 24.0)]
