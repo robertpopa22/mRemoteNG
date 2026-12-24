@@ -203,6 +203,7 @@ schema dropdown (`DCMSetupddschema`), saved-profiles list (`lstProfiles`, `btnLo
 Whole page disabled by `AllowCheckForUpdates` registry policy.
 
 #### 2.9 Theme
+**Match the Windows app theme** follows Optical Glass 2027 Light or Dark on new profiles. Clear it to select a theme manually.
 `cboTheme` picker — selecting applies **live** (no restart). `listPalette` — color grid, shown
 only for "extendable" themes; click a row → `ColorDialog`. `btnThemeNew`/`btnThemeDelete` —
 create/delete a theme (delete disabled for base themes).
@@ -331,7 +332,7 @@ Try to integrate, Working Directory(+Browse), Options, Wait for exit, Variables 
 Authentication Type/Username/Password, Private Key File(+Browse), Passphrase.
 
 ### 4.4 About (`frmAbout`)
-The docked page shows the Optical Glass emblem, Community Edition version and build details.
+The docked page shows the Optical Glass emblem, Community Edition version, build ID, architecture, running .NET patch, detected PuTTY version, connection type count and portable status.
 **This Fork** groups **GitHub Page**, **Releases**, **Changelog** and the maintainer link for
 Geseidl IT Solutions. **The original mRemoteNG project** groups **Original Credits**,
 **Original Changelog**, **License** and copyright. The footer links to GitHub stars, the

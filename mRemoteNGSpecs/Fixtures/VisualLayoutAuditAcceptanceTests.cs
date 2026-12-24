@@ -159,6 +159,9 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         UiWait.Settle(MainWindow);
         Assert.That(MainWindow.BoundingRectangle.Size, Is.EqualTo(new Size(width, height)));
         Capture.Element(MainWindow).ToFile(Path.Combine(directory, $"{width}.png"));
+        var details = UiWait.FindRequired(about, cf => cf.ByAutomationId("lblVersion"), "Build details");
+        Assert.That(details.Name, Does.Contain($".NET {Environment.Version.ToString(3)}"));
+        Assert.That(details.Name, Does.Contain("20 types"));
         var logo = UiWait.FindRequired(about, cf => cf.ByAutomationId("pbLogo"), "Optical Glass emblem");
         Assert.That(logo.Name, Does.StartWith("mRemoteNG Community Edition"));
         Assert.That(about.BoundingRectangle.Contains(logo.BoundingRectangle), Is.True);

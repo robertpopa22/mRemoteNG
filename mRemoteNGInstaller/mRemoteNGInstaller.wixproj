@@ -1,4 +1,4 @@
-<Project Sdk="WixToolset.Sdk/7.0.0">
+<Project Sdk="WixToolset.Sdk/7.0.1">
   <PropertyGroup>
     <OutputType>Package</OutputType>
     <AcceptEula>wix7</AcceptEula>
@@ -19,13 +19,13 @@
   <PropertyGroup>
     <SolutionDir Condition="'$(SolutionDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</SolutionDir>
     <HarvestPath Condition="'$(HarvestPath)' == ''">$(SolutionDir)mRemoteNG\bin\x64\Release</HarvestPath>
-    <ProductVersion Condition="'$(ProductVersion)' == ''">1.82.0</ProductVersion>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.84.0</ProductVersion>
     <DefineConstants>HarvestPath=$(HarvestPath);ProductVersion=$(ProductVersion)</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="WixToolset.UI.wixext" Version="7.0.0" />
-    <PackageReference Include="WixToolset.Util.wixext" Version="7.0.0" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="7.0.1" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="7.0.1" />
   </ItemGroup>
 
   <ItemGroup>

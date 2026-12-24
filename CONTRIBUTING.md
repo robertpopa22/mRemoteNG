@@ -1,17 +1,17 @@
 # Contributing to mRemoteNG
 
-Thank you for your interest in contributing to mRemoteNG! This guide will help you get started.
+This guide covers the Windows Community Edition. See the [dependency inventory](docs/DEPENDENCIES.md) for package versions and audit commands.
 
 ## Getting Started
 
 ### Prerequisites
 
 - **Windows 10/11** (mRemoteNG is a Windows-only WinForms application)
-- **Visual Studio 2022 or later** with the following workloads:
+- **Visual Studio 2026 or its Build Tools** with the following workloads:
   - .NET desktop development
   - Desktop development with C++  (for COM reference support)
-- **.NET 10 SDK** (or later)
-- **Git**
+- **.NET 10 SDK** on the current .NET 10 servicing release
+- **Git for Windows** and **PowerShell 7**
 
 ### Building
 
@@ -20,7 +20,7 @@ Thank you for your interest in contributing to mRemoteNG! This guide will help y
 
 ```powershell
 # Clone the repository
-git clone https://github.com/mRemoteNG/mRemoteNG.git
+git clone https://github.com/robertpopa22/mRemoteNG.git
 cd mRemoteNG
 
 # Build using the build script (auto-detects VS installation)
@@ -90,7 +90,7 @@ Key directories:
 
 ## Reporting Issues
 
-- Use [GitHub Issues](https://github.com/mRemoteNG/mRemoteNG/issues) to report bugs
+- Use [GitHub Issues](https://github.com/robertpopa22/mRemoteNG/issues) to report bugs
 - Include your mRemoteNG version, OS version, and steps to reproduce
 - Attach the error log from `%AppData%\mRemoteNG\` if applicable
 

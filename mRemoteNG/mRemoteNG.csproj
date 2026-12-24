@@ -16,9 +16,9 @@
     <OverwriteReadOnlyOutputFiles>true</OverwriteReadOnlyOutputFiles>
     <ApplicationIcon>Icons\mRemoteNG.ico</ApplicationIcon>
     <Version>1.84.0</Version>
-    <Description>Multi-protocol remote connections manager</Description>
+    <Description>mRemoteNG Community Edition — tabbed remote connections for Windows</Description>
     <Copyright>$([System.DateTime]::Now.Year) mRemoteNG Dev Team, 2010-2013 Riley McArdle, 2007-2009 Felix Deimel</Copyright>
-    <PackageLicenseFile>COPYING.TXT</PackageLicenseFile>
+    <PackageLicenseFile>COPYING.txt</PackageLicenseFile>
     <PackageProjectUrl>https://github.com/robertpopa22/mRemoteNG</PackageProjectUrl>
     <Platforms>x86;x64;arm64</Platforms>
     <Configurations>Debug;Release;Debug Portable;Release Portable;Release Installer;Release Self-Contained;Deploy to github</Configurations>
@@ -30,7 +30,7 @@
          MarkupCompilePass2 temp assembly recompilation (~32s per build). -->
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <SignAssembly>False</SignAssembly>
-    <Title>Multi-Remote Next Generation Connection Manager</Title>
+    <Title>mRemoteNG Community Edition</Title>
     <Product>mRemoteNG Connection Manager</Product>
     <Company>mRemoteNG Open Source Project</Company>
     <Authors>mRemoteNG Dev Team</Authors>
@@ -633,7 +633,7 @@
     <None Update="VisualElements_70.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="..\COPYING.TXT">
+    <None Include="..\COPYING.txt">
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>
@@ -658,12 +658,6 @@
       <CustomToolNamespace>mRemoteNG.Resources.Language</CustomToolNamespace>
       <LastGenOutput>Language.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Update="chromiumembeddedframework.runtime.win-x64" Version="152.0.10" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(Platform)'=='arm64'">
-    <PackageReference Update="chromiumembeddedframework.runtime.win-arm64" Version="152.0.10" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />

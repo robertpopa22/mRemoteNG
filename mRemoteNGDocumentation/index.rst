@@ -1,6 +1,17 @@
-*************************************
-Welcome to mRemoteNG's documentation!
-*************************************
+***************************
+mRemoteNG Community Edition
+***************************
+
+Manage remote desktops, terminals and web consoles in tabs on Windows.
+Use :doc:`user_interface/quick_connect` for a single host or keep reusable
+connections in :doc:`folders_and_inheritance`.
+
+* `Download a stable build <https://github.com/robertpopa22/mRemoteNG/releases/latest>`_
+* `Read the Fork Features Guide <https://github.com/robertpopa22/mRemoteNG/blob/main/docs/USER-GUIDE.md>`_
+* `Check what changed <https://github.com/robertpopa22/mRemoteNG/blob/main/CHANGELOG.md>`_
+
+This manual follows the source tree. Optical Glass 2027 appears in development
+builds. Some screenshots illustrate older releases.
 
 .. toctree::
    :maxdepth: 2
@@ -32,6 +43,7 @@ Welcome to mRemoteNG's documentation!
    howtos/bulk_connections.rst
    howtos/vmrdp.rst
    howtos/credvault.rst
+   howtos/connection_frame_color.rst
    howtos/dynamic_host.rst
    howtos/cyberark-psm.rst
 
@@ -42,11 +54,11 @@ Welcome to mRemoteNG's documentation!
    variables_reference.rst
    external_tools_cheat_sheet.rst
    migrate.rst
-   Contribute <https://github.com/mRemoteNG/mRemoteNG/wiki>
+   Contribute <https://github.com/robertpopa22/mRemoteNG/blob/main/CONTRIBUTING.md>
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contact Us
+   :caption: Support and upstream community
    
    Chat <https://gitter.im/mRemoteNG/PublicChat>
    Reddit <https://reddit.com/r/mremoteng>

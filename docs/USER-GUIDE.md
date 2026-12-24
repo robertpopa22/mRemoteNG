@@ -5,8 +5,7 @@ The in-app help (**Help > mRemoteNG Help**, or `F1`) opens the
 mRemoteNG and documents **none** of the additions made in this fork. This guide fills that gap: it
 covers only what is different here, and assumes you already know how to use mRemoteNG itself.
 
-Applies to **v1.83.0** and the current `nightly`. Screenshots were taken from a build of this
-repository.
+Start with [stable v1.84.0](https://github.com/robertpopa22/mRemoteNG/releases/latest). Development features are marked below. Check the [changelog](../CHANGELOG.md) for the differences between builds.
 
 > **How this fork is maintained.** Fixes here are developed and verified by an automated pipeline —
 > automated builds, an automated test suite, and a UI battery driven against the built app. The
@@ -29,6 +28,7 @@ repository.
 8. [Tools](#8-tools) — [Connection Tester](#81-connection-tester) · [Keyboard Shortcuts](#82-keyboard-shortcuts) · [Generate Debug Bundle](#83-generate-debug-bundle)
 9. [Crash reports and issue reporting](#9-crash-reports-and-issue-reporting)
 10. [Updates — GitHub only](#10-updates--github-only)
+11. [Appearance and build details](#11-appearance-and-build-details)
 
 The **Help** menu is the entry point for most of this:
 
@@ -595,6 +595,17 @@ Administrators can disable all of this by policy, in which case the Updates page
 **Check for Updates...** menu item is disabled.
 
 ---
+
+## 11. Appearance and build details
+
+**In development.** New profiles follow the Windows app theme. **Optical Glass 2027 Light** and **Dark** switch toolbar and panel icons together. Existing manual choices are preserved.
+
+* Open **File → Options... → Theme**, clear **Match the Windows app theme**, select a theme and choose **Apply**. Re-enable the checkbox to follow Windows again.
+* Enable **View → Quick Connect Toolbar** to enter a host without saving it. When space runs out, Quick Connect moves below the six menus. Widening the window restores a shared row.
+* At large font sizes, connection names wrap. Scroll horizontally for long values in **Config**.
+* Open **Help → About...** to identify the build, architecture, .NET runtime and PuTTY version. Include those details when reporting a problem.
+
+[Light and Dark screenshots](../README.md#optical-glass-2027) · [Dependency inventory](DEPENDENCIES.md)
 
 ## Maintained by
 

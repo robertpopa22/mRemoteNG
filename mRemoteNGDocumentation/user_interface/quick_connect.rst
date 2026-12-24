@@ -8,10 +8,9 @@ Prerequisites
 =============
 - Knowledge of a DNS host name or IP address
 - Knowledge of an appropriate protocol to communicate with remote host
-- A predefined mRemoteNG connection
 
-Using QuickConnect
-==================
+Using Quick Connect
+===================
 
 .. tip::
 
@@ -19,18 +18,13 @@ Using QuickConnect
     To use a custom port, append it to the hostname as hostname:port.
     You can combine both formats as username@hostname:port.
 
-To use Quick Connect, ensure the Quick Connect toolbar is enabled by selecting View and then Quick Connect Toolbar.
-Next, input a DNS host name or IP address into the box labeled "Connect". This box will also save previous entries during your session.
+Enable :menuselection:`View --> Quick Connect Toolbar`. Enter a host, select a
+protocol from the dropdown and click the connect arrow. To use a saved entry,
+open the link button beside the protocol.
 
-.. figure:: /images/quick_connect_01.png
-
-.. figure:: /images/quick_connect_02.png
-
-Select the appropriate network protocol by clicking the arrow next to the Connect box.
-
-.. figure:: /images/quick_connect_03.png
-
-If you wish to use an existing connection, select the globe icon next to the protocol button and select the appropriate connection.
+If both bars share the top row, Quick Connect moves below the main menu when
+space runs out. Widening the window restores the shared row. A manual placement
+is remembered across restarts.
 
 Configuration
 =============

@@ -1,23 +1,14 @@
 # Security Policy
 
-## Supported Versions
+## Versions to report
 
-| Version | Supported |
-|---------|-----------|
-| 1.82.x | :white_check_mark: Latest stable release |
-| 1.81.x | :white_check_mark: Previous stable |
-| 1.76.x and earlier | :x: End of life |
+Use the [latest stable release](https://github.com/robertpopa22/mRemoteNG/releases/latest) (v1.84.0 as of 24 December 2026) or identify the exact nightly commit. Include the build ID, architecture and runtime from **Help → About...**. The [dependency inventory](docs/DEPENDENCIES.md) describes the source revision under review. Older binaries retain their original components.
 
 ## Reporting a Vulnerability
 
 **Please do NOT report security vulnerabilities through public GitHub issues.**
 
-Instead, use one of these channels:
-
-1. **GitHub Security Advisories (preferred):**
-   Go to [Security → Advisories → New draft advisory](https://github.com/robertpopa22/mRemoteNG/security/advisories/new) to report privately.
-
-2. **Email:** Create a private advisory on GitHub (no public email for security reports).
+Use [GitHub private vulnerability reporting](https://github.com/robertpopa22/mRemoteNG/security/advisories/new). Keep connection files, credentials and identifying server details private.
 
 ### What to include
 
@@ -43,21 +34,18 @@ Instead, use one of these channels:
 
 Release builds are **not** Authenticode-signed yet. SignPath Foundation declined this fork on 2026-03-05: after a second internal review they found that `robertpopa22/mRemoteNG` does not yet provide sufficient external reputation signals.
 The CI is prepared for signing and the route is being re-evaluated; until then, verify downloads
-against the `checksums-SHA256.txt` published with every release. Current status and history:
+against the digest for that asset or the stable release’s `checksums-SHA256.txt`. Current status and history:
 [`CODE_SIGNING_POLICY.md`](docs/CODE_SIGNING_POLICY.md).
 
 ## Security Measures
 
-- **DPAPI encryption** for stored credentials (Windows Data Protection API)
-- **No plaintext secrets** in configuration files
-- **CI security scanning** via CodeQL (weekly) and SonarCloud (per push)
-- **Dependency scanning** via GitHub Dependabot
-- **Code review** required for all pull requests
+- CodeQL and SonarCloud run in CI. Check the workflow for the revision you use.
+- [NuGet auditing](docs/DEPENDENCIES.md) covers direct and transitive packages. It does not assess separate client applications, Windows components or the deployed environment.
 
 ## Antivirus False Positives
 
 mRemoteNG uses legitimate Windows APIs (SendInput, DPAPI, COM Interop) that may trigger
-heuristic antivirus detections. These are **false positives**. See
+heuristic antivirus detections. Investigate each alert before running a flagged file. See
 [`docs/ANTIVIRUS_FALSE_POSITIVE.md`](docs/ANTIVIRUS_FALSE_POSITIVE.md) for details.
 
 ## Star the project

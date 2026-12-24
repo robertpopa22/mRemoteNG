@@ -205,17 +205,8 @@ Options for how mRemoteNG should check GitHub for the latest release.
 
 Theme
 =====
-This is not enabled by default but can be used inside mRemoteNG.
-To enable themes you have to first enable it in the checkbox at the bottom of the options.
-Then restart mRemoteNG in order for it to work.
-
-.. note::
-
-    Default theme is: vs2015light
-
-.. note::
-
-    To know more about themes and how to create your own See Here
+New profiles follow the Windows app theme. You can select a fixed theme or
+return to automatic switching. See :doc:`/themes` for details.
 
 Advanced
 ========

@@ -82,7 +82,7 @@ Pentru avertismente folosim un triunghi cu semn de exclamare, iar pentru erori u
 
 ## Pagina About
 
-[About](mRemoteNG/UI/Forms/FrmAbout.cs) folosește aceeași monogramă mR și aceeași funcție de desenare ca ecranul de pornire. Antetul păstrează proporțiile fibrelor și afișează versiunea curentă. Informațiile despre compilare și linkurile preiau culorile temei active.
+[About](mRemoteNG/UI/Forms/FrmAbout.cs) folosește aceeași monogramă mR și aceeași funcție de desenare ca ecranul de pornire. Antetul păstrează proporțiile fibrelor și afișează versiunea curentă. Informațiile despre compilare și linkurile preiau culorile temei active. Pagina citește versiunea .NET din proces, versiunea PuTTY din executabil și numărul tipurilor de conexiune din `ProtocolType`. Versiunea .NET poate diferi de cea din [inventarul pachetelor](docs/DEPENDENCIES.md) când aplicația folosește runtime-ul instalat în Windows.
 
 Secțiunile dedicate forkului și proiectului original se așază una sub alta când lățimea sau fontul o cer. Verifică în ambele teme accesul din tastatură la linkurile din partea de jos, inclusiv la 800 × 600 și 24 pt.
 

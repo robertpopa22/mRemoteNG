@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 using mRemoteNG.App.Info;
+using mRemoteNG.Connection.Protocol;
 using mRemoteNG.Themes;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
@@ -29,7 +30,7 @@ namespace mRemoteNG.UI.Forms
 
         // The live figures below are rewritten mechanically by scripts/sync-readme-metrics.py
         // (the same pass that keeps README.md honest) - do not hand-edit the numbers.
-        private const string LiveStats = "4,223 automated checks · analyzer checks enabled · 121 external reports closed";
+        private const string LiveStats = "4,232 automated checks · analyzer checks enabled · 121 external reports closed";
         private string[] _buildDetails = [];
 
         private void ApplyLanguage()
@@ -42,8 +43,8 @@ namespace mRemoteNG.UI.Forms
             string portable = Runtime.ShowsAsPortable ? $"  ·  {Language.PortableEdition}" : "";
             _buildDetails = [
                 $"Build {GeneralAppInfo.BuildId}  ·  {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}",
-                $".NET 10{puttyVersion}",
-                $"16 protocols{portable}"
+                $".NET {Environment.Version.ToString(3)}{puttyVersion}",
+                $"{Enum.GetValues<ProtocolType>().Length} types{portable}"
             ];
             lblStats.Text = LiveStats;
 
@@ -51,8 +52,8 @@ namespace mRemoteNG.UI.Forms
             llForkGitHub.Text = Language.ForkGitHubPage;
             llForkReleases.Text = Language.ForkReleases;
             llForkChangelog.Text = Language.ForkChangelog;
-            lblStory.Text = "An AI-assisted pipeline investigates reports, builds fixes and runs tests. " +
-                "People review changes that affect security.";
+            lblStory.Text = "Organize remote desktops, terminals and web consoles in tabs. " +
+                "Optical Glass 2027 follows the Windows app theme or your own choice.";
             lblMaintainedBy.Text = $"{Language.MaintainedBy} Geseidl IT Solutions";
             llMaintainerWebsite.Text = "geseidl.ro/en/servicii-it";
 

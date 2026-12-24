@@ -1,15 +1,9 @@
 ***********
 Main Window
 ***********
-After launching mRemoteNG for the first time you will be see
-the main interface window looking similar to what is being shown below.
-
-.. figure:: /images/mremoteng_main_ui.png
-
-   mRemoteNG 1.77 first launch
-
-In the next part we will start to explore the interface of mRemoteNG.
-
+New profiles follow the Windows app theme. The menu stays above Quick Connect
+when the two bars need separate rows. Select a saved host in **Connections**
+to see its settings in **Config**, or enter a host in :doc:`quick_connect`.
 
 Default Screen
 ==============
@@ -45,11 +39,4 @@ The mRemoteNG shortcuts will work when the interface is in focus but not so ofte
 
 Themes
 ------
-These can be chosen from the :menuselection:`Tools --> Options`.
-There are also possibilities to create your own themes inside the settings for themes.
-By default mRemoteNG has turned off the themes but they are easily
-enabled by choosing another theme rather then the default (vs2015light) one.
-
-.. warning::
-
-	In order for the theme to load, mRemoteNG needs to be restarted
+See :doc:`/themes` to choose a theme or follow Windows.

@@ -1,22 +1,12 @@
 <p align="center">
-  <img width="450" src="https://github.com/mRemoteNG/mRemoteNG/blob/mRemoteNGProjectFiles/Header_dark.png">
+  <img width="840" alt="mRemoteNG Community Edition — Optical Glass" src="mRemoteNG/Resources/Header_dark.png">
 </p>
 
 # mRemoteNG — Community Edition
 
-<blockquote>
+Keep remote desktops, terminals and web consoles in one tabbed Windows application. Open a host with **Quick Connect**, organize saved connections in folders and reuse settings across a group of machines.
 
-**This fork is alive.** We love mRemoteNG and we're committed to keeping it moving forward. This Community Edition ships regular releases with security patches, bug fixes, and long-requested features — backed by automated tests and builds for x64, x86, and ARM64. GitHub Actions was re-enabled on 16 November 2026 after a fork usage suspension. Nightlies published during the interruption were built and fully tested locally.
-
-Full transparency: this project uses automated development and verification, directed by a human maintainer. **We also run mRemoteNG daily on the latest build.** Each fix reply names the tests and UI checks actually performed, their limits, and the exact published build to try. Our lab and daily use cannot reproduce every network, server, locale or display setup; your retest establishes whether the reported symptom is resolved in yours.
-
-We keep partial failures open, review contributor patches, and switch to diagnostics after two fixes based on an unproven premise. After three failed rounds, automated attempts stop for human review or new evidence. Logs, screenshots and precise retest results help decide the next step. See the [response workflow](docs/ISSUE-RESPONSE-WORKFLOW.md) and [pinned explanation](https://github.com/robertpopa22/mRemoteNG/issues/167).
-
-If this fork is useful to you, please star it. Community tools we rely on set a public-star minimum: [Qodo's free open-source plan](https://docs.qodo.ai/open-source-program) needs at least 200 stars, and other tools we use ask for more. A star is what keeps those tools available.
-
-*— Robert & contributors (human + AI)*
-
-</blockquote>
+**[Download stable v1.84.0](https://github.com/robertpopa22/mRemoteNG/releases/latest)** · [Nightly builds](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly) · [User guide](docs/USER-GUIDE.md) · [What's changed](CHANGELOG.md) · [Report an issue](https://github.com/robertpopa22/mRemoteNG/issues)
 
 <p align="center">
   <a href="https://github.com/robertpopa22/mRemoteNG/releases/latest">
@@ -37,29 +27,8 @@ If this fork is useful to you, please star it. Community tools we rely on set a 
   <a href="https://github.com/robertpopa22/mRemoteNG/security/code-scanning">
     <img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/robertpopa22/mRemoteNG/codeql.yml?style=for-the-badge&label=CodeQL">
   </a>
-  <a href="https://www.qodo.ai/">
-    <img alt="Qodo trial ended, checked 2026-11-19" src="https://img.shields.io/badge/Qodo-paused-lightgrey?style=for-the-badge">
-  </a>
-  <a href="docs/FREE-VERIFICATION.md#semgrep-community-edition">
-    <img alt="Semgrep CE: 729 files fully parsed, two SQL findings reviewed" src="https://img.shields.io/badge/Semgrep%20CE-729%20parsed%20%2F%202%20reviewed-blue?style=for-the-badge&logo=semgrep">
-  </a>
-  <a href="docs/FREE-VERIFICATION.md#strykernet-mutation-pilot">
-    <img alt="Stryker.NET three-module pilot: 99.15 percent mutation score" src="https://img.shields.io/badge/Stryker.NET-pilot%2099.15%25-brightgreen?style=for-the-badge">
-  </a>
-  <a href="docs/FREE-VERIFICATION.md#coderabbit-oss">
-    <img alt="CodeRabbit GitHub review verified on PR 245" src="https://img.shields.io/badge/CodeRabbit-review%20verified-blue?style=for-the-badge&logo=coderabbit">
-  </a>
-  <a href="docs/FREE-VERIFICATION.md#greptile-oss">
-    <img alt="Greptile OSS accepted: 100 free credits per month" src="https://img.shields.io/badge/Greptile-OSS%20100%20credits%2Fmonth-blue?style=for-the-badge">
-  </a>
-  <a href="https://www.virustotal.com/gui/file/026b8a161db68b88e5fff3b734d7d5c7c34168384327e0bf3c53b11d26df5881">
-    <img alt="VirusTotal" src="https://img.shields.io/badge/VirusTotal-0%2F75%20clean-brightgreen?style=for-the-badge">
-  </a>
-  <a href="COPYING.TXT">
+  <a href="COPYING.txt">
     <img alt="License" src="https://img.shields.io/badge/license-GPL--2.0-green?style=for-the-badge">
-  </a>
-  <a href="https://github.com/robertpopa22/mRemoteNG/releases">
-    <img alt="Total Downloads" src="https://img.shields.io/badge/total%20downloads-831-green?style=for-the-badge">
   </a>
   <a href="https://github.com/robertpopa22/mRemoteNG/stargazers">
     <img alt="Stars" src="https://img.shields.io/github/stars/robertpopa22/mRemoteNG?style=for-the-badge&color=yellow">
@@ -68,17 +37,26 @@ If this fork is useful to you, please star it. Community tools we rely on set a 
 
 ---
 
+## Optical Glass 2027
+
+**Development preview.** New profiles follow the Windows app theme. The toolbar icons change with the palette, and existing manual choices stay in place. At 800 × 600 with 24 pt text, Quick Connect moves below the menu and long names wrap in the tree. Open **Help → About...** to check the build ID, architecture, .NET runtime and PuTTY version.
+
+| Light | Dark |
+| --- | --- |
+| [![Optical Glass Light with the theme editor open](docs/design/optical-glass-light.png)](docs/design/optical-glass-light.png) | [![Optical Glass Dark with the theme editor open](docs/design/optical-glass-dark.png)](docs/design/optical-glass-dark.png) |
+
+[Choose a theme](docs/USER-GUIDE.md#11-appearance-and-build-details) · [Design notes](design.md) · [Dependency audit](docs/DEPENDENCIES.md)
+
 ## Downloads
 
-Two live releases, always:
+The preview above describes the source tree. Check the release notes for the features included in each download.
 
 | Release | Version | Description |
 |---------|---------|-------------|
 | **[Stable](https://github.com/robertpopa22/mRemoteNG/releases/latest)** | v1.84.0 | Latest tagged release — all platforms. **Recommended.** |
 | **[Nightly](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)** | rolling | Published changes from `main`. Check the release's commit and assets: local FULL/MINI packages and CI packages have different packaging. |
-| **[Legacy](https://github.com/robertpopa22/mRemoteNG/releases/tag/v1.76.20)** | v1.76.20 | Last .NET Framework 4.x release. |
 
-**Code signing:** current builds are unsigned. We have applied to the [SignPath Foundation](https://signpath.org/) for free code signing of open-source projects; once approved, releases will be signed through SignPath Foundation. Status: [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md).
+**Windows packages are unsigned.** The stable release includes a SHA-256 checksum file. [Signing status](docs/CODE_SIGNING_POLICY.md) · [Download verification](docs/ANTIVIRUS_FALSE_POSITIVE.md)
 
 ### Download matrix — Stable v1.84.0
 
@@ -88,35 +66,39 @@ Two live releases, always:
 | Self-contained (~108-150 MB) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x64-selfcontained.zip) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x86-selfcontained.zip) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-arm64-selfcontained.zip) |
 | MSI installer (x64) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x64.msi) | — | — |
 
-Nightly packages live on the [nightly release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly). During the Actions interruption, self-contained x64 FULL/MINI packages were built and uploaded locally after the full test suite passed. Actions resumed on 16 November 2026; a successful validation run alone does not publish a new package or MSI. Check the release assets and commit before downloading.
-
-**Framework-dependent** requires [.NET Desktop Runtime 10.0](https://dotnet.microsoft.com/download/dotnet/10.0). **Self-contained** includes the .NET runtime — no prerequisites. **MSI** installs to Program Files with desktop & Start Menu shortcuts. The package is per-machine and needs administrator rights. An elevated install honors INSTALLFOLDER and writes the files into that folder.
+Use a **framework-dependent ZIP** with the current [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for your architecture. A **self-contained ZIP** includes its own runtime. The **x64 MSI** installs for all users and requires administrator rights. Some connection types need a separate client or a Windows feature.
 
 ### How releases work
 
-mRemoteNG ships entirely from GitHub Releases with a deliberately small, predictable model: **one rolling `nightly`** (everything on `main`, overwritten on each push) and **immutable `vX.Y.Z` stable tags** — the newest of which is exactly what the app's built-in *Check for updates* reports (`releases/latest`). We chose this over the old multi-channel, self-hosted update-feed setup because it is simpler and fully GitHub-native: no update server to run, no per-channel text files to keep in sync, and a single obvious source of truth for both users and the app. Fewer moving parts, less to break, easier to trust.
+The in-app update check opens the latest stable release. The [rolling nightly](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly) points to a specific published commit. On 23 December 2026 it offered an x64 ZIP and MSI from `4d23b6fbf`. Confirm the commit and assets on the release page before testing a fix.
 
-**FULL and MINI packages.** A nightly comes in two sizes. A **FULL** zip is the whole self-contained program (647 files, about 99 MB). A **MINI** zip carries only the files that changed since a named FULL, usually about 3 MB, plus a manifest that lists every file of the resulting program with its SHA-256. `scripts\Deploy-Portable.ps1 -Mini <zip> -TargetDirectory <folder>` applies it to a portable folder that holds that FULL: it checks every unchanged file against the manifest, assembles the new program beside the old one, swaps it in by rename, and keeps the previous program for rollback. If anything does not match, it changes nothing and says a FULL is needed. Builds are deterministic, so the same commit always produces the same bytes and a MINI only carries real changes. The app's own update check still only tells you a new version exists; it does not download or install packages yet, and the manifests are not signed yet.
+Where a portable **MINI** update is provided, it applies only to its named **FULL** baseline. [Deployment instructions](scripts/Deploy-Portable.ps1) describe the manifest checks and rollback copy.
 
 ---
 
 ## Features
 
-16 protocols supported: **RDP**, **VNC**, **SSH**, **Telnet**, **HTTP/HTTPS**, **rlogin**, **Raw Socket**, **PowerShell Remoting**, **AnyDesk**, **VMRC** (VMware), **MSRA** (Remote Assistance), **OpenSSH** (native Windows), **Winbox** (MikroTik), **WSL**, **Terminal**, **Serial** (COM port).
+The [connection factory](mRemoteNG/Connection/Protocol/ProtocolFactory.cs) handles **20 connection types**. The count includes client integrations and separately selectable protocol variants.
 
-**Security:** PBKDF2 600K iterations, HTTPS-only vaults, SSH key wipe, AnyDesk command injection prevention, LDAP sanitization, owner-only ACL on the PuTTY credential pipe, master-password re-authentication on password copy/reveal, 4 CodeQL alerts fixed.
+| Use | Connection types |
+| --- | --- |
+| Remote desktops and assistance | RDP, VNC, ARD, AnyDesk, VMRC, MSRA |
+| Terminals and command lines | SSH1 (legacy), SSH2, OpenSSH, Telnet, rlogin, Raw, Serial, PowerShell, WSL, Terminal |
+| Web consoles | HTTP, HTTPS |
+| Other clients | Winbox, External Tool |
 
-**Enterprise:** Self-contained builds (zero prerequisites), ADMX/ADML Group Policy templates, connection audit logging, JSON export, protocol/tag filtering.
-
-**Performance:** Startup optimized to **under 1 second** with 200 connections (down from 10-30s). WMI queries, plugin loading, and IE emulation deferred to background threads. XML deserialization uses O(1) dictionary lookups instead of O(n) attribute scans.
+**Connection management.** Use folder inheritance, Smart Groups, protocol and tag filters, SQL storage, JSON export and Group Policy templates. The [guide](docs/USER-GUIDE.md) covers RDP redirection, Entra ID, Vault and OpenBao integration and session recovery.
 
 **On the road:** each RDP session measures its own link (round trip, jitter, losses) to the endpoint it is connected to, every 15 seconds, and writes it to the log. An experimental **adaptive resolution** mode, off by default, renders the session smaller while the link is struggling and zooms it back over the panel, so text and windows keep their size on screen; it returns to full resolution after five calm minutes. A fixed-resolution session smaller than its panel is now zoomed to fill the panel instead of sitting in a grey frame. Details are in [Recent work](#recent-work).
 
-**Recent additions** (nightly, ported from upstream and adapted): *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257, closed](https://github.com/robertpopa22/mRemoteNG/issues/257)), *Firefox ESR docks into the panel* when `Try to integrate` is on ([#260, closed](https://github.com/robertpopa22/mRemoteNG/issues/260)).
+**More connection options.** *Clear Cached RDP Credentials* action (drop the stale `TERMSRV/<host>` entry that overrides your configured credentials), *Use Redirection Server Name* RDP property for load-balance redirects (GNOME Remote Desktop `--system`), Explorer-style slow-click rename in the connection tree (opt-in), RD Gateway access-token inheritance from parent folders, *Pin Smart Groups to top of connection tree* (opt-in, [#257, closed](https://github.com/robertpopa22/mRemoteNG/issues/257)), *Firefox ESR docks into the panel* when `Try to integrate` is on ([#260, closed](https://github.com/robertpopa22/mRemoteNG/issues/260)).
+
+<details>
+<summary>Verification history and user reports, November–December 2026</summary>
 
 **SQL Server logo — 19 December 2026.** jblion confirmed that the logo on File → Options... → SQL Server is no longer stretched. The change is in nightly 20261216, commit `1c5f73d5a` (contains `d19b101ab`). On an isolated Windows Server 2025 guest at 96 DPI the logo stayed 94×76, where the same page had shown it at 538×76. That guest is not the reporter's 4K / 200% display. [#261, closed](https://github.com/robertpopa22/mRemoteNG/issues/261)
 
-**Latest published verification — 9 December 2026.** Nightly x64 build `1.84.0.3823` (`adf6cbf84`) passed all five GitHub Actions workflows, with the Sonar Quality Gate green at **83.8% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts) and verified ZIP/MSI SHA-256 digests (`4,205/4,205` local tests and `2/2` French Config localization lab scenarios for [#258](https://github.com/robertpopa22/mRemoteNG/issues/258); [#257](https://github.com/robertpopa22/mRemoteNG/issues/257) closed as completed after seven days without regressions). Follow-up mobile-link refinements expand the local suite to **4,217/4,217** (`2/2` RDP auto-reconnect lab scenarios) and expand the Stryker.NET mutation pilot across `MainWindowPlacement`, `RdpAdaptiveResolution` and `RdpNetworkStats` to **99.15%** (`350/353` scored mutants eliminated). [Commit](https://github.com/robertpopa22/mRemoteNG/commit/adf6cbf84b6bfa80a33b46f85364d307a32dae3a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570828) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
+**Published verification — 9 December 2026.** Nightly x64 build `1.84.0.3823` (`adf6cbf84`) passed all five GitHub Actions workflows, with the Sonar Quality Gate green at **83.8% coverage on new code** against the **80%** threshold (**A/A/A**, zero open CodeQL alerts) and verified ZIP/MSI SHA-256 digests (`4,205/4,205` local tests and `2/2` French Config localization lab scenarios for [#258](https://github.com/robertpopa22/mRemoteNG/issues/258); [#257](https://github.com/robertpopa22/mRemoteNG/issues/257) closed as completed after seven days without regressions). Follow-up mobile-link refinements expand the local suite to **4,217/4,217** (`2/2` RDP auto-reconnect lab scenarios) and expand the Stryker.NET mutation pilot across `MainWindowPlacement`, `RdpAdaptiveResolution` and `RdpNetworkStats` to **99.15%** (`350/353` scored mutants eliminated). [Commit](https://github.com/robertpopa22/mRemoteNG/commit/adf6cbf84b6bfa80a33b46f85364d307a32dae3a) · [Nightly CI](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570836) · [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/48156570828) · [Release](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
 **Firefox external tool — 10 December 2026.** judaspriest confirmed on the published 9 December nightly, file version 1.84.0.3824 (`579ff83`), that Firefox ESR with `Try to integrate` opens inside the panel and creates its profile directory on first use. That build contains `5c0c1af03`. PR Validation, Nightly, CodeQL, SonarCloud and secret scanning succeeded on `579ff83`. The coverage figure in the paragraph above is for `adf6cbf84` / 1.84.0.3823, not for 3824. A second launch against an already open profile, and `Run Elevated` together with integration, were not part of that confirmation. [#260, closed](https://github.com/robertpopa22/mRemoteNG/issues/260)
 
@@ -155,6 +137,8 @@ The maintenance procedure now publishes in-scope fixes and replies directly afte
 
 **Quality — 19 November 2026.** Sonar passed the Quality Gate on `77a7e5f26` at **85.63% new-code coverage**, up from **78.5%**, against the existing **80%** threshold. The Pester suite exercises the MSI lab script's installer, upgrade detection, configuration fingerprints and startup diagnostics with synthetic data. It covers **145/170 lines** with **8/8 tests passing**. The local suite passed **4,178/4,178** and the nightly suite passed **4,156/4,156**. [Sonar](https://github.com/robertpopa22/mRemoteNG/actions/runs/44565287330) · [Nightly build](https://github.com/robertpopa22/mRemoteNG/actions/runs/44565287265) · [Published ZIP and MSI](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly)
 
+</details>
+
 For detailed usage, refer to the [Documentation](https://mremoteng.readthedocs.io/en/latest/) — that
 manual covers upstream mRemoteNG. For what this fork adds on top of it (WebAuthn/FIDO2 redirection,
 Entra ID authentication, Vault/OpenBao SSH one-time passwords, Connection Tester, Debug Bundle,
@@ -162,7 +146,7 @@ portable-mode settings, SQL storage, the GitHub-only update model and the crash-
 see the **[Fork Features Guide](docs/USER-GUIDE.md)** — also reachable in the app from
 **Help > Fork Features Guide**.
 
-### Antivirus — 0/75 on VirusTotal
+### Antivirus history for the March 2026 build
 
 mRemoteNG uses Windows APIs (SendInput, DPAPI, COM Interop for RDP) that can trigger antivirus heuristic false positives. We worked directly with AV vendors to resolve all detections:
 
@@ -172,13 +156,19 @@ mRemoteNG uses Windows APIs (SendInput, DPAPI, COM Interop for RDP) that can tri
 | 2026-03-05 | Xcitium confirmed fix | Comodo/Xcitium whitelisted mRemoteNG |
 | 2026-03-06 | **0/75 — clean** | BitDefender fixed `IL:Trojan.MSILZilla` → cascaded to 7 OEM vendors |
 
-Current scan: [VirusTotal](https://www.virustotal.com/gui/file/026b8a161db68b88e5fff3b734d7d5c7c34168384327e0bf3c53b11d26df5881) — **0 detections across 75 engines**.
+March 2026 sample only: [VirusTotal](https://www.virustotal.com/gui/file/026b8a161db68b88e5fff3b734d7d5c7c34168384327e0bf3c53b11d26df5881) — **0 detections across 75 engines**.
 
 If your antivirus flags mRemoteNG, please see [Antivirus False Positive Guide](docs/ANTIVIRUS_FALSE_POSITIVE.md).
 
 ---
 
 ## How We Build This — AI-Assisted Development
+
+A human maintainer directs automated development and verification. We also use the application daily. Automated checks and lab results are reported separately from confirmation by users on their own systems.
+
+<details>
+<summary>Development history, safeguards and issue triage</summary>
+
 
 This project uses an AI orchestrator (Python, ~6,900 LOC) coordinating multiple AI agents against a
 backlog of 800+ upstream issues. It did not start that way, and the road here was not smooth —
@@ -296,7 +286,7 @@ The complete research documentation is in [`scientific-paper/`](scientific-paper
 
 ---
 
-## What's Next
+## Development milestones and open questions
 
 *Figures below were re-verified against live sources on 2026-08-15. Where a number is historical
 (a snapshot from an earlier phase) it is dated as such.*
@@ -319,7 +309,7 @@ triaged and classified:
 - **wontfix** — classified as out-of-scope (upstream limitation, requires hardware, or not reproducible)
 - **duplicate** — merged with another issue tracking the same root cause
 
-**The fork's own inbox (checked 2026-12-16).** Since the fork started accepting reports directly,
+**The fork's own inbox (checked 2026-12-24).** Since the fork started accepting reports directly,
 **122 issues have been opened by external reporters and 121 are closed**; 1 issue is open,
 including investigations and fixes awaiting reporter confirmation. An older upstream tracker snapshot
 lists 873 issues followed and 841 open upstream.
@@ -328,7 +318,7 @@ This inbox is the part that matters day to day: it is where the pipeline meets r
 where its failures are visible. See [#167](https://github.com/robertpopa22/mRemoteNG/issues/167)
 for how reports are handled and what we ask of reporters.
 
-### 6.2. Code Quality — Five Levels Operational, Zero Warnings
+### 6.2. Code quality and warning history
 
 **5,247 analyzer warnings → 0** across 100+ files in a single session using parallel AI agents (Claude Opus + Sonnet; later passes added Codex and Gemini in parallel).
 
@@ -433,7 +423,7 @@ which is the most useful thing that can happen to a row in this table.*
 
 The Actions suspension was resolved on 16 November 2026. The analysis of `b685313c0` passed after eleven fixes, one evidence-backed executable-name false-positive disposition, and measured coverage improvements. Separately, the resumed [full-history secret scan](https://github.com/robertpopa22/mRemoteNG/actions/runs/43830437771) failed on 8 detections in 2016 history. Four are confirmed property assignments rather than literal secrets. The other four were reviewed on 17 November 2026: a Stripe publishable test key and an upstream maintainer's token on the old project website, and an upstream developer's 2016 test connections file. None of the reported paths exists in the current tracked tree, and removing them would mean rewriting history shared with upstream. Exactly these eight fingerprints are listed, each with its reason, in [`.gitleaksignore`](.gitleaksignore); any new detection still fails the scan.
 
-### 6.5. Gen 5 — Adversarial Verification and Bounded Autonomy (current)
+### 6.5. Gen 5 — Adversarial Verification and Bounded Autonomy
 
 Gen 5 is running, and it is not the "fully autonomous maintenance" that earlier drafts of this
 section aimed at. The target changed because the failure mode changed: throughput stopped being the
@@ -474,7 +464,7 @@ security hotspots reviewed as SAFE. **As of 2026-08-15 it is still open** — 76
 insertions. PR [#3188](https://github.com/mRemoteNG/mRemoteNG/pull/3188) (beta.5) has since been
 closed as its predecessor.
 
-Upstream currently has **841 open issues** (873 tracked by our orchestrator). This fork addressed
+The August 2026 snapshot recorded **841 open issues** upstream (873 tracked by our orchestrator). This fork addressed
 712 of the 853 triaged in the March snapshot. We understand a diff that size takes time to review
 responsibly — the upstream team built this project and their careful stewardship is what makes it
 worth contributing to. The correction is ours to make: **future upstream contributions go as
@@ -495,6 +485,8 @@ The model is not specific to mRemoteNG. Any project with hundreds of open issues
 *Note: This section has not yet undergone peer review. Projections and priorities are subject to revision.*
 
 ---
+
+</details>
 
 ## Release History
 
@@ -521,14 +513,14 @@ Full details: [CHANGELOG.md](CHANGELOG.md) | [All releases](https://github.com/r
 ## Build from Source
 
 ```powershell
-# Requires Visual Studio BuildTools (VS2026 or VS2022) with .NET SDK
-# Full build (~15s on 48-thread Threadripper):
+# Requires Visual Studio 2026 Build Tools, .NET 10 SDK and PowerShell 7
+# Full build
 pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1
 
-# Fast incremental (~9s, skips restore):
+# Incremental build without restore
 pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1 -NoRestore
 
-# Self-contained (embeds .NET runtime, ~108-116MB output):
+# Self-contained build with the .NET runtime
 pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1 -SelfContained
 ```
 
@@ -543,8 +535,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1 -SelfContained
 | 3 | **CodeQL** | Push to `main` + weekly — security scanning | [![CodeQL](https://img.shields.io/github/actions/workflow/status/robertpopa22/mRemoteNG/codeql.yml?label=CodeQL&style=flat-square)](https://github.com/robertpopa22/mRemoteNG/security/code-scanning) |
 | 4 | **.NET Analyzers** | `AnalysisLevel=latest-recommended` | Active |
 | 5 | **[Qodo Code Review](https://www.qodo.ai/)** | On-demand AI review | Trial ended, confirmed in the portal on 19 November |
-| 6 | **Semgrep CE** | Local authored C# security scan | Pinned 1.185.0, 729/729 files, 15 rules, zero parser errors or timeouts and 2 reviewed SQL findings |
-| 7 | **Stryker.NET** | Local mutation pilot on window-placement logic | Pinned 5.1.0; 100% (48/48 scored mutants), 17 tests; standard-library clamp, same source scope and exclusions; 5 ignored, 1 compile error |
+| 6 | **Semgrep CE** | Local authored C# checks | [Scope and previous results](docs/FREE-VERIFICATION.md#semgrep-community-edition) |
+| 7 | **Stryker.NET** | Three-module pilot | 5.2.0, 99.18% on 24 December 2026 (359 killed, 5 timeouts, 3 survivors) |
 | 8 | **CodeRabbit OSS** | Public-repository review | GitHub App installed only on this fork. [Review on PR #245](https://github.com/robertpopa22/mRemoteNG/pull/245#issuecomment-6913568679). CLI authentication is inactive. |
 | 9 | **Greptile OSS** | Public-repository review | Accepted for 100 free credits/month. [Review on PR #245](https://github.com/robertpopa22/mRemoteNG/pull/245#issuecomment-6944500903). |
 
@@ -552,21 +544,15 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1 -SelfContained
 are documented separately. Semgrep runs locally without an account or source
 upload; Stryker writes local HTML/JSON reports. These checks do not replace the
 full suite. The Sonar follow-up resolved the twelve bug/vulnerability findings;
-maintainability and historical secret-scan findings remain. The existing nightly
-pipeline published the verified product changes recorded above.
+maintainability and historical secret-scan findings remain. See [Actions](https://github.com/robertpopa22/mRemoteNG/actions) for the status of each published revision.
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
-
-The provider badges report review verification and entitlement. The local-tool badges
-report the Semgrep scan from 19 November and the Stryker pilot from 16 November.
-CodeRabbit's automatic trial is configured by the provider to revert to Free
-without charge. Qodo remains paused.
 
 Hosted reviews follow a [credit budget](docs/FREE-VERIFICATION.md#credit-budget-and-stop-conditions):
 live balance checks before and after use, a 20-credit Greptile reserve and no paid
 overages or automatic top-ups. Trial and OSS credits are not counted twice.
 
-**Analyzer warnings remain in the resumed November CI build**, including product code, connector/vendor code and test support. A successful build is not a zero-warning result. `TreatWarningsAsErrors` is enforced for selected compiler rules (CS0168, CS0219, CS0162, CS0164); legacy analyzer suppressions remain in `.editorconfig`.
+**Analyzer warnings remain**, including product code, connector/vendor code and test support. A successful build is not a zero-warning result. `TreatWarningsAsErrors` is enforced for selected compiler rules (CS0168, CS0219, CS0162, CS0164); legacy analyzer suppressions remain in `.editorconfig`.
 
 **Qodo Code Review** previously supplied complementary findings, including a SQL INSERT missing 6 columns and a URL scheme injection vulnerability (upstream [#3177](https://github.com/mRemoteNG/mRemoteNG/issues/3177)). Reviews remain paused. The portal still showed **Trial ended** on 19 November 2026. The fork had 79 stars at that check. Qodo requires at least 200 stars on the repository or another public repository in the same GitHub organization. [Qodo OSS eligibility](https://docs.qodo.ai/open-source-program)
 
@@ -585,7 +571,9 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,223 test executions**, 9 groups with sliding-window concurrency (max 2) + 2 isolated, 0 failures in the local run on 16 December 2026.
+**4,232 test executions**, 9 groups with up to two running in parallel and two isolated tests. All passed in the local x64 run on 24 December 2026.
+
+The same source built for x64, x86 and ARM64. In an isolated Windows x64 guest, all 14 selected UI scenarios passed. They covered startup, SQL Server options, both Optical Glass palettes, large text, Quick Connect and About. The small-window checks used an 800 × 600 application window at 24 pt. The x64 MSI passed installation, same-version upgrade, startup and uninstall in that guest.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 
@@ -593,15 +581,15 @@ The group filters partition the suite. Totals can differ by environment because 
 
 | Group | Namespace | Tests |
 |-------|-----------|-------|
-| 1 | Connection | 1,459 |
+| 1 | Connection | 1,493 |
 | 2 | Config.Xml | 160 |
-| 3 | Config.Other | 810 |
-| 4 | UI | 503 |
+| 3 | Config.Other | 805 |
+| 4 | UI | 527 |
 | 5 | Tools | 596 |
 | 6 | Security | 180 |
 | 7 | Tree + Container + Credential | 206 |
-| 8 | Remaining | 223 |
-| 9 | Integration | 44 |
+| 8 | Remaining | 236 |
+| 9 | Integration | 27 |
 | Isolated | FrmOptions (GDI handle leak) | 2 |
 
 The runner reads its filters and minimum test count from `test-config.json`.
@@ -616,7 +604,7 @@ cannot:
 
 | Level | What runs | What only it can catch |
 |-------|-----------|------------------------|
-| **Unit suite** — `run-tests-core.sh` | 7,667 test executions, ~6 min (2026-10-11) | Logic, serialization, parsing, crypto |
+| **Unit suite** — `run-tests-core.sh` | Grouped tests listed above | Logic, serialization, parsing, crypto |
 | **UI battery** — `run-ui-tests.ps1` | The built `.exe`, driven through UI Automation | Startup, focus, dialogs, persistence across restarts, packaging |
 | **Lab guest** — `lab-run.ps1` ([procedure](docs/LAB-GUEST.md)) | The same battery on a clean, isolated VM | Anything a warm machine already has: trusted certificates, cached host keys, answered prompts, installed runtimes — and anything that needs a real mouse, which an agent session's automation host does not have |
 
@@ -676,7 +664,7 @@ This fork is based on [mRemoteNG/mRemoteNG](https://github.com/mRemoteNG/mRemote
 
 ## License
 
-[GPL-2.0](COPYING.TXT)
+[GPL-2.0](COPYING.txt)
 
 ## Maintained by
 
@@ -702,13 +690,15 @@ Some of the community tools we use set a public-star minimum before they will wo
 
 ## Contributing
 
-Submit code via pull request. See the [Wiki](https://github.com/mRemoteNG/mRemoteNG/wiki) for development environment setup.
+Submit code via pull request. See the [contribution guide](CONTRIBUTING.md) for development environment setup.
 
 ---
 
 ## Recent work
 
-### Status (21 October 2026)
+**24 December 2026 · Development build.** The [dependency inventory](docs/DEPENDENCIES.md) covers 108 package and tool IDs. Updates include log4net 3.6.0, Microsoft.Data.SqlClient 8.0.0, MySql.Data 26.10.0, SSH.NET 2026.0.1 and the .NET 10.0.16 LTS package set. Optical Glass 2027, automatic icon switching and the revised About page are included in source. See [Testing](#testing) for current local results.
+
+### Historical snapshot (21 October 2026)
 
 | | |
 |---|---|
@@ -733,7 +723,7 @@ This section records the 21 October 2026 snapshot since the v1.84.0 tag (25 Sept
 
 **Reopening the previous session ([#172](https://github.com/robertpopa22/mRemoteNG/issues/172)).** In 1.84.0 a tab closed during the session came back on the next start unless the connections had been saved. The autosave stopped rewriting the connections file when nothing was edited, and the file's "connected" marks went stale; the startup path reopened them next to the tabs the saved layout restored. The layout, written on every exit, now decides; a marked connection is reopened only if the layout named it and did not open it. A lab scenario reproduced it before the change (two tabs after the restart, one expected) and passed after it. The reporter confirmed it on the 17 October nightly, the same day.
 
-**Dependencies.** `main` is on the .NET 10.0.12 line ([`b19c9d35f`](https://github.com/robertpopa22/mRemoteNG/commit/b19c9d35f)). Direct packages moved to their then-current stable releases, including NUnit 5, Reqnroll 3.3.4 (SpecFlow is gone), FlaUI 5, WiX 7, SqlClient 7.1.1, and MySql.Data 26.7.0. The unused `Renci.SshNet.Async` package was removed. Certificate checks, credential storage, and authentication behavior were not changed. The runner recorded 7,414 passing executions with overlapping filters. The [October runner correction](https://github.com/robertpopa22/mRemoteNG/commit/c85b41a3234e40ac124351d59ffd4820c6cf400f) eliminated repeat executions and measured 4,039 cases across disjoint groups at that revision.
+**Dependencies in October 2026.** The project then used the .NET 10.0.12 line ([`b19c9d35f`](https://github.com/robertpopa22/mRemoteNG/commit/b19c9d35f)). Direct packages moved to their then-current stable releases, including NUnit 5, Reqnroll 3.3.4 (SpecFlow is gone), FlaUI 5, WiX 7, SqlClient 7.1.1, and MySql.Data 26.7.0. The unused `Renci.SshNet.Async` package was removed. Certificate checks, credential storage, and authentication behavior were not changed. The runner recorded 7,414 passing executions with overlapping filters. The [October runner correction](https://github.com/robertpopa22/mRemoteNG/commit/c85b41a3234e40ac124351d59ffd4820c6cf400f) eliminated repeat executions and measured 4,039 cases across disjoint groups at that revision.
 
 **RDP retention ([#182](https://github.com/robertpopa22/mRemoteNG/issues/182)).** The issue is closed as not reproduced at the reported size. That close is not a finding that the retained memory is gone. A log from nightly 20261001 or later, with the per-close lines and no session names, reopens it. Two public measurements on nightly 20260929 do not match each other. On Windows 10 21H2 the later closes kept about 96 MB of private memory each, and the first close left about 171 MB. On Windows 11 25H2 the later closes kept about 4 MB each. Both pastes show a completed dispose. The sentence "An internal error has occurred." is what the client returns for disconnect code 2 with extended code 12 (a remote logoff). It does not, by itself, mean dispose failed.
 

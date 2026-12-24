@@ -114,7 +114,13 @@ Requires the .NET 10 SDK and PowerShell. No hosted account or dashboard is used:
 pwsh -NoProfile -File ./scripts/run-mutation-tests.ps1 -OutputDirectory "$env:TEMP/mRemoteNG-mutation"
 ```
 
-The local tool manifest pins Stryker.NET 5.1.0. The pilot under `tests/mutation`
+The local tool manifest pins Stryker.NET 5.2.0. On 24 December 2026 the
+three-module pilot scored **99.18%**. Of 425 generated mutants, 359 were killed,
+5 timed out and 3 survived. The denominator excludes 36 ignored mutants and
+22 compile errors. No mutants were uncovered. Earlier results below use a
+different tool version and generated set.
+
+The pilot under `tests/mutation`
 links the real `MainWindowPlacement.cs`, `RdpAdaptiveResolution.cs` and
 `RdpNetworkStats.cs` source files and their NUnit tests rather than copying
 product behavior. The separate projects avoid COM build constraints and the
@@ -133,7 +139,7 @@ The three survivors changed comparisons in `Clamp` at equality; each branch retu
 the same bound at that point. The next follow-up replaced that handwritten clamp
 with `Math.Clamp(value, min, Math.Max(min, max))`, preserving the oversized-window
 behavior, and added an exact-fit boundary case (17 cases total).
-The pilot now scores **100.00%: 48 of 48 scored mutants killed**, with 54 generated,
+The original placement pilot scored **100.00%: 48 of 48 scored mutants killed**, with 54 generated,
 5 ignored by the existing default block filter and 1 compile error. No survivors,
 uncovered mutants or timeouts remain. Fewer mutants are generated because the
 handwritten branches no longer exist; this is not a like-for-like 65-mutant run.

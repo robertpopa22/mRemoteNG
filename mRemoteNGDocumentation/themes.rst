@@ -1,13 +1,17 @@
-##############
+######
 Themes
-##############
+######
 
-.. figure:: /images/themes/themes.png
+New profiles use **Optical Glass 2027 Light** or **Optical Glass 2027 Dark**.
+The app follows the Windows app theme and switches the toolbar and panel icons
+with it. Existing manual selections are preserved.
 
-These can be chosen from the :menuselection:`File --> Options`.
-There are also possibilities to create your own themes inside the settings for themes.
-By default mRemoteNG has turned off the themes but they are easily
-enabled by choosing another theme rather then the default (vs2015light) one.
+Open :menuselection:`File --> Options... --> Theme`. Clear **Match the Windows
+app theme**, choose a theme and select **Apply**. Re-enable the checkbox to
+follow Windows again. Windows High Contrast takes precedence.
+
+Additional themes
+=================
 
 .. toctree::
    :maxdepth: 1
@@ -25,7 +29,3 @@ enabled by choosing another theme rather then the default (vs2015light) one.
    themes/vs2015darkNG.rst
    themes/vs2015Light.rst
    themes/vs2015lightNG.rst
-
-.. warning::
-
-	In order for the theme to load, mRemoteNG needs to be restarted

@@ -34,11 +34,11 @@ Qodo's free open-source plan requires at least 200 stars on this repository (or 
 2.
 3.
 
-**Version and build** (copy Help → About; include portable or installed, x86/x64/ARM64):
+**Version and build** (include the build ID, .NET runtime and architecture from Help → About, plus portable or installed):
 
 **Environment** (OS version; RDP/SSH/VNC target if relevant; anything unusual — locale, multi-monitor, VM):
 
-**For visual/layout problems** (theme, affected monitor's scaling percentage, local or remote desktop):
+**For visual/layout problems** (theme, Windows theme sync, font size, window size, display scaling and local or remote desktop):
 
 **Log excerpt** (`%LOCALAPPDATA%\mRemoteNG Connection Manager\mRemoteNG Connection Manager.log` when installed; for portable, `mRemoteNG Connection Manager.log` beside `mRemoteNG.exe`, or the same `%LOCALAPPDATA%` path when that folder is read-only — the last ~30 lines around the problem. A startup failure shown in a Windows/.NET dialog before the app starts leaves no line in it):
 

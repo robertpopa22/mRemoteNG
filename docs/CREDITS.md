@@ -1,6 +1,10 @@
 # Contributors
 
-## Current mRemoteNG dev team
+## Community Edition
+
+[Robert Popa](https://github.com/robertpopa22) and [contributors](https://github.com/robertpopa22/mRemoteNG/graphs/contributors) maintain this fork. See the [project overview](../README.md#maintained-by).
+
+## Original mRemoteNG project
 [Dimitrij Gorodeckij](https://github.com/Kvarkas)
 
 ## Past Contributors
