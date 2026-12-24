@@ -2,6 +2,7 @@ name: SonarCloud Analysis
 
 on:
   push:
+    paths-ignore: ['**/*.md']
     branches: [main]
   workflow_dispatch:
 
@@ -23,9 +24,17 @@ jobs:
           fetch-depth: 0
 
       - name: Setup dotnet
-        uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
+
+      - name: Reuse the nightly NuGet cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', '**/NuGet.config') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-nuget-v3-
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
@@ -38,7 +47,7 @@ jobs:
           dotnet tool install --global dotnet-sonarscanner
 
       - name: Install Java (required by SonarScanner)
-        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'microsoft'
           java-version: '21'

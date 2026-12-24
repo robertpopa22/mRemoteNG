@@ -6,6 +6,7 @@ on:
       - v1.78.2-dev
       - main
   push:
+    paths-ignore: ['**/*.md']
     branches:
       - v1.78.2-dev
       - main
@@ -39,9 +40,17 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
 
       - name: Setup dotnet
-        uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
+
+      - name: Reuse the nightly NuGet cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', '**/NuGet.config') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-nuget-v3-
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
@@ -53,45 +62,20 @@ jobs:
         run: |
           msbuild "$env:GITHUB_WORKSPACE\mRemoteNG.sln" /restore /m /verbosity:minimal -p:Configuration=Release -p:Platform=${{ matrix.platform }}
 
+      # Release|x86 and Release|x64 build both test projects in the solution.
+      - name: Check test and spec outputs
+        if: matrix.platform != 'ARM64'
+        shell: pwsh
+        run: |
+          foreach ($project in 'mRemoteNGTests', 'mRemoteNGSpecs') {
+            if (!(Test-Path "$project/bin/${{ matrix.platform }}/Release/$project.dll" -PathType Leaf)) {
+              throw "Solution did not build $project"
+            }
+          }
+
       - name: Smoke test (app starts)
-        if: matrix.platform != 'x86'
         shell: pwsh
         run: |
           $output = & ".\mRemoteNG\bin\${{ matrix.platform }}\Release\mRemoteNG.exe" --version 2>&1
           if ($LASTEXITCODE -ne 0) { throw "Smoke test failed: exit code $LASTEXITCODE" }
           Write-Host "Smoke test passed: $output"
-
-  build-tests:
-    name: Build tests and specs (${{ matrix.platform }})
-    permissions:
-      contents: read
-    runs-on: windows-2025-vs2026
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: x86
-          - platform: x64
-    steps:
-      - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-
-      - name: Setup dotnet
-        uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
-        with:
-          vs-version: "[18.0,19.0)"
-
-      - name: Build mRemoteNGTests
-        shell: pwsh
-        run: |
-          msbuild "$env:GITHUB_WORKSPACE\mRemoteNGTests\mRemoteNGTests.csproj" /restore /m /verbosity:minimal -p:Configuration=Release -p:Platform=${{ matrix.platform }}
-
-      - name: Build mRemoteNGSpecs
-        shell: pwsh
-        run: |
-          msbuild "$env:GITHUB_WORKSPACE\mRemoteNGSpecs\mRemoteNGSpecs.csproj" /restore /m /verbosity:minimal -p:Configuration=Release -p:Platform=${{ matrix.platform }}

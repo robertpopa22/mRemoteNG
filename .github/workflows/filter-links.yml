@@ -13,10 +13,11 @@ on:
 
 jobs:
   filter:
+    if: contains(github.event.comment.body || github.event.issue.body, 'github.com/')
     runs-on: ubuntu-latest
     steps:
       - name: Sanitize links
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             // Allow: own repo, upstream repo, and every user-attachments upload. Images are

@@ -5,6 +5,17 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    groups:
+      nuget-compatible:
+        update-types: [minor, patch]
+    ignore:
+      # Align these libraries with the application runtime. Revisit during the .NET 11 migration.
+      - dependency-name: "Microsoft.Extensions.Configuration.UserSecrets"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.DependencyModel"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Data.Odbc"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
@@ -21,6 +32,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      actions-compatible:
+        update-types: [minor, patch]
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
