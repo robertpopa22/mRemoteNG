@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "total_expected": 4129,
+    "total_expected": 4240,
     "min_total_threshold": 3150,
-    "last_updated": "2026-11-16",
+    "last_updated": "2026-12-24",
     "stats": {
       "unique_methods": 1555,
       "static_test_cases": 1743,
@@ -15,7 +15,7 @@
       {
         "name": "Connection",
         "filter": "FullyQualifiedName~mRemoteNGTests.Connection",
-        "expected": 1452
+        "expected": 1498
       },
       {
         "name": "Config.Xml",
@@ -30,12 +30,12 @@
       {
         "name": "UI",
         "filter": "FullyQualifiedName~mRemoteNGTests.UI&Name!=FormBehavior&Name!=AllPagesExistWithIconsAndLoadCorrectSettings",
-        "expected": 478
+        "expected": 527
       },
       {
         "name": "Tools",
         "filter": "FullyQualifiedName~mRemoteNGTests.Tools",
-        "expected": 582
+        "expected": 596
       },
       {
         "name": "Security",
@@ -45,17 +45,17 @@
       {
         "name": "Tree+Container+Cred",
         "filter": "FullyQualifiedName~mRemoteNGTests.Tree|FullyQualifiedName~mRemoteNGTests.Container|FullyQualifiedName~mRemoteNGTests.Credential",
-        "expected": 205
+        "expected": 206
       },
       {
         "name": "Remaining",
         "filter": "FullyQualifiedName!~mRemoteNGTests.Connection&FullyQualifiedName!~mRemoteNGTests.Config&FullyQualifiedName!~mRemoteNGTests.UI&FullyQualifiedName!~mRemoteNGTests.Tools&FullyQualifiedName!~mRemoteNGTests.Security&FullyQualifiedName!~mRemoteNGTests.Tree&FullyQualifiedName!~mRemoteNGTests.Container&FullyQualifiedName!~mRemoteNGTests.Credential&FullyQualifiedName!~mRemoteNGTests.IntegrationTests&Name!=FormBehavior&Name!=AllPagesExistWithIconsAndLoadCorrectSettings",
-        "expected": 215
+        "expected": 238
       },
       {
         "name": "Integration",
         "filter": "FullyQualifiedName~mRemoteNGTests.IntegrationTests",
-        "expected": 49
+        "expected": 27
       }
     ],
     "isolated": [

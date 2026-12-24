@@ -46,11 +46,8 @@ namespace mRemoteNG.Config.Settings
                 Properties.App.Default.ResetToolbars = false;
 
                 SaveExternalAppsToolbarLocation(externalToolsToolStrip);
-                // Persist the user's placement, even when the narrow window temporarily split the row.
-                var shared = frmMain.SharedToolbarPositions;
-                SaveQuickConnectToolbarLocation(quickConnectToolStrip, shared?.QuickConnect ?? quickConnectToolStrip.Location);
+                SaveMenuAndQuickConnectLocations(quickConnectToolStrip, mainMenu, frmMain.SharedToolbarPositions);
                 SaveMultiSshToolbarLocation(multiSshToolStrip);
-                SaveMainMenuToolbarLocation(mainMenu, shared?.Menu ?? mainMenu.Location);
 
                 Properties.App.Default.Save();
                 Properties.AppUI.Default.Save();
@@ -93,6 +90,14 @@ namespace mRemoteNG.Config.Settings
             {
                 Properties.Settings.Default.ExtAppsTBParentDock = externalToolsToolStrip.Parent.Dock.ToString();
             }
+        }
+
+        // Persist the user's placement, even when the narrow window temporarily split the row.
+        internal static void SaveMenuAndQuickConnectLocations(Control quickConnect, MenuStrip menu,
+            (Point Menu, Point QuickConnect)? shared)
+        {
+            SaveQuickConnectToolbarLocation(quickConnect, shared?.QuickConnect ?? quickConnect.Location);
+            SaveMainMenuToolbarLocation(menu, shared?.Menu ?? menu.Location);
         }
 
         private static void SaveQuickConnectToolbarLocation(Control quickConnectToolStrip, Point location)

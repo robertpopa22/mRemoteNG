@@ -23,6 +23,18 @@ namespace mRemoteNG.App
     [SupportedOSPlatform("windows")]
     public static class Export
     {
+        internal static ConnectionInfo? ResolveTarget(ConnectionTreeModel tree, FrmExport.ExportScope scope,
+            ContainerInfo? folder, ConnectionInfo? connection)
+        {
+            ConnectionInfo? selection = scope switch
+            {
+                FrmExport.ExportScope.SelectedFolder => folder,
+                FrmExport.ExportScope.SelectedConnection => connection,
+                _ => null
+            };
+            return selection ?? tree.GetRootConnectionNode();
+        }
+
         public static void ExportToFile(ConnectionInfo selectedNode, ConnectionTreeModel connectionTreeModel)
         {
             try
@@ -43,13 +55,8 @@ namespace mRemoteNG.App
                     if (exportForm.ShowDialog(FrmMain.Default) != DialogResult.OK)
                         return;
 
-                    ConnectionInfo? defaultTarget = connectionTreeModel.GetRootConnectionNode();
-                    ConnectionInfo? exportTarget = exportForm.Scope switch
-                    {
-                        FrmExport.ExportScope.SelectedFolder => exportForm.SelectedFolder ?? defaultTarget,
-                        FrmExport.ExportScope.SelectedConnection => exportForm.SelectedConnection ?? defaultTarget,
-                        _ => defaultTarget
-                    };
+                    ConnectionInfo? exportTarget = ResolveTarget(connectionTreeModel, exportForm.Scope,
+                        exportForm.SelectedFolder, exportForm.SelectedConnection);
                     if (exportTarget == null)
                     {
                         Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, "Export skipped: connection tree has no connection root node.");

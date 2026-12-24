@@ -204,9 +204,11 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
         {
             var display = new LocalizedAttributes.LocalizedDisplayNameAttribute(nameof(Language.TabColor));
             var inheritDisplay = new LocalizedAttributes.LocalizedDisplayNameInheritAttribute(nameof(Language.TabColor));
+            var inheritDescription = new LocalizedAttributes.LocalizedDescriptionInheritAttribute(nameof(Language.TabColor));
             var desc = new LocalizedAttributes.LocalizedDescriptionAttribute(nameof(Language.PropertyDescriptionTabColor));
 
             Assert.That(display.DisplayName, Is.EqualTo("Couleur de l'onglet"));
+            Assert.That(inheritDescription.Description, Does.Contain("Couleur de l'onglet"));
             Assert.That(inheritDisplay.DisplayName, Is.EqualTo("Hériter Couleur de l'onglet"));
             Assert.That(desc.Description, Does.StartWith("Définit la couleur de l'onglet"));
 
@@ -215,6 +217,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
             Thread.CurrentThread.CurrentUICulture = english;
 
             Assert.That(display.DisplayName, Is.EqualTo("Tab Color"));
+            Assert.That(inheritDescription.Description, Does.Contain("Tab Color"));
             Assert.That(inheritDisplay.DisplayName, Is.EqualTo("Inherit Tab Color"));
             Assert.That(desc.Description, Does.StartWith("Sets the color of the connection tab"));
 
@@ -223,6 +226,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
             Thread.CurrentThread.CurrentUICulture = french;
 
             Assert.That(display.DisplayName, Is.EqualTo("Couleur de l'onglet"));
+            Assert.That(inheritDescription.Description, Does.Contain("Couleur de l'onglet"));
             Assert.That(inheritDisplay.DisplayName, Is.EqualTo("Hériter Couleur de l'onglet"));
         }
 

@@ -30,7 +30,7 @@ namespace mRemoteNG.UI.Forms
 
         // The live figures below are rewritten mechanically by scripts/sync-readme-metrics.py
         // (the same pass that keeps README.md honest) - do not hand-edit the numbers.
-        private const string LiveStats = "4,233 automated checks · analyzer checks enabled · 121 external reports closed";
+        private const string LiveStats = "4,240 automated checks · analyzer checks enabled · 121 external reports closed";
         private string[] _buildDetails = [];
 
         private void ApplyLanguage()
