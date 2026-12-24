@@ -666,7 +666,7 @@ namespace BrightIdeasSoftware
                                              + "itemCount={4} virtualListSize={5} filtering={6} thread={7}",
                                              this.GetType().Name, this.Name, index, lastItemIndex,
                                              this.GetItemCount(), this.VirtualListSize, this.UseFiltering,
-                                             System.Threading.Thread.CurrentThread.ManagedThreadId));
+                                             Environment.CurrentManagedThreadId));
                     } catch (Exception ex) {
                         _ = ex; // Diagnostics must never be the reason Expand throws.
                     }

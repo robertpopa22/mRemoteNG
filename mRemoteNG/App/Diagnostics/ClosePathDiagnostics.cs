@@ -30,8 +30,9 @@ namespace mRemoteNG.App.Diagnostics
                     string.Create(CultureInfo.InvariantCulture, $"[#182-diag] t{Environment.CurrentManagedThreadId} {message}"),
                     true);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(ClosePathDiagnostics));
                 // Instrumentation must never change what it is measuring.
             }
         }

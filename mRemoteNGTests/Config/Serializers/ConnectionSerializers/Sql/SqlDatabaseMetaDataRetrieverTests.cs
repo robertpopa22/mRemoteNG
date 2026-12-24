@@ -102,14 +102,11 @@ namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Sql
             _mockConnector.DbCommand(Arg.Do<string>(commandTexts.Add)).Returns(_mockCommand);
             _mockParameterCollection.Add(Arg.Do<object>(p => parameters.Add((DbParameter)p)));
 
-            try
-            {
-                _retriever.GetDatabaseMetaData(_mockConnector);
-            }
-            catch (Exception)
-            {
-                // Everything past the probe runs against substitutes and is not under test here.
-            }
+            // Stop after the two table probes, before the schema can be initialized.
+            _mockCommand.ExecuteScalar().Returns(0, 1);
+            _mockCommand.ExecuteNonQuery().Returns<int>(_ => throw new InvalidOperationException("Table absent"));
+            var error = Assert.Throws<InvalidOperationException>(() => _retriever.GetDatabaseMetaData(_mockConnector));
+            Assert.That(error!.Message, Does.Contain("tblCons exists but tblRoot is missing"));
 
             string probe = commandTexts.Find(t => t.Contains("information_schema.tables", StringComparison.OrdinalIgnoreCase));
             Assert.That(probe, Is.Not.Null, "no table-existence probe was issued");

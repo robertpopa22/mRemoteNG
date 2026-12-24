@@ -904,8 +904,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
             await SetCredentialsAsync(asyncCredentials);
             OpenTimer?.Mark("credentials");
-            if (InterfaceControl.IsDisposed || Control!.IsDisposed)
-                throw new ObjectDisposedException(nameof(InterfaceControl));
+            ObjectDisposedException.ThrowIf(InterfaceControl.IsDisposed || Control!.IsDisposed, InterfaceControl);
             SetResolution();
             SetMultimon();
             _rdpClient.FullScreenTitle = connectionInfo.Name;
@@ -964,8 +963,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
             SetLoadBalanceInfo();
             await SetRdGatewayAsync(asyncCredentials);
             OpenTimer?.Mark("gateway");
-            if (InterfaceControl.IsDisposed || Control!.IsDisposed)
-                throw new ObjectDisposedException(nameof(InterfaceControl));
+            ObjectDisposedException.ThrowIf(InterfaceControl.IsDisposed || Control!.IsDisposed, InterfaceControl);
             ViewOnly = Force.HasFlag(ConnectionInfo.Force.ViewOnly);
 
             _rdpClient.ColorDepth = (int)connectionInfo.Colors;
@@ -2168,8 +2166,9 @@ namespace mRemoteNG.Connection.Protocol.RDP
                         $"[#212-diag] rdp_session={_diagnosticRdpSession} {step} gate_would_stop={_arcGate.WouldStop(now, utcNow)} stopped={_arcGate.StoppedAfterResume} in_flight={_phaseClock.AutoReconnectInProgress} {_arcGate.Describe(now, utcNow)}"),
                     true);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(RdpProtocol));
                 // Instrumentation must never change what it is measuring.
             }
         }

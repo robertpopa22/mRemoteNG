@@ -165,7 +165,7 @@ namespace mRemoteNGSpecs.Fixtures
             return loggedOff;
         }
 
-        private void RequireTarget()
+        private static void RequireTarget()
         {
             Assert.That(LabTargets.IsReachable(LabTargets.WindowsTargetHost, LabTargets.Rdp), Is.True,
                 "lab Windows target did not answer");
@@ -216,6 +216,7 @@ namespace mRemoteNGSpecs.Fixtures
             UiWait.Until(() => TabCount() == 0, "session close", TimeSpan.FromSeconds(45));
         }
 
+        [StructLayout(LayoutKind.Auto)]
         private readonly record struct Sample(long PrivateBytes, int Handles, uint Gdi, uint User, int Threads);
 
         private Sample ReadSample()

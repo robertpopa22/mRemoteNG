@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Text;
 
 namespace mRemoteNGSpecs.Support
 {
@@ -19,8 +18,6 @@ namespace mRemoteNGSpecs.Support
     [SupportedOSPlatform("windows")]
     public static class Win32Windows
     {
-        private const int BufferLength = 512;
-
         public static List<(string ClassName, string Title)> TopLevelWindowsOf(int processId) =>
             [.. WindowsOf(processId).Select(w => (w.ClassName, w.Title))];
 
@@ -40,13 +37,7 @@ namespace mRemoteNGSpecs.Support
                 if (owner != (uint)processId)
                     return true;
 
-                StringBuilder className = new(BufferLength);
-                _ = GetClassName(handle, className, className.Capacity);
-
-                StringBuilder title = new(BufferLength);
-                _ = GetWindowText(handle, title, title.Capacity);
-
-                windows.Add((handle, className.ToString(), title.ToString()));
+                windows.Add((handle, Win32Dialogs.ClassOf(handle), Win32Dialogs.TextOf(handle)));
                 return true;
             }, IntPtr.Zero);
 
@@ -60,11 +51,5 @@ namespace mRemoteNGSpecs.Support
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern int GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
-
-        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-        private static extern int GetClassName(IntPtr hWnd, StringBuilder className, int maxCount);
-
-        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-        private static extern int GetWindowText(IntPtr hWnd, StringBuilder title, int maxCount);
     }
 }

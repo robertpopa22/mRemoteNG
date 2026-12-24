@@ -14,6 +14,8 @@ namespace mRemoteNGTests.App.CrashReporting
     /// <summary>The HTTP layer, answered by a scripted handler instead of GitHub.</summary>
     public class GitHubCrashReportGatewayTests
     {
+        private static readonly string[] IssueLabels = ["bug", "crash-report"];
+
         private const string IssuesUrl = "https://api.github.com/repos/owner/repo/issues";
 
         [Test]
@@ -54,7 +56,7 @@ namespace mRemoteNGTests.App.CrashReporting
             });
             using GitHubCrashReportGateway gateway = new("owner", "repo", "secret", "mRemoteNG/1.0", handler);
 
-            CrashReportIssue issue = await gateway.CreateIssueAsync("[Crash] New", "body text", new[] { "bug", "crash-report" }, CancellationToken.None);
+            CrashReportIssue issue = await gateway.CreateIssueAsync("[Crash] New", "body text", IssueLabels, CancellationToken.None);
 
             using JsonDocument sent = JsonDocument.Parse(sentJson!);
             Assert.Multiple(() =>

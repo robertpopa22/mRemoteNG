@@ -41,6 +41,7 @@ public sealed class SuiteUiExceptionMode
     public void PrepareTheUiThreads()
     {
         // In this order: the mode can only be set while no window exists, and the main window is one.
+        SuiteDpiMode.UsePerMonitorDpi();
         ThrowFromWindowProcedures();
         SuiteMainWindow.Start();
     }

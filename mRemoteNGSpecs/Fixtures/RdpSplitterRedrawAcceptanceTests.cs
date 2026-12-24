@@ -43,7 +43,7 @@ namespace mRemoteNGSpecs.Fixtures
             seeder.Add(ConnectionName, LabTargets.WindowsTargetHost, ProtocolType.RDP, LabTargets.Rdp,
                        LabTargets.WindowsUser, LabTargets.WindowsPassword, LabTargets.WindowsTargetName);
             Deployment.WriteConnectionsFile(seeder.Build());
-            Deployment.WriteSettings(new Dictionary<string, string>
+            Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["ConfirmCloseConnection"] = "1",
             });
@@ -229,8 +229,9 @@ namespace mRemoteNGSpecs.Fixtures
         }
 
         private static List<(int W, int H)> ReconnectCalls(string verbose) =>
-            Regex.Matches(verbose, @"Calling Reconnect\((\d+), (\d+)\)")
-                 .Select(m => (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value)))
+            Regex.Matches(verbose, @"Calling Reconnect\((?<width>\d+), (?<height>\d+)\)",
+                 RegexOptions.ExplicitCapture | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2))
+                 .Select(m => (int.Parse(m.Groups["width"].Value), int.Parse(m.Groups["height"].Value)))
                  .ToList();
     }
 }

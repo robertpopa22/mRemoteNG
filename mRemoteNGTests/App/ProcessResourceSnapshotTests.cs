@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using mRemoteNG.App;
 using mRemoteNG.App.Diagnostics;
@@ -23,7 +24,7 @@ public class ProcessResourceSnapshotTests
         Assert.That(sample.HandleTypes, Does.Not.Contain(" "));
         Assert.That(sample.ThreadModules, Does.Not.Contain("\\"));
         Assert.That(sample.HandleTypes, Does.Contain(":"));
-        Assert.That(sample.HandleTypes.Split(',').Any(part => part.StartsWith("Event:") || part.StartsWith("File:") || part.StartsWith("Thread:")),
+        Assert.That(sample.HandleTypes.Split(',').Any(part => part.StartsWith("Event:", StringComparison.Ordinal) || part.StartsWith("File:", StringComparison.Ordinal) || part.StartsWith("Thread:", StringComparison.Ordinal)),
             Is.True, sample.HandleTypes);
     }
 

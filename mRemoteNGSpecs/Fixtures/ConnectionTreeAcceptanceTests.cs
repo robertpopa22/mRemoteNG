@@ -85,7 +85,7 @@ namespace mRemoteNGSpecs.Fixtures
             MainWindow.Focus();
             Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_O);
             // Native modal dialogs can block the owner's UIA provider.
-            UiWait.Until(() => Win32Dialogs.Find([Driver.Application.ProcessId]).Any(d => d.Title == "Open"),
+            UiWait.Until(() => Win32Dialogs.Find([Driver.Application.ProcessId]).Any(d => string.Equals(d.Title, "Open", StringComparison.Ordinal)),
                 "connection file picker", TimeSpan.FromSeconds(15));
             Keyboard.TypeSimultaneously(VirtualKeyShort.ALT, VirtualKeyShort.KEY_N);
             Keyboard.Type(path);

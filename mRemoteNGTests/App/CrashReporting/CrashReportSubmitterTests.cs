@@ -13,6 +13,8 @@ namespace mRemoteNGTests.App.CrashReporting
     /// </summary>
     public class CrashReportSubmitterTests
     {
+        private static readonly string[] ExpectedLabels = ["bug", "crash-report", "auto-submitted"];
+
         private const string Title = "[Crash] System.IO.FileNotFoundException: Could not load file or assembly 'ExternalConnectors, Version=1.0.0.0, Cu...";
         private const string Body = "## Crash Report\n\nstack and environment";
 
@@ -54,7 +56,7 @@ namespace mRemoteNGTests.App.CrashReporting
                 Assert.That(gateway.CreatedIssues, Has.Count.EqualTo(1));
                 Assert.That(gateway.CreatedIssues[0].Title, Is.EqualTo(Title));
                 Assert.That(gateway.CreatedIssues[0].Body, Is.EqualTo(Body));
-                Assert.That(gateway.CreatedIssues[0].Labels, Is.EquivalentTo(new[] { "bug", "crash-report", "auto-submitted" }));
+                Assert.That(gateway.CreatedIssues[0].Labels, Is.EquivalentTo(ExpectedLabels));
             });
         }
 

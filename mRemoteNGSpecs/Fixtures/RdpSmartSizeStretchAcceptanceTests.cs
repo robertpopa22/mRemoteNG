@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Text;
 using System.Threading;
 using FlaUI.Core.AutomationElements;
 using mRemoteNG.Connection;
@@ -59,7 +58,7 @@ namespace mRemoteNGSpecs.Fixtures
                            c.DesktopScaleFactor = RDPDesktopScaleFactor.Scale125;
                        });
             Deployment.WriteConnectionsFile(seeder.Build());
-            Deployment.WriteSettings(new Dictionary<string, string>
+            Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["ConfirmCloseConnection"] = "1",
                 ["RdpAdaptiveResolution"] = "True",
@@ -102,8 +101,6 @@ namespace mRemoteNGSpecs.Fixtures
         [DllImport("user32.dll")]
         private static extern bool EnumChildWindows(IntPtr parent, EnumProc callback, IntPtr lParam);
         private delegate bool EnumProc(IntPtr hwnd, IntPtr lParam);
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int max);
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
         [DllImport("user32.dll")]
@@ -116,10 +113,8 @@ namespace mRemoteNGSpecs.Fixtures
             List<(string, Rectangle, bool)> found = [];
             EnumChildWindows(parent, (h, _) =>
             {
-                StringBuilder sb = new(256);
-                _ = GetClassName(h, sb, sb.Capacity);
                 GetWindowRect(h, out RECT r);
-                found.Add((sb.ToString(), Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom), IsWindowVisible(h)));
+                found.Add((Win32Dialogs.ClassOf(h), Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom), IsWindowVisible(h)));
                 return true;
             }, IntPtr.Zero);
             return found;

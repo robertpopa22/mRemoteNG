@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - New profiles follow Windows with Optical Glass 2027 Light and Dark. Icons switch with the palette. Existing manual preferences are preserved.
 - The splash screen and About page share the optical-fibre emblem. About reads the running .NET version and counts connection types from the application.
 - Quick Connect moves below the menu when necessary. Tree labels wrap and Config makes room for large text at 800 × 600.
+- Resolved 83 compiler and analyzer warnings across the application, ObjectListView and test projects. The existing analysis rules remain in effect.
 - Refreshed the .NET 10 LTS package set, logging, SQL Server and MySQL clients, WebView2, AWS, Google Drive, SSH.NET, test tooling and WiX. See the [dependency audit](docs/DEPENDENCIES.md).
 - Input dialogs, docked tools and Options pages reflow with the interface font and window size. Captions and action rows wrap; scrolling keeps content accessible on smaller screens. Theme controls and SQL options no longer depend on fixed header or panel heights.
 - Themed numeric up/down arrows follow the control's device DPI once. At 96 DPI the arrow stays 16 pixels wide. At a higher DPI it grows by that single factor, including after a DPI change, a second layout, and an options-page scale.

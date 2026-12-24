@@ -310,7 +310,7 @@ namespace BrightIdeasSoftware
             }
             set {
                 Font newFont = value ?? Control.DefaultFont;
-                if (newFont == this.font)
+                if (ReferenceEquals(newFont, this.font))
                     return;
 
                 this.font = newFont;

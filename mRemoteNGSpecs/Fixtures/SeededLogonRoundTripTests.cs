@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Runtime.Versioning;
 using mRemoteNG.Connection;
@@ -43,7 +44,7 @@ namespace mRemoteNGSpecs.Fixtures
 
             ConnectionInfo connection = model.GetRecursiveChildList()
                                              .OfType<ConnectionInfo>()
-                                             .Single(c => c.Name == "lab-win-rdp");
+                                             .Single(c => string.Equals(c.Name, "lab-win-rdp", StringComparison.Ordinal));
 
             Assert.Multiple(() =>
             {

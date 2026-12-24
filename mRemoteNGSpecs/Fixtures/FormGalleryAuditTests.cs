@@ -267,10 +267,10 @@ public class FormGalleryAuditTests
     {
         foreach (Control control in Descendants(root).Where(c => c.Visible))
         {
-            if (control.GetType().Name != "PropertyGridView" && control is not (ComboBox or ButtonBase)) continue;
+            if (!string.Equals(control.GetType().Name, "PropertyGridView", StringComparison.Ordinal) && control is not (ComboBox or ButtonBase)) continue;
             if (control is Button && (string.IsNullOrEmpty(control.Text) || control.Parent is NumericUpDown)) continue;
             // Symbol-font buttons draw icons; the "Ag" line box is not their ink.
-            if (control.Font.FontFamily.Name == "Marlett") continue;
+            if (string.Equals(control.Font.FontFamily.Name, "Marlett", StringComparison.Ordinal)) continue;
             using Graphics graphics = control.CreateGraphics();
             int glyphHeight = TextRenderer.MeasureText(graphics, "Ag", control.Font, Size.Empty, TextFormatFlags.SingleLine).Height;
             if (control is mRemoteNG.UI.Controls.MrngButton or mRemoteNG.UI.Controls.MrngCheckBox or mRemoteNG.UI.Controls.MrngRadioButton)

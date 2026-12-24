@@ -26,14 +26,14 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
     protected override void SeedSettings()
     {
         string mode = TestContext.CurrentContext.Test.Arguments.FirstOrDefault() as string ?? "rdp";
-        if (TestContext.CurrentContext.Test.Name == nameof(APlainConnectionStillOpensWithoutTheProviderAssembly))
+        if (string.Equals(TestContext.CurrentContext.Test.Name, nameof(APlainConnectionStillOpensWithoutTheProviderAssembly), StringComparison.Ordinal))
             mode = "missing-plain";
         var seeder = new ConnectionsSeeder();
-        seeder.Add(ConnectionName, "127.0.0.1", mode.Contains("ssh", StringComparison.Ordinal) || mode == "missing-plain" ? ProtocolType.SSH2 : ProtocolType.RDP, 1, configure: c =>
+        seeder.Add(ConnectionName, "127.0.0.1", mode.Contains("ssh", StringComparison.Ordinal) || string.Equals(mode, "missing-plain", StringComparison.Ordinal) ? ProtocolType.SSH2 : ProtocolType.RDP, 1, configure: c =>
         {
-            if (mode == "missing-plain")
+            if (string.Equals(mode, "missing-plain", StringComparison.Ordinal))
                 c.Username = "test-user";
-            else if (mode == "gateway")
+            else if (string.Equals(mode, "gateway", StringComparison.Ordinal))
             {
                 c.Username = "test-user";
                 c.RDGatewayUsageMethod = RDGatewayUsageMethod.Always;
@@ -49,7 +49,7 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
             }
         });
         Deployment.WriteConnectionsFile(seeder.Build());
-        var settings = new Dictionary<string, string>
+        var settings = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["CheckForUpdatesAsked"] = "True"
         };
@@ -60,12 +60,12 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
             settings["UserViaAPIDefault"] = "op://Test/Wait";
         }
         Deployment.WriteSettings(settings);
-        if (mode == "missing-plain")
+        if (string.Equals(mode, "missing-plain", StringComparison.Ordinal))
         {
             File.Delete(Path.Combine(Deployment.Directory, "ExternalConnectors.dll"));
             return;
         }
-        if (mode == "error")
+        if (string.Equals(mode, "error", StringComparison.Ordinal))
             File.WriteAllText(Path.Combine(Deployment.Directory, "op-error"), "error");
         string source = Path.Combine(Deployment.Directory, "op-test.cs");
         File.WriteAllText(source, """
@@ -127,7 +127,7 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
             Directory.CreateDirectory(evidence);
             File.WriteAllText(Path.Combine(evidence, "observation.txt"), observation);
             Assert.That(responsive, Is.True, "authorization wait must not block the window message loop");
-            if (mode == "close")
+            if (string.Equals(mode, "close", StringComparison.Ordinal))
                 Assert.That(CloseApplicationAndWaitForExit(), Is.True, "the user can close the app during authorization");
         }
         finally
@@ -138,10 +138,10 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
                              "the test CLI finishing", TimeSpan.FromSeconds(15));
             Thread.Sleep(1000);
         }
-        if (mode == "error")
+        if (string.Equals(mode, "error", StringComparison.Ordinal))
             UiWait.Until(() => (Deployment.ReadAppLog() ?? "").Contains("synthetic authorization denial", StringComparison.Ordinal),
                          "the provider error being reported", TimeSpan.FromSeconds(10));
-        if (mode != "close")
+        if (!string.Equals(mode, "close", StringComparison.Ordinal))
             AssertNoCrash("external provider authorization wait");
     }
 
@@ -162,9 +162,9 @@ public class ExternalProviderWaitAcceptanceTests : UiAcceptanceTestBase
         var picker = MainWindow.FindFirstDescendant(cf => cf.ByName("mRemoteNG — choose connections file"));
         if (picker is not null)
         {
-            picker.FindFirstDescendant(cf => cf.ByName("Portable (exe\\Settings)"))
+            UiWait.FindRequired(picker, cf => cf.ByName("Portable (exe\\Settings)"), "portable settings")
                   .Patterns.SelectionItem.Pattern.Select();
-            picker.FindFirstDescendant(cf => cf.ByName("Load")).AsButton().Invoke();
+            UiWait.FindRequired(picker, cf => cf.ByName("Load"), "load settings").AsButton().Invoke();
         }
         var tree = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("ConnectionTree"), "connection tree");
         UiWait.Until(() => tree.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem))

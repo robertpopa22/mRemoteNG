@@ -37,8 +37,9 @@ namespace mRemoteNG.App.Diagnostics
                         $"[#216-diag] {step} t{Environment.CurrentManagedThreadId} ui_thread={ui} sync_context={contextName}{ownerPart}"),
                     true);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(ConnectionOpenDiagnostics));
                 // Instrumentation must never change what it is measuring.
             }
         }
@@ -55,8 +56,9 @@ namespace mRemoteNG.App.Diagnostics
                 Log(string.Create(CultureInfo.InvariantCulture,
                     $"open_entry protocol={protocol} tunnel={tunnel} wait_for_ip={waitForIp} force={force} callers={callers}"));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(ConnectionOpenDiagnostics));
             }
         }
     }

@@ -241,8 +241,8 @@ namespace mRemoteNGSpecs.Fixtures
                 {
                     string name = "";
                     string id = "";
-                    try { name = w.Name; } catch (Exception) { }
-                    try { id = w.Properties.AutomationId.ValueOrDefault; } catch (Exception) { }
+                    try { name = w.Name; } catch (Exception) { name = "<unavailable>"; }
+                    try { id = w.Properties.AutomationId.ValueOrDefault ?? ""; } catch (Exception) { id = "<unavailable>"; }
                     TestContext.Out.WriteLine($"  top-level window: id='{id}' name='{name}'");
                 }
 
@@ -345,8 +345,13 @@ namespace mRemoteNGSpecs.Fixtures
         {
             Assert.That(exited, Is.True, $"{context}: the application never exited");
 
-            int? code = null;
-            try { code = Driver.Application.ExitCode; } catch (Exception) { }
+            int? code;
+            try { code = Driver.Application.ExitCode; }
+            catch (Exception ex)
+            {
+                TestContext.Progress.WriteLine($"{context}: exit code unavailable ({ex.GetType().Name})");
+                return;
+            }
 
             if (code is not null)
                 Assert.That(code, Is.Zero,

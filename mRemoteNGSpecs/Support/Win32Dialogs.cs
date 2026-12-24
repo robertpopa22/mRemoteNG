@@ -84,6 +84,7 @@ namespace mRemoteNGSpecs.Support
                 }
                 catch (Exception)
                 {
+                    return true; // Keep enumerating if a window disappears.
                     // A window that disappears mid-enumeration is normal; keep going.
                 }
 
@@ -121,6 +122,7 @@ namespace mRemoteNGSpecs.Support
                 }
                 catch (Exception)
                 {
+                    return true; // Keep enumerating if a window disappears.
                 }
 
                 return true;
@@ -151,6 +153,7 @@ namespace mRemoteNGSpecs.Support
                 }
                 catch (Exception)
                 {
+                    return true; // Keep enumerating if a window disappears.
                 }
 
                 return true;
@@ -159,14 +162,14 @@ namespace mRemoteNGSpecs.Support
             return string.Join(" ", parts);
         }
 
-        private static string TextOf(IntPtr window)
+        internal static string TextOf(IntPtr window)
         {
             char[] buffer = new char[512];
             int length = GetWindowText(window, buffer, buffer.Length);
             return length > 0 ? new string(buffer, 0, length) : "";
         }
 
-        private static string ClassOf(IntPtr window)
+        internal static string ClassOf(IntPtr window)
         {
             char[] buffer = new char[256];
             int length = GetClassName(window, buffer, buffer.Length);

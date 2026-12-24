@@ -1,12 +1,11 @@
 using System;
 using System.Windows.Forms;
-using NUnit.Framework;
 
-[SetUpFixture]
-public sealed class SuiteDpiMode
+namespace mRemoteNGTests;
+
+internal static class SuiteDpiMode
 {
-    [OneTimeSetUp]
-    public void UsePerMonitorDpi()
+    internal static void UsePerMonitorDpi()
     {
         try
         {

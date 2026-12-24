@@ -46,7 +46,7 @@ namespace mRemoteNGSpecs.Fixtures
             // seed 0 (Unspecified), which asks nothing at all, so "asks once" was never measured.
             // KeepTabsOpenAfterDisconnect off: the tab really closes, and with it the panel, which is
             // where a second, panel-level question used to come from.
-            Deployment.WriteSettings(new Dictionary<string, string>
+            Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["ConfirmCloseConnection"] = "4",
                 ["KeepTabsOpenAfterDisconnect"] = "False",

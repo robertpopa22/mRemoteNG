@@ -19,6 +19,8 @@ namespace mRemoteNGSpecs.Fixtures;
 [SupportedOSPlatform("windows")]
 public class MainMenuRowSharingAcceptanceTests : UiAcceptanceTestBase
 {
+    private static readonly string[] ExpectedMenus = ["File", "Sessions", "View", "Connections", "Tools", "Help"];
+
     protected override void SeedSettings() => Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["CheckForUpdatesAsked"] = "True",
@@ -49,7 +51,7 @@ public class MainMenuRowSharingAcceptanceTests : UiAcceptanceTestBase
             Assert.That(Math.Abs(toolsBounds.Top - menuBounds.Top), Is.LessThanOrEqualTo(2),
                 "the External Tools toolbar was put on a row of its own instead of beside the menu");
             Assert.That(toolsBounds.Left, Is.GreaterThanOrEqualTo(menuBounds.Right - 2), "the toolbar overlaps the menu");
-            Assert.That(menus, Is.SupersetOf(new[] { "File", "Sessions", "View", "Connections", "Tools", "Help" }),
+            Assert.That(menus, Is.SupersetOf(ExpectedMenus),
                 "a top-level menu is missing from the menu bar");
         });
     }

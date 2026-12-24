@@ -64,8 +64,9 @@ internal sealed class OptionsLoadSpan : IDisposable
                 GC.CollectionCount(0) - _gc0Started,
                 GC.CollectionCount(2) - _gc2Started);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(OptionsLoadSpan));
             // Diagnostic failure must neither skip the operation nor replace its exception.
         }
     }

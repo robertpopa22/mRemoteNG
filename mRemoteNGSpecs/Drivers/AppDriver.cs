@@ -61,14 +61,15 @@ namespace mRemoteNGSpecs.Drivers
             {
                 try
                 {
-                    return _application.GetMainWindow(_automation, budget - wait.Elapsed);
+                    var window = _application.GetMainWindow(_automation, budget - wait.Elapsed);
+                    if (window is not null) return window;
                 }
                 catch (TimeoutException ex)
                 {
                     // The native handle can exist before its UIA provider answers during startup.
                     lastTimeout = ex;
-                    Thread.Sleep(200);
                 }
+                Thread.Sleep(200);
             }
             throw new TimeoutException($"Main window did not become accessible within {budget.TotalSeconds}s.", lastTimeout);
         }

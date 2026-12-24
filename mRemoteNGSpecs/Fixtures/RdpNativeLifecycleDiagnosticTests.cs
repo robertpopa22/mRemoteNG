@@ -6,13 +6,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Connection;
 using mRemoteNG.Connection.Protocol;
 using mRemoteNG.Connection.Protocol.RDP;
+using mRemoteNGSpecs.Support;
 using NUnit.Framework;
 
 namespace mRemoteNGSpecs.Fixtures;
@@ -28,13 +28,11 @@ public class RdpNativeLifecycleDiagnosticTests
     private static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
     [DllImport("user32.dll")]
     private static extern IntPtr GetDlgItem(IntPtr window, int id);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-    private static extern int GetWindowText(IntPtr window, StringBuilder text, int length);
     [DllImport("user32.dll")]
     private static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
     private sealed class NativeProtocol : RdpProtocol11
     {
-        public AxHost Host => (AxHost)Control;
+        public AxHost Host => Control as AxHost ?? throw new InvalidOperationException("The RDP ActiveX host is unavailable.");
         public void DetachProtocolEvents() => RemoveEventHandlers();
     }
 
@@ -53,13 +51,13 @@ public class RdpNativeLifecycleDiagnosticTests
         certificatePrompt.Tick += (_, _) =>
         {
             IntPtr dialog = FindWindow("#32770", "Remote Desktop Connection");
-            GetWindowThreadProcessId(dialog, out uint owner);
-            if (dialog != IntPtr.Zero && owner == Environment.ProcessId)
+            if (dialog != IntPtr.Zero && GetWindowThreadProcessId(dialog, out uint owner) != 0 &&
+                owner == Environment.ProcessId)
             {
-                StringBuilder certificateName = new(256);
-                GetWindowText(GetDlgItem(dialog, 13456), certificateName, certificateName.Capacity);
+                string certificateName = Win32Dialogs.TextOf(GetDlgItem(dialog, 13456));
                 IntPtr yes = GetDlgItem(dialog, 14004);
-                if (yes != IntPtr.Zero && certificateName.ToString() == LabTargets.WindowsTargetName)
+                if (yes != IntPtr.Zero && certificateName.Length > 0 &&
+                    string.Equals(certificateName, LabTargets.WindowsTargetName, StringComparison.Ordinal))
                     SendMessage(yes, 0x00F5, IntPtr.Zero, IntPtr.Zero);
             }
         };

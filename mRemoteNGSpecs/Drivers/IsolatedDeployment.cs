@@ -23,6 +23,8 @@ namespace mRemoteNGSpecs.Drivers
     /// </summary>
     public sealed class IsolatedDeployment : IDisposable
     {
+        private static readonly string[] LogFileNames = ["mRemoteNG Connection Manager.log", "mRemoteNG.log"];
+
         private const string ScenarioRootName = "_uiscenarios";
 
         public string Directory { get; }
@@ -91,7 +93,7 @@ namespace mRemoteNGSpecs.Drivers
             // name is kept for any build that still uses it. Looking for the short name only
             // meant a failed lab scenario came back with a screenshot and a UIA tree but no log —
             // which is the one artifact that says what the application actually did.
-            string? log = new[] { "mRemoteNG Connection Manager.log", "mRemoteNG.log" }
+            string? log = LogFileNames
                 .Select(name => Path.Combine(Directory, name))
                 .FirstOrDefault(File.Exists);
             if (log is null) return null;
@@ -176,9 +178,10 @@ namespace mRemoteNGSpecs.Drivers
                     if (DateTime.UtcNow - System.IO.Directory.GetCreationTimeUtc(dir) > olderThan)
                         System.IO.Directory.Delete(dir, recursive: true);
                 }
-                catch (Exception)
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    // Best effort.
+                    // The next sweep retries directories still held by a process.
+                    continue;
                 }
             }
         }

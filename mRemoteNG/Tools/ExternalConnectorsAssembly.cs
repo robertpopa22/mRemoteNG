@@ -31,7 +31,7 @@ namespace mRemoteNG.Tools
     {
         public const string Name = "ExternalConnectors";
 
-        private static readonly object Sync = new();
+        private static readonly System.Threading.Lock Sync = new();
         private static bool? _available;
         private static string? _failure;
 

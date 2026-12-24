@@ -14,7 +14,7 @@ public class PortScanStartGateTests
     public void RejectedAddressNamesTheParserReasonAndDoesNotCreateAScanner()
     {
         const string address = "not an address";
-        IpRangeParser.TryParse(address, out IPAddress? _, out IPAddress? _, out string parserReason);
+        Assert.That(IpRangeParser.TryParse(address, out IPAddress? _, out IPAddress? _, out string parserReason), Is.False);
 
         bool created = PortScanStartGate.TryCreate(address, Port80, 1000, 1, out PortScanner? scanner, out string reason);
 

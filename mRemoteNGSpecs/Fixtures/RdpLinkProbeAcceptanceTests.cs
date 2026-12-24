@@ -42,7 +42,7 @@ namespace mRemoteNGSpecs.Fixtures
             seeder.Add(ConnectionName, LabTargets.WindowsTargetHost, ProtocolType.RDP, LabTargets.Rdp,
                        LabTargets.WindowsUser, LabTargets.WindowsPassword, LabTargets.WindowsTargetName);
             Deployment.WriteConnectionsFile(seeder.Build());
-            Deployment.WriteSettings(new Dictionary<string, string>
+            Deployment.WriteSettings(new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["ConfirmCloseConnection"] = "1",
             });

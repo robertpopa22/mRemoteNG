@@ -613,9 +613,9 @@ namespace mRemoteNG.Tools.WindowsRegistry
                         return (T)(object)(intBool == 1);
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                throw new InvalidOperationException($"Conversion for '{ElementType}' failed.");
+                throw new InvalidOperationException($"Conversion for '{ElementType}' failed.", ex);
             }
             throw new InvalidOperationException($"Conversion not supported for type '{ElementType}'.");
         }

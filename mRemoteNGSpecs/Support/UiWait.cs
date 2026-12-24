@@ -70,9 +70,10 @@ namespace mRemoteNGSpecs.Support
             {
                 window.Patterns.Window.PatternOrDefault?.WaitForInputIdle(2000);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // The window may have closed as a direct result of the interaction under test.
+                // A close action can invalidate the window before it becomes idle.
+                System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(Settle));
             }
 
             FlaUI.Core.Input.Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(250));

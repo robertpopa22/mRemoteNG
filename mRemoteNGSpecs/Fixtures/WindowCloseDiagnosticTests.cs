@@ -156,8 +156,8 @@ namespace mRemoteNGSpecs.Fixtures
             foreach (AutomationElement item in Driver.Automation.GetDesktop().FindAllDescendants(
                          cf => cf.ByControlType(ControlType.MenuItem)))
             {
-                string id = "";
-                try { id = item.AutomationId; } catch (Exception) { }
+                string id;
+                try { id = item.AutomationId; } catch (Exception) { id = "<unavailable>"; }
                 TestContext.Out.WriteLine($"MENUITEM name='{SafeName(item)}' id='{id}'");
             }
         }
@@ -268,8 +268,8 @@ namespace mRemoteNGSpecs.Fixtures
             foreach (AutomationElement tb in MainWindow.FindAllDescendants(
                          cf => cf.ByControlType(ControlType.ToolBar)))
             {
-                string id = "";
-                try { id = tb.AutomationId; } catch (Exception) { }
+                string id;
+                try { id = tb.AutomationId; } catch (Exception) { id = "<unavailable>"; }
                 TestContext.Out.WriteLine($"TOOLBAR[{label}] name='{SafeName(tb)}' id='{id}' offscreen={tb.IsOffscreen}");
             }
         }

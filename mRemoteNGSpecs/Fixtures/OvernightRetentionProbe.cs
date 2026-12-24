@@ -60,7 +60,7 @@ public class OvernightRetentionProbe
         int Generation,
         Action<ConnectionInfo>? Apply);
 
-    private static readonly Dictionary<string, Arm> Arms = new()
+    private static readonly Dictionary<string, Arm> Arms = new(StringComparer.Ordinal)
     {
         ["baseline-80"] = new(Shape.Sequential, 80, 8, 1, 0, false, false, 11, null),
         ["baseline-settle30"] = new(Shape.Sequential, 40, 30, 1, 0, false, false, 11, null),

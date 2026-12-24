@@ -82,7 +82,8 @@ namespace mRemoteNGSpecs.Support
         {
             HashSet<int> pids = [];
 
-            try { pids.Add(driver.Application.ProcessId); } catch (Exception) { }
+            try { pids.Add(driver.Application.ProcessId); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.GetType().Name, nameof(RelevantProcessIds)); }
 
             foreach (string name in HelperProcessNames)
             {
@@ -97,7 +98,7 @@ namespace mRemoteNGSpecs.Support
                 }
                 catch (Exception)
                 {
-                    // A helper that is not running is the normal case.
+                    continue; // The helper may have exited during enumeration.
                 }
             }
 

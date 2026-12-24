@@ -73,7 +73,7 @@ public class OptionsSavingAcceptanceTests : UiAcceptanceTestBase
 
     private static string? Stored(string settings, string name)
     {
-        Match match = Regex.Match(settings, $"<setting name=\"{Regex.Escape(name)}\"[^>]*>(?<v>[^<]*)</setting>");
+        Match match = Regex.Match(settings, $"<setting name=\"{Regex.Escape(name)}\"[^>]*>(?<v>[^<]*)</setting>", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
         return match.Success ? match.Groups["v"].Value : null;
     }
 

@@ -243,7 +243,11 @@ namespace mRemoteNGSpecs.Fixtures
             {
                 string log = Deployment.ReadAppLog() ?? string.Empty;
                 sizing = Regex.Matches(log,
-                        @"phase=windowed_fullscreen_settled panel=(\d+)x(\d+) target=(\d+)x(\d+) desktop=(\d+)x(\d+) smartSize=True control=(\d+)x(\d+)")
+                        @"phase=windowed_fullscreen_settled panel=(?<panelWidth>\d+)x(?<panelHeight>\d+)"
+                        + @" target=(?<targetWidth>\d+)x(?<targetHeight>\d+)"
+                        + @" desktop=(?<desktopWidth>\d+)x(?<desktopHeight>\d+)"
+                        + @" smartSize=True control=(?<controlWidth>\d+)x(?<controlHeight>\d+)",
+                        RegexOptions.ExplicitCapture | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2))
                     .Cast<Match>()
                     .LastOrDefault();
                 return sizing != null || log.Contains("phase=windowed_fullscreen_settle_timeout", StringComparison.Ordinal);
@@ -254,14 +258,14 @@ namespace mRemoteNGSpecs.Fixtures
                             + Environment.NewLine + AppLogTail());
 
             Match settled = sizing!;
-            int panelWidth = int.Parse(settled.Groups[1].Value);
-            int panelHeight = int.Parse(settled.Groups[2].Value);
-            int targetWidth = int.Parse(settled.Groups[3].Value);
-            int targetHeight = int.Parse(settled.Groups[4].Value);
-            int desktopWidth = int.Parse(settled.Groups[5].Value);
-            int desktopHeight = int.Parse(settled.Groups[6].Value);
-            int controlWidth = int.Parse(settled.Groups[7].Value);
-            int controlHeight = int.Parse(settled.Groups[8].Value);
+            int panelWidth = int.Parse(settled.Groups["panelWidth"].Value);
+            int panelHeight = int.Parse(settled.Groups["panelHeight"].Value);
+            int targetWidth = int.Parse(settled.Groups["targetWidth"].Value);
+            int targetHeight = int.Parse(settled.Groups["targetHeight"].Value);
+            int desktopWidth = int.Parse(settled.Groups["desktopWidth"].Value);
+            int desktopHeight = int.Parse(settled.Groups["desktopHeight"].Value);
+            int controlWidth = int.Parse(settled.Groups["controlWidth"].Value);
+            int controlHeight = int.Parse(settled.Groups["controlHeight"].Value);
             Rectangle host = window.BoundingRectangle;
 
             Assert.Multiple(() =>

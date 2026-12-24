@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,9 @@ namespace mRemoteNGTests.Messages
     [TestFixture]
     public class NotificationMessageQueueTests
     {
+        private static readonly string[] ExpectedMessages = ["first", "second", "third"];
+        private static readonly string[] ExpectedAfterRelease = ["one", "two"];
+
         private NotificationMessageQueue _queue = null!;
 
         [SetUp]
@@ -33,7 +37,7 @@ namespace mRemoteNGTests.Messages
             _queue.Enqueue(Msg("second"));
             _queue.Enqueue(Msg("third"));
 
-            Assert.That(DrainAll(), Is.EqualTo(new[] { "first", "second", "third" }));
+            Assert.That(DrainAll(), Is.EqualTo(ExpectedMessages));
         }
 
         [Test]
@@ -70,7 +74,7 @@ namespace mRemoteNGTests.Messages
             _queue.ReleaseDrain();
 
             Assert.That(_queue.Enqueue(Msg("two")), Is.True);
-            Assert.That(DrainAll(), Is.EqualTo(new[] { "one", "two" }));
+            Assert.That(DrainAll(), Is.EqualTo(ExpectedAfterRelease));
         }
 
         [Test]
@@ -116,7 +120,7 @@ namespace mRemoteNGTests.Messages
                     drained.Add(message.Text);
             });
 
-            Assert.That(drained.Distinct().Count(), Is.EqualTo(threads * 50));
+            Assert.That(drained.Distinct(StringComparer.Ordinal).Count(), Is.EqualTo(threads * 50));
         }
     }
 }

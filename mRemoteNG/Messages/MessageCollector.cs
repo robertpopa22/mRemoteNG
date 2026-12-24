@@ -15,7 +15,7 @@ namespace mRemoteNG.Messages
     {
         private const int MaxMessages = 10_000;
         private readonly IList<IMessage> _messageList;
-        private readonly object _listLock = new();
+        private readonly System.Threading.Lock _listLock = new();
 
         public IEnumerable<IMessage> Messages => _messageList;
 

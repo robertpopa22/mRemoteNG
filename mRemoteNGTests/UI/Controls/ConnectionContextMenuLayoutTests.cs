@@ -16,6 +16,19 @@ namespace mRemoteNGTests.UI.Controls
     [TestFixture]
     public class ConnectionContextMenuLayoutTests
     {
+        private static readonly string[] ExpectedMenuItems = [
+            "_cMenTreeConnect",
+            "_cMenTreeConnectWithOptions",
+            "_cMenTreeReconnect",
+            "_cMenTreeDuplicate",
+            "_cMenTreeCopy",
+            "_cMenTreePaste",
+            "_cMenTreeRename",
+            "_cMenTreeDelete",
+            "_cMenTreeNew",
+            "_cMenTreeMore"
+        ];
+
         [Test]
         public void ConnectionMenu_ShowsTheShortRow_AndHidesFileCommands()
         {
@@ -47,19 +60,7 @@ namespace mRemoteNGTests.UI.Controls
                     .Select(item => item.Name)
                     .ToArray();
 
-                Assert.That(visible, Is.EqualTo(new[]
-                {
-                    "_cMenTreeConnect",
-                    "_cMenTreeConnectWithOptions",
-                    "_cMenTreeReconnect",
-                    "_cMenTreeDuplicate",
-                    "_cMenTreeCopy",
-                    "_cMenTreePaste",
-                    "_cMenTreeRename",
-                    "_cMenTreeDelete",
-                    "_cMenTreeNew",
-                    "_cMenTreeMore"
-                }));
+                Assert.That(visible, Is.EqualTo(ExpectedMenuItems));
                 Assert.That(menu.Items["_cMenTreePaste"].Enabled, Is.False);
 
                 ToolStripMenuItem more = (ToolStripMenuItem)menu.Items["_cMenTreeMore"];
