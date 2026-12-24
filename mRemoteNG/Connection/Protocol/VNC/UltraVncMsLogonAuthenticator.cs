@@ -109,9 +109,10 @@ namespace mRemoteNG.Connection.Protocol.VNC
             "upgrade or reconfigure the server to offer MS-Logon IV (0x77) or MS-Logon III (0x76). " +
             "No Windows credentials were sent.";
 
+        // Public MS-Logon IV domain labels. The two fields are the user name and password, in wire order.
         private static readonly byte[] MsLogon4KeyLabel = "uvnc-mslogon4-key"u8.ToArray();
-        private static readonly byte[] MsLogon4UserNonceLabel = "uvnc-mslogon4-user"u8.ToArray();
-        private static readonly byte[] MsLogon4PasswordNonceLabel = "uvnc-mslogon4-passwd"u8.ToArray();
+        private static readonly byte[] MsLogon4FirstFieldNonceLabel = "uvnc-mslogon4-user"u8.ToArray();
+        private static readonly byte[] MsLogon4SecondFieldNonceLabel = "uvnc-mslogon4-passwd"u8.ToArray();
 
         private static readonly TextEncoding RepeaterAndBannerAscii = TextEncoding.ASCII;
 
@@ -259,8 +260,8 @@ namespace mRemoteNG.Connection.Protocol.VNC
                 throw new ArgumentException("Nonce buffers must be 24 bytes.");
 
             ComputeKeyedBlake2b(sharedSecret32, MsLogon4KeyLabel, encryptionKey32);
-            ComputeKeyedBlake2b(sharedSecret32, MsLogon4UserNonceLabel, userNonce24);
-            ComputeKeyedBlake2b(sharedSecret32, MsLogon4PasswordNonceLabel, passwordNonce24);
+            ComputeKeyedBlake2b(sharedSecret32, MsLogon4FirstFieldNonceLabel, userNonce24);
+            ComputeKeyedBlake2b(sharedSecret32, MsLogon4SecondFieldNonceLabel, passwordNonce24);
         }
 
         internal static byte[] BuildMsLogonIVClientPayload(
