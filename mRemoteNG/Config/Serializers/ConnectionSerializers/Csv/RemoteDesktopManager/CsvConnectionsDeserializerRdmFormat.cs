@@ -32,7 +32,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopMa
             new(ProtocolType.SSH2, "SSH Shell", 22, "SSH")
         ];
 
-            _groups = [];
+            _groups = new(StringComparer.Ordinal);
 
             Containers = [];
         }

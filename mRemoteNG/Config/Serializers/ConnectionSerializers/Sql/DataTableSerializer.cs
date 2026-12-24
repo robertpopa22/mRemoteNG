@@ -31,7 +31,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
         {
             _cryptographyProvider = cryptographyProvider.ThrowIfNull(nameof(cryptographyProvider));
             _encryptionKey = encryptionKey.ThrowIfNull(nameof(encryptionKey));
-            _sourcePrimaryKeyDict = [];
+            _sourcePrimaryKeyDict = new(StringComparer.Ordinal);
             _saveFilter = saveFilter.ThrowIfNull(nameof(saveFilter));
             Version = new Version(3, 0);
         }
