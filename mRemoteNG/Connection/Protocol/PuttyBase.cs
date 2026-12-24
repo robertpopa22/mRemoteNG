@@ -851,7 +851,8 @@ namespace mRemoteNG.Connection.Protocol
                             string random = string.Join("", Guid.NewGuid().ToString("n").Take(8));
                             string pipename = $"mRemoteNGSecretPipe{random}";
                             arguments.Add($"{App.Info.GeneralAppInfo.HomePath}\\vault-ssh-helper-plugin.exe {username} --pipeName={pipename}");
-                            System.Threading.Tasks.Task.Run(async () => {
+                            // The plugin connects only after PuTTY starts, so this listener must run independently.
+                            _ = System.Threading.Tasks.Task.Run(async () => {
                                 using NamedPipeServerStream server = CreatePipeServer(pipename);
                                 var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
                                 await server.WaitForConnectionAsync(cts);
@@ -865,7 +866,7 @@ namespace mRemoteNG.Connection.Protocol
                                 if (data.Username != username || data.Hostname != InterfaceControl.Info.Hostname || data.Port != InterfaceControl.Info.Port)
                                     throw new FormatException("Mismatched data request from VaultOpenbao SSH OTP plugin");
                                 await writer.WriteLineAsync(password);
-                            }).ConfigureAwait(false);
+                            });
                         }
 
                         // use private key if specified; otherwise try auto-discovery of default keys
