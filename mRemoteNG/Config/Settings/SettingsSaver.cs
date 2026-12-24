@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using mRemoteNG.App;
@@ -45,9 +46,11 @@ namespace mRemoteNG.Config.Settings
                 Properties.App.Default.ResetToolbars = false;
 
                 SaveExternalAppsToolbarLocation(externalToolsToolStrip);
-                SaveQuickConnectToolbarLocation(quickConnectToolStrip);
+                // Persist the user's placement, even when the narrow window temporarily split the row.
+                var shared = frmMain.SharedToolbarPositions;
+                SaveQuickConnectToolbarLocation(quickConnectToolStrip, shared?.QuickConnect ?? quickConnectToolStrip.Location);
                 SaveMultiSshToolbarLocation(multiSshToolStrip);
-                SaveMainMenuToolbarLocation(mainMenu);
+                SaveMainMenuToolbarLocation(mainMenu, shared?.Menu ?? mainMenu.Location);
 
                 Properties.App.Default.Save();
                 Properties.AppUI.Default.Save();
@@ -92,9 +95,9 @@ namespace mRemoteNG.Config.Settings
             }
         }
 
-        private static void SaveQuickConnectToolbarLocation(Control quickConnectToolStrip)
+        private static void SaveQuickConnectToolbarLocation(Control quickConnectToolStrip, Point location)
         {
-            Properties.Settings.Default.QuickyTBLocation = quickConnectToolStrip.Location;
+            Properties.Settings.Default.QuickyTBLocation = location;
             // Do NOT persist QuickyTBVisible from quickConnectToolStrip.Visible here (#117):
             // SaveSettings runs from Shutdown.Cleanup after FrmMain.Hide(), and a hidden parent
             // makes Control.Visible report false for every child, so the toolbar would be saved
@@ -119,9 +122,9 @@ namespace mRemoteNG.Config.Settings
             }
         }
 
-        private static void SaveMainMenuToolbarLocation(MenuStrip mainMenu)
+        private static void SaveMainMenuToolbarLocation(MenuStrip mainMenu, Point location)
         {
-            Properties.Settings.Default.MainMenuLocation = mainMenu.Location;
+            Properties.Settings.Default.MainMenuLocation = location;
 
             if (mainMenu.Parent != null)
             {

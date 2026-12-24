@@ -253,15 +253,18 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
         {
             protected override void DrawTextGdiPlus(Graphics g, Rectangle r, string txt)
             {
-                var previous = g.TextRenderingHint;
+                var previous = g.Save();
                 try
                 {
+                    // Measure full lines even when the row has shed some outer leading.
+                    g.SetClip(r, System.Drawing.Drawing2D.CombineMode.Intersect);
+                    r.Inflate(0, Font.Height / 6);
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
                     base.DrawTextGdiPlus(g, r, txt);
                 }
                 finally
                 {
-                    g.TextRenderingHint = previous;
+                    g.Restore(previous);
                 }
             }
         }
@@ -343,6 +346,10 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                     natural = Math.Max(natural, inset + textWidth);
                 }
                 bool wrap = height > 0;
+                // Allow two wrapped rows to share a short viewport without reducing
+                // the font or taking more than the outer leading from each row.
+                if (wrap && ClientSize.Height / 2 >= height - Font.Height / 3)
+                    height = Math.Min(height, ClientSize.Height / 2);
                 TreeColumnRenderer.CanWrap = wrap;
                 TreeColumnRenderer.UseGdiTextRendering = !wrap;
                 if (column.Width != natural) column.Width = natural;

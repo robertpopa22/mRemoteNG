@@ -564,6 +564,64 @@ namespace mRemoteNG.UI.Forms
             }
         }
 
+        internal (Point Menu, Point QuickConnect)? SharedToolbarPositions { get; private set; }
+
+        private void WatchToolbarWidth()
+        {
+            var panel = tsContainer.TopToolStripPanel;
+            bool pending = false;
+            void QueueFit(object? sender, EventArgs e)
+            {
+                if (pending || IsShuttingDown || !IsHandleCreated) return;
+                pending = true;
+                BeginInvoke(() =>
+                {
+                    pending = false;
+                    if (!IsShuttingDown && WindowState != FormWindowState.Minimized)
+                        FitToolbarRow(panel);
+                });
+            }
+
+            // A user drag supersedes a temporary split. Join only after WinForms finishes
+            // laying out both strips, including the hosted Quick Connect combo.
+            msMain.EndDrag += (_, _) => SharedToolbarPositions = null;
+            _quickConnectToolStrip.EndDrag += (_, _) => SharedToolbarPositions = null;
+            panel.Layout += QueueFit;
+            msMain.LayoutCompleted += QueueFit;
+            _quickConnectToolStrip.LayoutCompleted += QueueFit;
+            QueueFit(this, EventArgs.Empty);
+        }
+
+        private void FitToolbarRow(ToolStripPanel panel)
+        {
+            var quick = _quickConnectToolStrip;
+            if (msMain.Parent != panel || quick.Parent != panel)
+            {
+                SharedToolbarPositions = null;
+                return;
+            }
+            if (!msMain.Visible || !quick.Visible || panel.ClientSize.Width <= 0) return;
+
+            int menuWidth = msMain.GetPreferredSize(Size.Empty).Width;
+            int quickWidth = quick.GetPreferredSize(Size.Empty).Width;
+            int needed = menuWidth + quickWidth + panel.RowMargin.Horizontal + msMain.Margin.Horizontal + quick.Margin.Horizontal;
+            if (needed > panel.DisplayRectangle.Width)
+            {
+                if (SharedToolbarPositions != null || !panel.Rows.Any(row =>
+                    row.Controls.Contains(msMain) && row.Controls.Contains(quick))) return;
+
+                SharedToolbarPositions = (msMain.Location, quick.Location);
+                panel.Join(quick, new Point(panel.RowMargin.Left, panel.Height + 1));
+                panel.Join(msMain, new Point(panel.RowMargin.Left, msMain.Top));
+            }
+            else if (SharedToolbarPositions is { } saved)
+            {
+                SharedToolbarPositions = null;
+                panel.Join(quick, new Point(saved.QuickConnect.X, msMain.Top));
+                panel.Join(msMain, new Point(saved.Menu.X, quick.Top));
+            }
+        }
+
         private void LockToolbarPositions(bool shouldBeLocked)
         {
             ToolStrip[] toolbars = [_quickConnectToolStrip, _multiSshToolStrip, _externalToolsToolStrip, msMain];
@@ -738,6 +796,7 @@ namespace mRemoteNG.UI.Forms
             LogDpiState("startup", DeviceDpi, DeviceDpi);
             if (FitChromeFonts())
                 LogDpiState("startup after fit", DeviceDpi, DeviceDpi);
+            WatchToolbarWidth();
 
             PromptForUpdatesPreference();
             StartOptionsPrebuild();
@@ -2181,11 +2240,12 @@ namespace mRemoteNG.UI.Forms
 
             AppWindows.TreeForm?.Show(pnlDock, DockState.DockLeft);
             // Only choose the initial split. Restoring a saved layout keeps the user's split.
-            if (Properties.OptionsAppearancePage.Default.UIFontSize >= 18)
+            bool largeText = Properties.OptionsAppearancePage.Default.UIFontSize >= 18;
+            if (largeText)
                 pnlDock.DockLeftPortion = 0.37;
             // Show ConfigForm in its own pane below the Connections pane (#725)
             if (AppWindows.TreeForm?.DockHandler.Pane != null)
-                AppWindows.ConfigForm.Show(AppWindows.TreeForm.DockHandler.Pane, DockAlignment.Bottom, 0.35);
+                AppWindows.ConfigForm.Show(AppWindows.TreeForm.DockHandler.Pane, DockAlignment.Bottom, largeText ? 0.39 : 0.35);
             else
                 AppWindows.ConfigForm.Show(pnlDock, DockState.DockLeft);
             AppWindows.ErrorsForm.Show(pnlDock, DockState.DockBottomAutoHide);

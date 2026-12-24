@@ -30,9 +30,10 @@ Capturi din aplicația Windows, cu o conexiune de test și panourile deschise î
 
 ## Ferestre mici și text mare
 
-La 800 × 600 și 24 pt, verifică în ambele teme rădăcina, conexiunea selectată din tastatură, panoul Config și paleta din Opțiuni. Dimensiunea se referă la fereastra aplicației.
+La 800 × 600 și 24 pt, verifică în ambele teme toate cele șase meniuri cu Quick Connect activ, rădăcina, conexiunea selectată din tastatură, panoul Config și paleta din Opțiuni. Dimensiunea se referă la fereastra aplicației.
 
-- La crearea aspectului implicit, de la 18 pt în sus, arborele și Config primesc 37% din lățime. O împărțire salvată de utilizator are prioritate.
+- Dacă meniul principal și Quick Connect împart același rând sus și nu mai încap, Quick Connect trece dedesubt. La lărgirea ferestrei, barele revin pe același rând. Pozițiile alese manual se păstrează la repornire.
+- La crearea aspectului implicit, de la 18 pt în sus, arborele și Config primesc 37% din lățime, iar Config primește 39% din înălțimea panoului lateral. O împărțire salvată de utilizator are prioritate.
 - În arbore, numele se împart pe cel mult patru rânduri în panourile înguste. Pentru denumiri mai lungi sau niveluri adânci rămâne disponibilă derularea orizontală.
 - Config păstrează editorul nativ și fontul ales. Când nu încap ambele coloane, derulează orizontal pentru valori și vertical pentru ajutor.
 - Când spațiul este limitat, navigarea din Opțiuni afișează pictograme cu denumiri la trecerea mouse-ului. Paleta așază codul hexazecimal sub etichetă, lângă mostra de culoare. Pentru culorile semitransparente, primele două cifre din `#AARRGGBB` indică opacitatea.

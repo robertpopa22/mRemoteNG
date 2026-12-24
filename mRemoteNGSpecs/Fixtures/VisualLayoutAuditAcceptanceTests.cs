@@ -48,9 +48,6 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         _changedWindowsTheme = true;
         Deployment.WriteConnectionsFile(new ConnectionsSeeder().Add("Synthetic connection", "127.0.0.1", mRemoteNG.Connection.Protocol.ProtocolType.RDP, 1).Build());
         var settings = new Dictionary<string, string>(StringComparer.Ordinal) { ["CheckForUpdatesAsked"] = "True", ["UIFontSize"] = fontSize.ToString(System.Globalization.CultureInfo.InvariantCulture) };
-        // The large quick-connect strip would push Help off the lab desktop.
-        if (fontSize > 20 && string.Equals(TestContext.CurrentContext.Test.MethodName, nameof(AboutPageLayout), StringComparison.Ordinal))
-            settings["QuickyTBVisible"] = "False";
         if (!followWindows)
         {
             settings["FollowOsTheme"] = "False";
@@ -70,6 +67,75 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
     }
 
     [TestCase(1, true, 8.25)]
+    public void QuickConnectSharedRowSurvivesResizeAndRestart(int windowsLight, bool followWindows, double fontSize)
+    {
+        using var dpiScope = new DpiScope();
+        void CheckRow(int width, bool shared)
+        {
+            MainWindow.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Normal);
+            var hwnd = new IntPtr(MainWindow.Properties.NativeWindowHandle.ValueOrDefault);
+            Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, width, 600, 0x0040), Is.True);
+            UiWait.Settle(MainWindow);
+            var menu = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("msMain").And(cf.ByName("Main Menu")), "main menu");
+            var quick = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("_quickConnectToolStrip"), "Quick Connect");
+            var help = UiWait.FindRequired(menu, cf => cf.ByName("Help"), "Help");
+            Assert.That(MainWindow.BoundingRectangle.Contains(help.BoundingRectangle), Is.True);
+            Assert.That(Math.Abs(menu.BoundingRectangle.Top - quick.BoundingRectangle.Top) <= 2, Is.EqualTo(shared),
+                $"width {width}, menu {menu.BoundingRectangle}, toolbar {quick.BoundingRectangle}");
+        }
+
+        CheckRow(1000, true);
+        CheckRow(600, false);
+        CheckRow(1000, true);
+        CheckRow(600, false);
+        RestartApplication();
+        CheckRow(1000, true);
+        AssertNoCrash($"after resizing, Windows theme {windowsLight}, sync={followWindows}, {fontSize} pt");
+    }
+
+    [TestCase(1, true, 24.0)]
+    [TestCase(0, true, 24.0)]
+    public void QuickConnectAndAllMenusAt800By600(int windowsLight, bool followWindows, double fontSize)
+    {
+        using var dpiScope = new DpiScope();
+        string mode = windowsLight == 1 ? "Light" : "Dark";
+        string directory = Path.Combine(AppContext.BaseDirectory, "_uiscenarios", "_evidence", "QuickConnect", mode);
+        Directory.CreateDirectory(directory);
+        MainWindow.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Normal);
+        var hwnd = new IntPtr(MainWindow.Properties.NativeWindowHandle.ValueOrDefault);
+        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 800, 600, 0x0040), Is.True);
+        UiWait.Settle(MainWindow);
+        var bounds = MainWindow.BoundingRectangle;
+        Assert.That(bounds.Size, Is.EqualTo(new Size(800, 600)));
+        Capture.Element(MainWindow).ToFile(Path.Combine(directory, "main.png"));
+        var menu = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("msMain").And(cf.ByName("Main Menu")), "main menu");
+        var quick = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("_quickConnectToolStrip"), "Quick Connect");
+        var host = UiWait.FindRequired(quick, cf => cf.ByControlType(ControlType.ComboBox), "hostname");
+        var items = menu.FindAllChildren(cf => cf.ByControlType(ControlType.MenuItem));
+        string[] names = ["File", "Sessions", "View", "Connections", "Tools", "Help"];
+        File.WriteAllLines(Path.Combine(directory, "bounds.txt"),
+            new[] { $"Menu {menu.BoundingRectangle}", $"Quick Connect {quick.BoundingRectangle}" }
+                .Concat(items.Select(i => $"{i.Name} {i.BoundingRectangle}")));
+        Assert.That(items.Select(i => i.Name), Is.EqualTo(names));
+        Assert.That(bounds.Contains(quick.BoundingRectangle), Is.True);
+        Assert.That(quick.BoundingRectangle.Contains(host.BoundingRectangle), Is.True);
+        Assert.That(quick.BoundingRectangle.IntersectsWith(menu.BoundingRectangle), Is.False);
+        host.Focus();
+        foreach (var item in items)
+        {
+            Assert.That(!item.IsOffscreen && bounds.Contains(item.BoundingRectangle), Is.True, item.Name);
+            var popup = item.Patterns.ExpandCollapse.Pattern;
+            popup.Expand();
+            UiWait.Settle(MainWindow);
+            Capture.Screen().ToFile(Path.Combine(directory, item.Name + ".png"));
+            Assert.That(popup.ExpandCollapseState.Value, Is.EqualTo(ExpandCollapseState.Expanded), item.Name);
+            popup.Collapse();
+            UiWait.Settle(MainWindow);
+        }
+        AssertNoCrash($"Quick Connect, {mode}, {fontSize} pt, Windows sync={followWindows}");
+    }
+
+    [TestCase(1, true, 8.25)]
     [TestCase(0, true, 8.25)]
     [TestCase(1, true, 24.0)]
     [TestCase(0, true, 24.0)]
@@ -81,16 +147,15 @@ public class VisualLayoutAuditAcceptanceTests : UiAcceptanceTestBase
         Directory.CreateDirectory(directory);
         MainWindow.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Normal);
         var hwnd = new IntPtr(MainWindow.Properties.NativeWindowHandle.ValueOrDefault);
-        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 1000, 700, 0x0040), Is.True);
+        int width = fontSize > 20 ? 800 : 1000;
+        int height = fontSize > 20 ? 600 : 700;
+        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, width, height, 0x0040), Is.True);
         UiWait.Settle(MainWindow);
         UiWait.FindRequired(MainWindow, cf => cf.ByName("Help").And(cf.ByControlType(ControlType.MenuItem)), "Help")
             .Patterns.ExpandCollapse.Pattern.Expand();
         UiWait.FindRequired(Driver.Automation.GetDesktop(), cf => cf.ByName("About...").And(cf.ByControlType(ControlType.MenuItem)), "About")
             .Patterns.Invoke.Pattern.Invoke();
         var about = UiWait.FindRequired(MainWindow, cf => cf.ByAutomationId("frmAbout"), "About pane");
-        int width = fontSize > 20 ? 800 : 1000;
-        int height = fontSize > 20 ? 600 : 700;
-        Assert.That(SetWindowPos(hwnd, IntPtr.Zero, 0, 0, width, height, 0x0040), Is.True);
         UiWait.Settle(MainWindow);
         Assert.That(MainWindow.BoundingRectangle.Size, Is.EqualTo(new Size(width, height)));
         Capture.Element(MainWindow).ToFile(Path.Combine(directory, $"{width}.png"));

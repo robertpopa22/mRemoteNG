@@ -23,6 +23,10 @@ namespace mRemoteNG.UI.Menu
             Initialize();
         }
 
+        // The items are created on opening. Expose the submenu to keyboard and UI
+        // Automation users even before the first expansion.
+        public override bool HasDropDownItems => true;
+
         private void Initialize()
         {
             Name = "mMenConnections";
