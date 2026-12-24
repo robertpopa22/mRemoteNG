@@ -32,10 +32,7 @@ Use [GitHub private vulnerability reporting](https://github.com/robertpopa22/mRe
 
 ## Code Signing
 
-Release builds are **not** Authenticode-signed yet. SignPath Foundation declined this fork on 2026-03-05: after a second internal review they found that `robertpopa22/mRemoteNG` does not yet provide sufficient external reputation signals.
-The CI is prepared for signing and the route is being re-evaluated; until then, verify downloads
-against the digest for that asset or the stable release’s `checksums-SHA256.txt`. Current status and history:
-[`CODE_SIGNING_POLICY.md`](docs/CODE_SIGNING_POLICY.md).
+The x64 nightly process uses Certum SimplySign after CI validation. Check the specific release notes, hashes and Authenticode signatures before installing. Older releases, including stable v1.84.0, are unsigned. See the [signing and verification procedure](docs/CODE_SIGNING_POLICY.md).
 
 ## Security Measures
 

@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Nightly CI stages the tested x64 package for Certum SimplySign. The maintainer verifies the signed ZIP contents and MSI before updating the rolling release.
+- Validation checks the test and spec outputs from each solution build. Minor and patch dependency updates are grouped by ecosystem.
+
 - New profiles follow Windows with Optical Glass 2027 Light and Dark. Icons switch with the palette. Existing manual preferences are preserved.
 - The splash screen and About page share the optical-fibre emblem. About reads the running .NET version and counts connection types from the application.
 - Quick Connect moves below the menu when necessary. Tree labels wrap and Config makes room for large text at 800 × 600.

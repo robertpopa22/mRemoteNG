@@ -1,150 +1,40 @@
-# Code Signing Policy
+# Windows code signing
 
-## Overview
+## x64 nightly
 
-mRemoteNG release binaries should carry an Authenticode signature, so users can verify the authenticity and integrity of a release. **Today they do not.** The workflows are wired for [SignPath](https://signpath.org/), but SignPath Foundation declined this fork on 2026-03-05: after a second internal review they found that `robertpopa22/mRemoteNG` does not yet provide sufficient external reputation signals, so no signing route is active yet. The status table below is the source of truth.
+The [nightly workflow](../.github/workflows/nightly.yml) builds and tests the Windows x64 application, checks MSI packaging and uploads a **candidate** ZIP for seven days. The CI job has read access to repository contents. It cannot publish a release or access a signing card. The last published nightly stays available until its replacement has been signed and verified.
 
-## Current Status
+The maintainer signs on a trusted Windows workstation with a Certum Open Source Code Signing certificate through SimplySign Desktop. The private key stays with the provider. Never put a PIN, one-time code, virtual card or private key on a runner. Never sign a pull request artifact, a contributor-supplied archive or a build from an unreviewed revision.
 
-| Channel | Signing Status |
-|---------|---------------|
-| **Stable releases** (`vX.Y.Z` tags, currently 1.84.0) | :x: **Unsigned.** The workflow is wired for a SignPath `release-signing` policy and stays inert without the secrets |
-| **Nightly builds** (main) | :x: **Unsigned.** Wired for a SignPath `test-signing` policy (a test certificate Windows does not trust, so it would only prove the pipeline, not earn reputation); inert without the secrets |
-| **Self-built** | :x: Unsigned (expected — user builds from source) |
+### Maintainer procedure
 
-> **Honest status (2026-09-29):** no binary this fork has ever published carries an Authenticode
-> signature — not the ZIPs, not the MSI, not v1.82.0, not v1.83.0, not the nightlies. That is
-> an unresolved release property alongside #192, where Windows Defender quarantined
-> `ExternalConnectors.dll`. The absence of a signature does not establish the cause of the
-> detection or prove a false positive. A Microsoft analysis receipt is still required.
->
-> The workflows key off `SIGNPATH_CONFIGURED`, a job-level flag that is `true` only when
-> **both** `SIGNPATH_API_TOKEN` and `SIGNPATH_ORGANIZATION_ID` exist as repository secrets. They
-> do not exist, because the SignPath Foundation application was declined, so every signing step
-> is skipped and builds ship unsigned. If a SignPath route opens later, signing becomes mandatory
-> the moment the secrets are added: a failed signing request fails the build, and the release
-> job refuses to publish an unsigned ZIP or MSI. A different provider would need its own steps.
+1. Review the changes on `main`. Confirm that PR validation, Nightly, CodeQL, secret scanning and SonarCloud including its separate quality gate passed for the same SHA. Check out that SHA in a dedicated clean worktree. Use a short path, PowerShell 7.4+, GitHub CLI, .NET 10, WiX as pinned in the installer project, and the x64 Windows SDK 10.0.26100.0 SignTool.
+2. Run [Sign-Nightly.ps1](../scripts/Sign-Nightly.ps1) in inspection mode. The script downloads the named artifact from the verified run and checks the build identity and assembly layout. Compare the ZIP SHA-256 with the Nightly job summary. Review the paths, hashes and existing publishers in `baseline.csv`. Investigate any unexpected binary before continuing.
+3. Connect SimplySign Desktop using the maintainer's account and approve authentication directly on the trusted device. Check the publisher and thumbprint of the issued certificate. Pass the reviewed digest and public thumbprint in a second invocation using a new output directory.
 
-### Why it is still unsigned, and what would change that
+```powershell
+# Set $runId to the successful Nightly Build run ID and $work outside this checkout.
+./scripts/Sign-Nightly.ps1 -RunId $runId -OutputDirectory "$work/review"
+# Set $digest and $thumbprint after independent review.
+./scripts/Sign-Nightly.ps1 -RunId $runId -OutputDirectory "$work/signed" -Sign `
+    -ReviewedZipSHA256 $digest -CertificateThumbprint $thumbprint
+```
 
-The fork applied to the SignPath Foundation OSS program on 2026-03-03. SignPath asked for
-references, the maintainer answered with the fork-to-upstream relationship and project history
-([`SIGNPATH_REPLY_2026-03-05.md`](SIGNPATH_REPLY_2026-03-05.md)), and on 2026-03-05 SignPath
-replied that its assessment was unchanged: not enough external reputation signals for the fork
-itself. The signing route is being re-evaluated; the candidates are a later re-application to
-SignPath once the fork has more independent references, a paid cloud-HSM signing service that
-runs unattended in CI, or an open-source certificate that has to be driven through the vendor's
-cloud signing tool. None of these is in place.
+SignTool signs the previously unsigned EXE and DLL files as a batch with SHA-256 and an RFC 3161 timestamp. Existing valid embedded signatures are preserved byte for byte. The script builds a fresh MSI from the signed directory, signs the installer, extracts its files and compares their hashes with the payload. The installer has its own marker and omits PDBs, logs and the connection schema filtered by the packaging script. The ZIP is extracted again and checked against the signed inventory. A failed operation stops the process. Discard partial output.
 
-If the SignPath route does open, the steps are:
+4. Test the verified packages in an isolated Windows guest. Confirm the remote branch still points to the reviewed SHA. Only publish the two files from the completed `release` directory and the checksums as a prerelease tagged `nightly`. Record the commit, test results and publisher in the release notes. Do not mark the prerelease as latest. Download both public assets, compare SHA-256 checksums, verify Authenticode and resolve the tag back to the commit.
 
-1. Get the SignPath Foundation approval for `robertpopa22/mRemoteNG`.
-2. In the SignPath portal, create project `mRemoteNG` with:
-   - artifact configuration **`zip`** — what SignPath receives is the GitHub Actions artifact,
-     i.e. a ZIP wrapper around our release ZIP. Describe it as a `zip-file` containing one
-     `zip-file`, and inside that sign `mRemoteNG.exe` and every `*.dll`, `Assemblies/` included;
-   - artifact configuration **`msi`** — the same wrapper around one `msi-file`. The MSI is built
-     from unsigned binaries before the ZIP is signed, so this configuration **must deep-sign**:
-     the `msi-file` element needs the embedded `pe-file`s listed so the installed `mRemoteNG.exe`
-     and DLLs are signed too, not just the installer container;
-   - signing policies **`test-signing`** (auto-approved, test certificate; used by nightlies)
-     and **`release-signing`** (manual approval by the Approver; used by `vX.Y.Z` tags).
-3. Add `SIGNPATH_API_TOKEN` and `SIGNPATH_ORGANIZATION_ID` under Settings → Secrets → Actions.
-4. Push to `main` and check that the nightly's "Sign nightly ZIP" step ran and that
-   `Get-AuthenticodeSignature` on the downloaded `mRemoteNG.exe` reports `Valid`.
+### Download verification
 
-Nothing in this list can be done from the repository; it needs the maintainer's SignPath and
-GitHub accounts.
+Check the specific release notes. For a signed nightly, download from the [release page](https://github.com/robertpopa22/mRemoteNG/releases/tag/nightly), compare the SHA-256 digest and inspect **Properties → Digital Signatures** on the installer or extracted executables. Verify a trusted certificate chain, the expected publisher and the timestamp. Third-party files can retain their original publishers. The ZIP container has a checksum. The binaries inside it carry Authenticode signatures.
 
-## Publisher
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath $download
+Get-AuthenticodeSignature -LiteralPath $executable | Format-List Status, SignerCertificate, TimeStamperCertificate
+```
 
-### Current enrollment prerequisite
+## Other builds and history
 
-The September 29 check found no configured signing secrets for this repository and no usable
-public-trust signing route. Local private-PKI or self-signed certificates are not substitutes
-for a publicly trusted publisher certificate.
+Legacy nightlies and stable v1.84.0 were unsigned. The [stable release workflow](../.github/workflows/Build_mR-NB.yml) retains its separate conditional SignPath steps. SignPath Foundation declined the fork's application on 5 March 2026. A signed x64 nightly makes no claim about stable, ARM64 or locally built binaries, or how Smart App Control treats a particular download.
 
-[Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
-currently accepts Public Trust organization validation in the EU; individual validation is
-limited to the US and Canada. It requires a chosen legal publisher, an Azure subscription,
-identity validation in the portal and a certificate profile. Provider selection, billing and
-identity validation are not completed by preparing CI code. A renewed SignPath Foundation
-application is the alternative, subject to its reputation review and approval.
-
-After enrollment, verify signatures on downloaded EXE/DLL payloads and the MSI, their timestamp
-and public trust chain on a clean machine. A successful signing API response alone is insufficient.
-
-- **Certificate Holder:** none yet. Under the SignPath route it would be SignPath Foundation; under
-  another provider it would be the maintainer or the maintainer's organisation
-- **Purpose:** Authenticode signing of Windows executables and DLLs
-- **SmartScreen:** only for binaries signed with a publicly trusted certificate. A test-signing
-  certificate (as the nightly steps are wired for) is not trusted by Windows and earns no
-  SmartScreen or Defender reputation
-
-## Signing Process
-
-1. **Automated:** All signing happens in CI (GitHub Actions) — no manual signing
-2. **Mandatory once configured:** with the secrets in place a failed signing request fails the
-   build and the release job refuses to publish an unsigned asset. Without them, builds ship
-   unsigned; there is no half-way state where some assets are signed and some are not
-3. **Verified:** SignPath verifies that binaries were built from this GitHub repository
-4. **Secure:** Private signing keys are stored on SignPath's HSM (Hardware Security Module)
-5. **Least privilege:** the SignPath action fetches the artifact with the job's `GITHUB_TOKEN`; the
-   jobs that call it hold `contents: read` only, and publishing runs in a separate job with the
-   write token
-
-## Team Roles
-
-| Role | Responsibility | Members |
-|------|---------------|---------|
-| **Author** | Write code, create PRs | All contributors |
-| **Reviewer** | Review and approve PRs before merge | @robertpopa22 |
-| **Approver** | Approve release signing requests | @robertpopa22 |
-
-## What Gets Signed
-
-- `mRemoteNG.exe` — main application executable
-- every `*.dll` in the archive, `Assemblies/` included — `mRemoteNG.dll`, `ExternalConnectors.dll`
-  (credential provider plugins, the file Defender quarantined in #192), `ObjectListView.dll`
-  and the third-party libraries the app loads from `Assemblies/`
-- the MSI installer
-
-## Requirements for Contributors
-
-- All code contributions must go through pull request review
-- Multi-factor authentication (MFA) is required for team members with merge access
-- No binaries or pre-compiled code may be committed to the repository
-
-## Verification
-
-Once a release is signed, users can verify it by:
-1. Right-click the `.exe` > Properties > Digital Signatures tab
-2. The signer named in the release notes should appear there (today there is no tab at all,
-   because nothing is signed)
-3. The certificate chain should be valid and trusted
-
-## CI Integration
-
-Stable releases, `.github/workflows/Build_mR-NB.yml` (the signing and replacement steps are gated on
-`SIGNPATH_CONFIGURED`; the unsigned-artifact uploads `(10a)` and `(09b)` always run, because the release
-job consumes them either way):
-- `(10a)` uploads the unsigned ZIP as a build artifact; `(09b)` does the same for the MSI
-- `(10b)` / `(10d)` submit the ZIP and the MSI to SignPath under `release-signing` and wait
-  (up to an hour, because release signing needs a human approval in the portal)
-- `(10c)` / `(10e)` upload the signed copies as `signed-*` artifacts
-- release job `(04c)` / `(04d)` replace each unsigned asset with its signed copy and **fail the
-  release** if any ZIP or the MSI has no signed counterpart
-
-Nightlies, `.github/workflows/nightly.yml`: the same two submissions under `test-signing`, then
-the signed files replace the unsigned ones before the `nightly` release is recreated. A nightly
-whose signing fails is not published.
-
-Before 2026-09-22 the release job downloaded the `build-*` (unsigned) artifacts and never read
-`signed-*`, so even with secrets in place it would have shipped unsigned ZIPs; the MSI was never
-submitted at all. Both are fixed.
-
-## References
-
-- [SignPath Foundation](https://signpath.org/)
-- [SignPath Foundation Terms](https://signpath.org/terms.html)
-- [SignPath GitHub Actions](https://github.com/SignPath/github-action-submit-signing-request)
+[Certum SimplySign and SignTool guide](https://files.certum.eu/documents/manual_en/CS-Code_Signing_in_the_Cloud_Signtool_jarsigner_signing.pdf) · [Microsoft SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool)
