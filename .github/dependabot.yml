@@ -16,6 +16,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.Data.Odbc"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Management"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Runtime.Serialization.Formatters"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 10
     labels:
       - "dependencies"

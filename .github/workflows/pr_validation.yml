@@ -45,7 +45,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Reuse the nightly NuGet cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', '**/NuGet.config') }}
@@ -73,9 +73,31 @@ jobs:
             }
           }
 
+      # setup-dotnet exported the x64 SDK root for MSBuild. The x86 apphost needs its own hostfxr.
+      - name: Locate the x86 desktop runtime
+        if: matrix.platform == 'x86'
+        id: desktop
+        shell: pwsh
+        run: |
+          $root = Join-Path ${env:ProgramFiles(x86)} 'dotnet'
+          if (Test-Path "$root/shared/Microsoft.WindowsDesktop.App/10.0.*/PresentationFramework.dll") {
+            "DOTNET_ROOT_X86=$root" >> $env:GITHUB_ENV
+            "installed=true" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Install .NET x86 if missing
+        if: matrix.platform == 'x86' && steps.desktop.outputs.installed != 'true'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+          architecture: x86
+
       - name: Smoke test (app starts)
         shell: pwsh
         run: |
+          if ('${{ matrix.platform }}' -eq 'x86' -and !$env:DOTNET_ROOT_X86) {
+            $env:DOTNET_ROOT_X86 = $env:DOTNET_ROOT
+          }
           $output = & ".\mRemoteNG\bin\${{ matrix.platform }}\Release\mRemoteNG.exe" --version 2>&1
-          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed: exit code $LASTEXITCODE" }
+          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed: exit code $LASTEXITCODE. $output" }
           Write-Host "Smoke test passed: $output"

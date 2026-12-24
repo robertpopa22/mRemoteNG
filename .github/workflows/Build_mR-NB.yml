@@ -127,7 +127,7 @@ jobs:
         id: version_info
 
       - name: (05) Cache NuGet Packages
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
           # v2: cache key includes the SDK version. The runtime packs the SDK demands are
@@ -390,7 +390,7 @@ jobs:
       - name: (10b) Submit ZIP signing request to SignPath
         if: env.SIGNPATH_CONFIGURED == 'true'
         id: sign
-        uses: signpath/github-action-submit-signing-request@b9d91eadd323de506c0c81cf0c7fe7438f3360fd # v2
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
         with:
           api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
           organization-id: '${{ secrets.SIGNPATH_ORGANIZATION_ID }}'
@@ -414,7 +414,7 @@ jobs:
       - name: (10d) Submit MSI signing request to SignPath
         if: env.SIGNPATH_CONFIGURED == 'true' && matrix.platform == 'x64' && matrix.selfcontained == false
         id: sign-msi
-        uses: signpath/github-action-submit-signing-request@b9d91eadd323de506c0c81cf0c7fe7438f3360fd # v2
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
         with:
           api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
           organization-id: '${{ secrets.SIGNPATH_ORGANIZATION_ID }}'
@@ -516,14 +516,14 @@ jobs:
           echo "EOF" >> $env:GITHUB_OUTPUT
 
       - name: (04) Download build artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: build-*
           path: release-assets
           merge-multiple: true
 
       - name: (04b) Download MSI artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           pattern: msi-*
@@ -535,7 +535,7 @@ jobs:
       # never read: the release always shipped the build-* ZIPs, signed or not.
       - name: (04c) Download signed artifacts
         if: env.SIGNPATH_CONFIGURED == 'true'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: signed-*
           path: signed-assets
