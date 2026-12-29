@@ -56,7 +56,7 @@ namespace mRemoteNGTests.UI.Controls
 		/// which forces native Win32 handle creation in its constructor.
 		/// On .NET (Core), this deadlocks without an active message pump on the owning STA thread.
 		/// </summary>
-		private static void RunWithMessagePump(Action<ConnectionTree> testAction)
+		private static void RunWithMessagePump(Action<ConnectionTree> testAction, bool runOnShown = false)
 		{
 			Exception caught = null;
 			var thread = new Thread(() =>
@@ -68,12 +68,17 @@ namespace mRemoteNGTests.UI.Controls
 					StartPosition = FormStartPosition.Manual,
 					Location = new System.Drawing.Point(-10000, -10000)
 				};
-				form.Load += (s, e) =>
+				void ExecuteTest(object s, EventArgs e)
 				{
 					try
 					{
 						var tree = new ConnectionTree { UseFiltering = true, Dock = DockStyle.Fill };
 						form.Controls.Add(tree);
+						if (runOnShown)
+						{
+							form.Activate();
+							tree.Focus();
+						}
 						Application.DoEvents();
 						testAction(tree);
 					}
@@ -85,7 +90,11 @@ namespace mRemoteNGTests.UI.Controls
 					{
 						form.Close();
 					}
-				};
+				}
+				if (runOnShown)
+					form.Shown += ExecuteTest;
+				else
+					form.Load += ExecuteTest;
 				Application.Run(form);
 			});
 			thread.SetApartmentState(ApartmentState.STA);
@@ -595,20 +604,20 @@ namespace mRemoteNGTests.UI.Controls
 			InvokeProtected(tree, "OnBeforeLabelEdit", new LabelEditEventArgs(itemIndex));
 		}
 
-		private static void CommitLabelEdit(ConnectionTree tree, int itemIndex, string newLabel)
+		private static void AssertNodeInEditMode(ConnectionTree tree, ConnectionInfo expectedNode)
 		{
 			FieldInfo nodeInEditModeField = typeof(ConnectionTree).GetField("_nodeInEditMode", BindingFlags.Instance | BindingFlags.NonPublic);
+			FieldInfo editingNodeField = typeof(ConnectionTree).GetField("_editingNode", BindingFlags.Instance | BindingFlags.NonPublic);
 			Assert.That(nodeInEditModeField, Is.Not.Null);
-
-			if (!(bool)nodeInEditModeField.GetValue(tree))
-				BeginLabelEditDirect(tree, itemIndex);
-
-			InvokeProtected(tree, "OnAfterLabelEdit", new LabelEditEventArgs(itemIndex, newLabel));
+			Assert.That(editingNodeField, Is.Not.Null);
+			Assert.That((bool)nodeInEditModeField.GetValue(tree), Is.True, "Expected inline label edit mode to be active.");
+			Assert.That(editingNodeField.GetValue(tree), Is.SameAs(expectedNode));
 		}
 
 		[Test]
 		public void AddingConnectionAfterRightClickingSelectedFolderKeepsNewNodeSelectedAndRenamesIt() => RunWithMessagePump(tree =>
 		{
+			tree.LabelEdit = true;
 			var connectionTreeModel = new ConnectionTreeModel();
 			var root = new RootNodeInfo(RootNodeType.Connection);
 			var folder = new ContainerInfo { Name = "test (1)" };
@@ -638,18 +647,20 @@ namespace mRemoteNGTests.UI.Controls
 
 			ConnectionInfo newConnection = folder.Children.Single();
 			Assert.That(tree.SelectedNode, Is.SameAs(newConnection));
+			AssertNodeInEditMode(tree, newConnection);
 
 			OLVListItem newItem = tree.ModelToItem(newConnection);
 			Assert.That(newItem, Is.Not.Null);
-			CommitLabelEdit(tree, newItem.Index, "My Server");
+			InvokeProtected(tree, "OnAfterLabelEdit", new LabelEditEventArgs(newItem.Index, "My Server"));
 
 			Assert.That(newConnection.Name, Is.EqualTo("My Server"));
 			Assert.That(folder.Name, Is.EqualTo("test (1)"));
-		});
+		}, runOnShown: true);
 
 		[Test]
 		public void AddingFolderAfterRightClickingSelectedConnectionKeepsNewFolderSelectedAndRenamesIt() => RunWithMessagePump(tree =>
 		{
+			tree.LabelEdit = true;
 			var connectionTreeModel = new ConnectionTreeModel();
 			var root = new RootNodeInfo(RootNodeType.Connection);
 			var folder = new ContainerInfo { Name = "ParentFolder" };
@@ -680,15 +691,16 @@ namespace mRemoteNGTests.UI.Controls
 
 			ContainerInfo newFolder = folder.Children.OfType<ContainerInfo>().Single();
 			Assert.That(tree.SelectedNode, Is.SameAs(newFolder));
+			AssertNodeInEditMode(tree, newFolder);
 
 			OLVListItem newItem = tree.ModelToItem(newFolder);
 			Assert.That(newItem, Is.Not.Null);
-			CommitLabelEdit(tree, newItem.Index, "SubFolder");
+			InvokeProtected(tree, "OnAfterLabelEdit", new LabelEditEventArgs(newItem.Index, "SubFolder"));
 
 			Assert.That(newFolder.Name, Is.EqualTo("SubFolder"));
 			Assert.That(existingCon.Name, Is.EqualTo("ExistingCon"));
 			Assert.That(folder.Name, Is.EqualTo("ParentFolder"));
-		});
+		}, runOnShown: true);
 
 		[Test]
 		public void AfterLabelEditRenamesEditedNodeEvenIfSelectionChangesBeforeCommit() => RunWithMessagePump(tree =>
