@@ -12,6 +12,7 @@ internal static class AdaptiveLayout
 {
     private static readonly ConditionalWeakTable<Control, object> Prepared = new();
     private static readonly ConditionalWeakTable<Control, object> PreparedInputs = new();
+    private static readonly ConditionalWeakTable<TableLayoutPanel, object> PreparedTables = new();
 
     internal static bool IsPreparedInput(Control control) => PreparedInputs.TryGetValue(control, out _);
 
@@ -121,7 +122,7 @@ internal static class AdaptiveLayout
         {
             PrepareTable(existingTable);
             foreach (Control child in children)
-                if (!CollapsedCell(child) && child is Panel or GroupBox or TabControl or SplitContainer or ToolStripContainer) PrepareContainer(child);
+                if (!CollapsedCell(child) && !Prepared.TryGetValue(child, out _) && child is Panel or GroupBox or TabControl or SplitContainer or ToolStripContainer) PrepareContainer(child);
             if (!children.Any(HasFlexibleContent))
             {
                 existingTable.AutoSize = true;
@@ -136,7 +137,7 @@ internal static class AdaptiveLayout
         }
         foreach (Control child in children)
         {
-            if (child is Panel or GroupBox or TabControl or SplitContainer or ToolStripContainer)
+            if (!Prepared.TryGetValue(child, out _) && child is Panel or GroupBox or TabControl or SplitContainer or ToolStripContainer)
                 PrepareContainer(child);
         }
         if (children.Length == 0) return;
@@ -410,6 +411,8 @@ internal static class AdaptiveLayout
 
     private static void PrepareTable(TableLayoutPanel table)
     {
+        if (PreparedTables.TryGetValue(table, out _)) return;
+        PreparedTables.Add(table, new object());
         foreach (Button button in table.Controls.OfType<Button>())
         {
             button.AutoSize = true;
@@ -441,14 +444,24 @@ internal static class AdaptiveLayout
                 table.Controls.Cast<Control>().Any(c => table.GetRow(c) == row) &&
                 !table.Controls.Cast<Control>().Any(c => table.GetRow(c) == row && HasFlexibleContent(c)))
                 table.RowStyles[row].SizeType = SizeType.AutoSize;
-        table.Layout += (_, _) => LimitCellTextWidth(table);
-        LimitCellTextWidth(table);
+        bool limiting = false;
+        void SafeLimitCellTextWidth()
+        {
+            if (limiting) return;
+            limiting = true;
+            try { LimitCellTextWidth(table); }
+            finally { limiting = false; }
+        }
+        table.Layout += (_, _) => SafeLimitCellTextWidth();
+        SafeLimitCellTextWidth();
         int[] inputRows = Enumerable.Range(0, table.RowStyles.Count)
             .Where(row => table.RowStyles[row].SizeType == SizeType.AutoSize &&
                 table.Controls.Cast<Control>().Any(c => table.GetRow(c) == row && c is ComboBox)).ToArray();
+        if (inputRows.Length == 0) return;
         bool measuring = false;
         void MeasureInputRows()
         {
+            if (measuring) return;
             measuring = true;
             try
             {
@@ -498,35 +511,58 @@ internal static class AdaptiveLayout
 
     private static void LimitCellTextWidth(TableLayoutPanel table)
     {
-        int[] widths = table.GetColumnWidths();
+        int[]? widths = null;
         int available = Math.Max(32, table.ClientSize.Width - table.Padding.Horizontal);
-        foreach (Control child in table.Controls)
+        bool suspended = false;
+        try
         {
-            if (child is not (Label or CheckBox or RadioButton or Button)) continue;
-            if (CollapsedCell(child)) continue;
-            if (child is Controls.MrngButton or Controls.MrngCheckBox or Controls.MrngRadioButton)
+            foreach (Control child in table.Controls)
             {
-                int glyph = child is Controls.MrngCheckBox or Controls.MrngRadioButton ? 16 * child.DeviceDpi / 96 : 0;
-                int minimum = TextRenderer.MeasureText("W", child.Font).Width + glyph;
-                if (child.MinimumSize.Width < minimum)
-                    child.MinimumSize = new Size(minimum, child.MinimumSize.Height);
+                if (child is not (Label or CheckBox or RadioButton or Button)) continue;
+                if (CollapsedCell(child)) continue;
+                if (child is Controls.MrngButton or Controls.MrngCheckBox or Controls.MrngRadioButton)
+                {
+                    int glyph = child is Controls.MrngCheckBox or Controls.MrngRadioButton ? 16 * child.DeviceDpi / 96 : 0;
+                    int minimum = Controls.WrappedControlText.MeasureSampleCharWidth(child.Font, child.DeviceDpi) + glyph;
+                    if (child.MinimumSize.Width < minimum)
+                    {
+                        if (!suspended) { table.SuspendLayout(); suspended = true; }
+                        child.MinimumSize = new Size(minimum, child.MinimumSize.Height);
+                    }
+                }
+                int column = table.GetColumn(child);
+                int span = table.GetColumnSpan(child);
+                if (column < 0) continue;
+                int width;
+                if (PercentShare(table, column, span, available) is int share)
+                    width = share;
+                else
+                {
+                    widths ??= table.GetColumnWidths();
+                    if (column < widths.Length)
+                        width = widths.Skip(column).Take(span).Sum();
+                    else
+                        continue;
+                }
+                if (span == 1 && column < table.ColumnStyles.Count && table.ColumnStyles[column].SizeType == SizeType.AutoSize)
+                    width = available / Math.Min(3, table.ColumnCount);
+                width = Math.Max(child.MinimumSize.Width, Math.Max(32, Math.Min(width, available) - child.Margin.Horizontal));
+                var maximum = new Size(width, 0);
+                if (child.MaximumSize != maximum)
+                {
+                    if (!suspended) { table.SuspendLayout(); suspended = true; }
+                    child.MaximumSize = maximum;
+                }
+                if (!child.AutoSize)
+                {
+                    if (!suspended) { table.SuspendLayout(); suspended = true; }
+                    child.AutoSize = true;
+                }
             }
-            int column = table.GetColumn(child);
-            int span = table.GetColumnSpan(child);
-            if (column < 0) continue;
-            int width;
-            if (PercentShare(table, column, span, available) is int share)
-                width = share;
-            else if (column < widths.Length)
-                width = widths.Skip(column).Take(span).Sum();
-            else
-                continue;
-            if (span == 1 && column < table.ColumnStyles.Count && table.ColumnStyles[column].SizeType == SizeType.AutoSize)
-                width = available / Math.Min(3, table.ColumnCount);
-            width = Math.Max(child.MinimumSize.Width, Math.Max(32, Math.Min(width, available) - child.Margin.Horizontal));
-            var maximum = new Size(width, 0);
-            if (child.MaximumSize != maximum) child.MaximumSize = maximum;
-            child.AutoSize = true;
+        }
+        finally
+        {
+            if (suspended) table.ResumeLayout(true);
         }
     }
 

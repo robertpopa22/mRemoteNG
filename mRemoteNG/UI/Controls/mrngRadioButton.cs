@@ -16,9 +16,18 @@ namespace mRemoteNG.UI.Controls
         private readonly Rectangle _circleSmall;
         private readonly int _textXCoord;
 
-        public override Size GetPreferredSize(Size proposedSize) => ThemeManager.getInstance().ActiveAndExtended
-            ? WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), _textXCoord)
-            : base.GetPreferredSize(proposedSize);
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            if (!ThemeManager.getInstance().ActiveAndExtended)
+                return base.GetPreferredSize(proposedSize);
+
+            if (WrappedControlText.TryGetPreferred(this, proposedSize, _textXCoord, out Size cached))
+                return cached;
+
+            Size preferred = WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), _textXCoord);
+            WrappedControlText.StorePreferred(this, proposedSize, _textXCoord, preferred);
+            return preferred;
+        }
 
         // Constructor
         public MrngRadioButton()

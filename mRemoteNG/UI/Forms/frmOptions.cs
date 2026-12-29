@@ -20,7 +20,18 @@ namespace mRemoteNG.UI.Forms
     {
         private readonly OptionsPageLifecycle _lifecycle;
         private readonly DisplayProperties _display = new();
+        private readonly Dictionary<OptionsPage, PageLayoutStamp> _pageLayoutStamps = new();
+        private OptionsPage? _displayedPage;
+        private int _layoutRevision;
         private string _pageName;
+
+        private readonly record struct PageLayoutStamp(
+            System.Drawing.Size HostSize,
+            int DeviceDpi,
+            int LayoutRevision,
+            string FontFamily,
+            float FontSize,
+            int FontStyle);
         private bool _isInitialized;
         private bool _isFontOverrideApplied;
         private bool _isHandlingSelectionChange; // Guard flag to prevent recursive event handling
@@ -241,6 +252,8 @@ namespace mRemoteNG.UI.Forms
             if (disposing)
             {
                 ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+                _displayedPage = null;
+                _pageLayoutStamps.Clear();
                 // Dispose all built option pages to prevent resource leaks (GDI handles, etc.)
                 // Inactive pages are not in the Controls collection and would otherwise leak.
                 _lifecycle.DisposeAll();
@@ -258,6 +271,7 @@ namespace mRemoteNG.UI.Forms
         private void ApplyTheme()
         {
             if (IsDisposed) return;
+            _layoutRevision++;
             ThemeManager themeManager = ThemeManager.getInstance();
             bool dark = OsAppTheme.CaptionIsDark(themeManager.ActiveTheme);
             lstOptionPages.Invalidate();
@@ -356,7 +370,7 @@ namespace mRemoteNG.UI.Forms
                 using (font)
                 {
                     using (new OptionsLoadSpan(OptionsLoadStage.PageFontApply, pageKey))
-                        InterfaceFont.Apply(page, font);
+                        InterfaceFont.Apply(page, font, layoutWhenUnchanged: false);
                     using (new OptionsLoadSpan(OptionsLoadStage.PageAdaptive, pageKey))
                         AdaptiveLayout.Prepare(page);
                 }
@@ -391,8 +405,9 @@ namespace mRemoteNG.UI.Forms
                 string.Equals(selectedDescriptor.PageName, _pageName, StringComparison.Ordinal) &&
                 selectedDescriptor.IsBuilt &&
                 !selectedDescriptor.NeedsReload &&
-                pnlMain.Controls.Count > 0 &&
-                ReferenceEquals(pnlMain.Controls[0], selectedDescriptor.Page))
+                ReferenceEquals(_displayedPage, selectedDescriptor.Page) &&
+                selectedDescriptor.Page is { IsDisposed: false, Visible: true } &&
+                ReferenceEquals(selectedDescriptor.Page.Parent, pnlMain))
             {
                 Logger.Instance.Log?.Debug($"[SetActivatedPage] Page '{_pageName}' already selected - skipping");
                 return;
@@ -493,6 +508,7 @@ namespace mRemoteNG.UI.Forms
                     return;
                 }
 
+                bool needsReload = descriptor.NeedsReload;
                 OptionsPage page = _lifecycle.Activate(
                     descriptor,
                     builtPage => PrepareBuiltPage(descriptor.PageKey, builtPage));
@@ -503,26 +519,53 @@ namespace mRemoteNG.UI.Forms
                     return;
                 }
 
-                if (pnlMain.Controls.Count == 1 && ReferenceEquals(pnlMain.Controls[0], page))
+                if (ReferenceEquals(_displayedPage, page) && ReferenceEquals(page.Parent, pnlMain) && page.Visible)
                 {
                     return;
                 }
 
+                PageLayoutStamp currentStamp = CreateCurrentLayoutStamp();
+                bool alreadyAttached = ReferenceEquals(page.Parent, pnlMain);
+                bool skipRelayout = alreadyAttached &&
+                                    !needsReload &&
+                                    page.Size == pnlMain.ClientSize &&
+                                    _pageLayoutStamps.TryGetValue(page, out PageLayoutStamp previousStamp) &&
+                                    previousStamp == currentStamp;
+
                 bool wasLoading = page.IsLoadingSettings;
                 page.IsLoadingSettings = true;
                 pnlMain.SuspendLayout();
+                List<Control> suspendedControls = SuspendLayoutTree(page);
                 try
                 {
-                    pnlMain.Controls.Clear();
-                    // No early page.Handle here: created before the page has a parent, that handle
-                    // was destroyed and built again by Controls.Add.
-                    pnlMain.Controls.Add(page);
+                    if (_displayedPage is { IsDisposed: false } previous && !ReferenceEquals(previous, page))
+                    {
+                        previous.Visible = false;
+                    }
+
+                    if (!alreadyAttached)
+                    {
+                        // No early page.Handle here: created before the page has a parent, that handle
+                        // was destroyed and built again by Controls.Add.
+                        page.Visible = true;
+                        pnlMain.Controls.Add(page);
+                    }
+                    else if (!page.Visible)
+                    {
+                        page.Visible = true;
+                    }
+
+                    page.BringToFront();
+                    _displayedPage = page;
                 }
                 finally
                 {
-                    pnlMain.ResumeLayout(true);
+                    ResumeLayoutTree(suspendedControls, performLayout: !skipRelayout);
+                    pnlMain.ResumeLayout(performLayout: !skipRelayout);
                     page.IsLoadingSettings = wasLoading;
                 }
+
+                _pageLayoutStamps[page] = CreateCurrentLayoutStamp();
 
                 Logger.Instance.Log?.Debug("[LstOptionPages_SelectedIndexChanged] END");
             }
@@ -566,6 +609,43 @@ namespace mRemoteNG.UI.Forms
         /// Discards any pending change flags and reloads control values from stored settings.
         /// </summary>
         internal void DiscardChanges() => ReloadAllSettings();
+
+        private PageLayoutStamp CreateCurrentLayoutStamp() => new(
+            pnlMain.ClientSize,
+            pnlMain.DeviceDpi,
+            _layoutRevision,
+            Properties.OptionsAppearancePage.Default.UIFontFamily ?? string.Empty,
+            Properties.OptionsAppearancePage.Default.UIFontSize,
+            Properties.OptionsAppearancePage.Default.UIFontStyle);
+
+        private static List<Control> SuspendLayoutTree(Control root)
+        {
+            List<Control> suspended = [];
+            CollectAndSuspend(root, suspended);
+            return suspended;
+
+            static void CollectAndSuspend(Control control, List<Control> list)
+            {
+                control.SuspendLayout();
+                list.Add(control);
+                foreach (Control child in control.Controls)
+                {
+                    CollectAndSuspend(child, list);
+                }
+            }
+        }
+
+        private static void ResumeLayoutTree(List<Control> suspended, bool performLayout)
+        {
+            for (int i = suspended.Count - 1; i >= 0; i--)
+            {
+                Control control = suspended[i];
+                if (!control.IsDisposed)
+                {
+                    control.ResumeLayout(performLayout);
+                }
+            }
+        }
 
         private static void TrackChangesInControls(Control control)
         {
