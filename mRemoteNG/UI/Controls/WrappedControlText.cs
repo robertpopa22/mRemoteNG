@@ -14,16 +14,18 @@ internal static class WrappedControlText
     private struct CacheSlot
     {
         public bool Valid;
-        public Size Proposed;
+        public int EffectiveLimit;
+        public bool Unwrapped;
+        public int MinUnwrappedLimit;
+        public int ProposedHeight;
+        public int MaxHeight;
         public int TextOffset;
         public string? Text;
         public WeakReference<Font>? FontRef;
         public int DeviceDpi;
-        public Size MaximumSize;
         public Size MinimumSize;
         public Padding Padding;
         public bool AutoSize;
-        public int FixedWidth;
         public RightToLeft RightToLeft;
         public FlatStyle FlatStyle;
         public Size Result;
@@ -44,6 +46,14 @@ internal static class WrappedControlText
     private static readonly ConditionalWeakTable<Control, PreferredCache> PreferredCaches = new();
     private static readonly ConditionalWeakTable<Font, SampleWidthBox> SampleWidths = new();
 
+    private static int ComputeEffectiveLimit(Control control, Size proposed)
+    {
+        int limit = proposed.Width > 0 ? proposed.Width : int.MaxValue;
+        if (control.MaximumSize.Width > 0) limit = Math.Min(limit, control.MaximumSize.Width);
+        if (!control.AutoSize && proposed.Width == 0 && control.Width > 0) limit = Math.Min(limit, control.Width);
+        return limit;
+    }
+
     public static bool TryGetPreferred(Control control, Size proposed, int textOffset, out Size cached)
     {
         if (control is ButtonBase { Image: not null })
@@ -54,14 +64,14 @@ internal static class WrappedControlText
 
         if (PreferredCaches.TryGetValue(control, out PreferredCache? cache))
         {
+            int effectiveLimit = ComputeEffectiveLimit(control, proposed);
             string? text = control.Text;
             Font font = control.Font;
             int dpi = control.DeviceDpi;
-            Size max = control.MaximumSize;
+            int maxHeight = control.MaximumSize.Height;
             Size min = control.MinimumSize;
             Padding padding = control.Padding;
             bool autoSize = control.AutoSize;
-            int fixedWidth = !autoSize && proposed.Width == 0 ? control.Width : 0;
             RightToLeft rtl = control.RightToLeft;
             FlatStyle flatStyle = control is ButtonBase button ? button.FlatStyle : FlatStyle.Standard;
 
@@ -71,14 +81,16 @@ internal static class WrappedControlText
                 ref CacheSlot slot = ref slots[i];
                 if (!slot.Valid)
                     continue;
-                if (slot.Proposed == proposed &&
+                bool limitMatches = slot.EffectiveLimit == effectiveLimit ||
+                                    (slot.Unwrapped && effectiveLimit >= slot.MinUnwrappedLimit);
+                if (limitMatches &&
+                    slot.ProposedHeight == proposed.Height &&
+                    slot.MaxHeight == maxHeight &&
                     slot.TextOffset == textOffset &&
                     slot.DeviceDpi == dpi &&
-                    slot.MaximumSize == max &&
                     slot.MinimumSize == min &&
                     slot.Padding == padding &&
                     slot.AutoSize == autoSize &&
-                    slot.FixedWidth == fixedWidth &&
                     slot.RightToLeft == rtl &&
                     slot.FlatStyle == flatStyle &&
                     string.Equals(slot.Text, text, StringComparison.Ordinal) &&
@@ -101,23 +113,32 @@ internal static class WrappedControlText
         if (control is ButtonBase { Image: not null })
             return;
 
+        int effectiveLimit = ComputeEffectiveLimit(control, proposed);
+        string text = control.Text ?? string.Empty;
+        Font font = control.Font;
+        int singleLineCeiling = font.Height + Math.Max(4, font.Height / 2) + 4 * control.DeviceDpi / 96 + control.Padding.Vertical;
+        bool unwrapped = !text.Contains('\n', StringComparison.Ordinal) &&
+                         result.Height <= singleLineCeiling &&
+                         result.Width < effectiveLimit;
+
         PreferredCache cache = PreferredCaches.GetOrCreateValue(control);
-        bool autoSize = control.AutoSize;
         int index = cache.NextIndex;
         cache.NextIndex = (index + 1) % PerControlCacheSlots;
         cache.Slots[index] = new CacheSlot
         {
             Valid = true,
-            Proposed = proposed,
+            EffectiveLimit = effectiveLimit,
+            Unwrapped = unwrapped,
+            MinUnwrappedLimit = result.Width + 1,
+            ProposedHeight = proposed.Height,
+            MaxHeight = control.MaximumSize.Height,
             TextOffset = textOffset,
-            Text = control.Text,
-            FontRef = new WeakReference<Font>(control.Font),
+            Text = text,
+            FontRef = new WeakReference<Font>(font),
             DeviceDpi = control.DeviceDpi,
-            MaximumSize = control.MaximumSize,
             MinimumSize = control.MinimumSize,
             Padding = control.Padding,
-            AutoSize = autoSize,
-            FixedWidth = !autoSize && proposed.Width == 0 ? control.Width : 0,
+            AutoSize = control.AutoSize,
             RightToLeft = control.RightToLeft,
             FlatStyle = control is ButtonBase button ? button.FlatStyle : FlatStyle.Standard,
             Result = result

@@ -357,8 +357,13 @@ namespace mRemoteNG.UI.Forms
             Logger.Instance.Log?.Debug("[InitOptionsPagesToListView] END");
         }
 
-        private static void PrepareBuiltPage(string pageKey, OptionsPage page)
+        private void PrepareBuiltPage(string pageKey, OptionsPage page)
         {
+            if (pnlMain.ClientSize is { Width: > 0, Height: > 0 })
+            {
+                page.Size = pnlMain.ClientSize;
+            }
+
             using (new OptionsLoadSpan(OptionsLoadStage.PageLayout, pageKey))
             {
                 System.Drawing.Font font;
@@ -560,7 +565,7 @@ namespace mRemoteNG.UI.Forms
                 }
                 finally
                 {
-                    ResumeLayoutTree(suspendedControls, performLayout: !skipRelayout);
+                    ResumeLayoutTree(suspendedControls, performLayout: false);
                     pnlMain.ResumeLayout(performLayout: !skipRelayout);
                     page.IsLoadingSettings = wasLoading;
                 }

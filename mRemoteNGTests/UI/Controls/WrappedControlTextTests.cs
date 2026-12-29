@@ -41,16 +41,36 @@ namespace mRemoteNGTests.UI.Controls
             Assert.That(WrappedControlText.TryGetPreferred(control, constrained, textOffset, out Size constrainedCached), Is.True);
             Assert.That(constrainedCached, Is.EqualTo(computedConstrained));
 
-            // Changing text invalidates the match
-            control.Text = "A significantly longer label text that wraps across lines";
+            // Widening MaximumSize above an already-unwrapped label stays a cache hit
+            control.MaximumSize = new Size(800, 0);
+            Assert.That(WrappedControlText.TryGetPreferred(control, proposed, textOffset, out Size widenedCached), Is.True);
+            Assert.That(widenedCached, Is.EqualTo(computed));
+
+            // Shrinking MaximumSize below the unwrapped width forces re-measurement
+            control.MaximumSize = new Size(40, 0);
             Assert.That(WrappedControlText.TryGetPreferred(control, proposed, textOffset, out _), Is.False);
 
-            // Re-store and verify MaximumSize invalidation
-            Size updated = WrappedControlText.Preferred(control, proposed, new Size(20, 16), textOffset);
-            WrappedControlText.StorePreferred(control, proposed, textOffset, updated);
-            Assert.That(WrappedControlText.TryGetPreferred(control, proposed, textOffset, out _), Is.True);
+            // Returning to a wide MaximumSize reuses the previously cached unwrapped measurement
+            Size wrapped = WrappedControlText.Preferred(control, proposed, new Size(20, 16), textOffset);
+            WrappedControlText.StorePreferred(control, proposed, textOffset, wrapped);
+            control.MaximumSize = new Size(500, 0);
+            Assert.That(WrappedControlText.TryGetPreferred(control, proposed, textOffset, out Size restoredUnwrapped), Is.True);
+            Assert.That(restoredUnwrapped, Is.EqualTo(computed));
 
-            control.MaximumSize = new Size(100, 0);
+            // A control only ever measured while wrapped must miss when widened so text can unwrap
+            using var narrowControl = new MrngCheckBox
+            {
+                Text = "A checkbox label that wraps when placed in a very narrow column",
+                AutoSize = true,
+                MaximumSize = new Size(40, 0)
+            };
+            Size narrowWrapped = WrappedControlText.Preferred(narrowControl, proposed, new Size(20, 16), textOffset);
+            WrappedControlText.StorePreferred(narrowControl, proposed, textOffset, narrowWrapped);
+            narrowControl.MaximumSize = new Size(500, 0);
+            Assert.That(WrappedControlText.TryGetPreferred(narrowControl, proposed, textOffset, out _), Is.False);
+
+            // Changing text invalidates the match
+            control.Text = "A significantly longer label text that wraps across lines";
             Assert.That(WrappedControlText.TryGetPreferred(control, proposed, textOffset, out _), Is.False);
 
             // Re-store and verify Font invalidation
