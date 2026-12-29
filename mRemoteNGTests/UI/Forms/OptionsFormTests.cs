@@ -120,6 +120,10 @@ namespace mRemoteNGTests.UI.Forms
                 Assert.That(optionsForm.PageLifecycle.BuiltCount, Is.EqualTo(2), "Selecting Appearance should build only the second page");
                 var appearancePage = optionsForm.CurrentPage as mRemoteNG.UI.Forms.OptionsPages.AppearancePage;
                 Assert.That(appearancePage, Is.Not.Null, "CurrentPage should now be AppearancePage");
+                Assert.That(appearancePage.Parent, Is.SameAs(pnlMain), "Active page should be hosted in pnlMain");
+                Assert.That(appearancePage.Visible, Is.True, "Active page should be visible");
+                Assert.That(startupPage.Parent, Is.SameAs(pnlMain), "Previously shown page should remain parented to avoid teardown/re-parent layout cost");
+                Assert.That(startupPage.Visible, Is.False, "Inactive page should be hidden");
                 Assert.That(appearancePage.cboLanguage.Items.Count, Is.EqualTo(1), "Language combo should be seeded with active item only before drop-down");
 
                 // 5. Edit AppearancePage, then Cancel -> reverts control state

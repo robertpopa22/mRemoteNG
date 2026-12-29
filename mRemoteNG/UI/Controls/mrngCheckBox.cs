@@ -18,9 +18,19 @@ namespace mRemoteNG.UI.Controls
     {
         private ThemeManager? _themeManager;
 
-        public override Size GetPreferredSize(Size proposedSize) => ThemeManager.getInstance().ActiveAndExtended
-            ? WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), 11 * DeviceDpi / 96 + 2)
-            : base.GetPreferredSize(proposedSize);
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            if (!ThemeManager.getInstance().ActiveAndExtended)
+                return base.GetPreferredSize(proposedSize);
+
+            int textOffset = 11 * DeviceDpi / 96 + 2;
+            if (WrappedControlText.TryGetPreferred(this, proposedSize, textOffset, out Size cached))
+                return cached;
+
+            Size preferred = WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), textOffset);
+            WrappedControlText.StorePreferred(this, proposedSize, textOffset, preferred);
+            return preferred;
+        }
 
         public MrngCheckBox()
         {

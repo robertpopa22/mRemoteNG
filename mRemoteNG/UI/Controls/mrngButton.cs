@@ -15,9 +15,18 @@ namespace mRemoteNG.UI.Controls
         private ThemeManager? _themeManager;
         private FlatStyle? _unthemedFlatStyle;
 
-        public override Size GetPreferredSize(Size proposedSize) => ThemeManager.getInstance().ActiveAndExtended
-            ? WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), 0)
-            : base.GetPreferredSize(proposedSize);
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            if (!ThemeManager.getInstance().ActiveAndExtended)
+                return base.GetPreferredSize(proposedSize);
+
+            if (WrappedControlText.TryGetPreferred(this, proposedSize, 0, out Size cached))
+                return cached;
+
+            Size preferred = WrappedControlText.Preferred(this, proposedSize, base.GetPreferredSize(proposedSize), 0);
+            WrappedControlText.StorePreferred(this, proposedSize, 0, preferred);
+            return preferred;
+        }
 
         /// <summary>
         /// Store the mouse state, required for coloring the component according to the mouse state
