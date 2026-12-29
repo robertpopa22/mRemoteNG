@@ -16,30 +16,32 @@ concurrency:
 jobs:
   nightly:
     name: Build & Test (x64)
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2025
     permissions:
       contents: read
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 40
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
+          dotnet-quality: ga
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
         with:
-          vs-version: "[18.0,19.0)"
+          vs-version: "[18.12,19.0)"
+          msbuild-architecture: x64
 
       - name: Cache NuGet
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', '**/NuGet.config') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', 'tests/NUnit.VSTest.props', '**/NuGet.config') }}
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-nuget-v3-
 

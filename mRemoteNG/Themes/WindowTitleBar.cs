@@ -11,6 +11,34 @@ namespace mRemoteNG.Themes
     internal static class WindowTitleBar
     {
         private const int DwmwaUseImmersiveDarkMode = 20;
+        private sealed record ResolvedBackground(System.Drawing.Color Color, System.Drawing.Color Original);
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, ResolvedBackground> Resolved = new();
+
+        // On dark WinForms, native edits and list boxes retain a brush per system
+        // colour. The same ARGB value uses the control-owned brush instead.
+        internal static void ApplyInputBackground(Control input, bool dark)
+        {
+            if (input is not (TextBoxBase or ListBox or ComboBox or PropertyGrid) || input.IsDisposed || input.Disposing) return;
+            var grid = input as PropertyGrid;
+            var current = grid?.ViewBackColor ?? input.BackColor;
+            if (Resolved.TryGetValue(input, out var previous))
+            {
+                if (dark && !SystemInformation.HighContrast && current == previous.Color) return;
+                Resolved.Remove(input);
+                if (current == previous.Color)
+                {
+                    if (grid != null) grid.ViewBackColor = previous.Original;
+                    else input.ResetBackColor();
+                    return;
+                }
+            }
+            if (!dark || SystemInformation.HighContrast || !current.IsSystemColor) return;
+            var color = System.Drawing.Color.FromArgb(current.ToArgb());
+            if (grid != null) grid.ViewBackColor = color;
+            else input.BackColor = color;
+            Resolved.AddOrUpdate(input, new ResolvedBackground(color, current));
+        }
+
         private const int LvmGetHeader = 0x101F;
         private const uint SwpNoSize = 0x0001;
         private const uint SwpNoMove = 0x0002;
@@ -99,6 +127,7 @@ namespace mRemoteNG.Themes
             if (root.IsDisposed || root.Disposing || root is InterfaceControl || root is AxHost)
                 return;
 
+            ApplyInputBackground(root, dark);
             if (root.IsHandleCreated)
             {
                 IntPtr hwnd = root.Handle;

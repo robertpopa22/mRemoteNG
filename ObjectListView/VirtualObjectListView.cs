@@ -175,31 +175,7 @@ namespace BrightIdeasSoftware
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public override IList CheckedObjects {
-            get {
-                // If we aren't should checkboxes, then no objects can be checked
-                if (!this.GetCheckBoxes())
-                    return new ArrayList();
-
-                // If the data source has somehow vanished, we can't do anything
-                if (this.VirtualListDataSource == null)
-                    return new ArrayList();
-
-                // If a custom check state getter is install, we can't use our check state management
-                // We have to use the (slower) base version.
-                if (this.CheckStateGetter != null)
-                    return base.CheckedObjects;
-
-                // Collect items that are checked AND that still exist in the list.
-                ArrayList objects = new ArrayList();
-                foreach (KeyValuePair<Object, CheckState> kvp in this.CheckStateMap)
-                {
-                    if (kvp.Value == CheckState.Checked && 
-                        (!this.CheckedObjectsMustStillExistInList ||
-                         this.VirtualListDataSource.GetObjectIndex(kvp.Key) >= 0))
-                        objects.Add(kvp.Key);
-                }
-                return objects;
-            }
+            get { return GetVirtualCheckedObjects(); }
             set {
                 if (!this.GetCheckBoxes())
                     return;
@@ -238,6 +214,32 @@ namespace BrightIdeasSoftware
 
                 Debug.WriteLine(String.Format("PERF - Setting virtual CheckedObjects on {2} objects took {0}ms / {1} ticks", sw.ElapsedMilliseconds, sw.ElapsedTicks, this.GetItemCount()));
             }
+        }
+
+        private IList GetVirtualCheckedObjects() {
+            // If we aren't should checkboxes, then no objects can be checked
+            if (!this.GetCheckBoxes())
+                return new ArrayList();
+
+            // If the data source has somehow vanished, we can't do anything
+            if (this.VirtualListDataSource == null)
+                return new ArrayList();
+
+            // If a custom check state getter is install, we can't use our check state management
+            // We have to use the (slower) base version.
+            if (this.CheckStateGetter != null)
+                return base.CheckedObjects;
+
+            // Collect items that are checked AND that still exist in the list.
+            ArrayList objects = new ArrayList();
+            foreach (KeyValuePair<Object, CheckState> kvp in this.CheckStateMap)
+            {
+                if (kvp.Value == CheckState.Checked &&
+                    (!this.CheckedObjectsMustStillExistInList ||
+                     this.VirtualListDataSource.GetObjectIndex(kvp.Key) >= 0))
+                    objects.Add(kvp.Key);
+            }
+            return objects;
         }
 
         /// <summary>

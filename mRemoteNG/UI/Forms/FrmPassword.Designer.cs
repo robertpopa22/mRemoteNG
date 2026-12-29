@@ -28,9 +28,6 @@ namespace mRemoteNG.UI.Forms
 			}
 		}
 
-		//Required by the Windows Form Designer
-		private System.ComponentModel.Container components = null;
-
 		//NOTE: The following procedure is required by the Windows Form Designer
 		//It can be modified using the Windows Form Designer.
 		//Do not modify it using the code editor.
@@ -242,7 +239,6 @@ namespace mRemoteNG.UI.Forms
             this.ClientSize = new System.Drawing.Size(374, 150);
             this.ControlBox = false;
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -258,6 +254,7 @@ namespace mRemoteNG.UI.Forms
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
         private Controls.MrngTextBox txtPassword;
@@ -273,5 +270,8 @@ namespace mRemoteNG.UI.Forms
         private System.Windows.Forms.Panel pnlStrengthFill;
         private Controls.MrngLabel lblStrength;
         private Controls.MrngLabel lblRequirements;
+
+		//Required by the Windows Form Designer
+		private System.ComponentModel.Container components = null;
     }
 }

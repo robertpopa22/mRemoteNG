@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
 using mRemoteNG.Config.Connections;
+using mRemoteNG.Config.Settings.Registry;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Themes;
@@ -136,7 +137,11 @@ namespace mRemoteNG.UI.Forms
         public FrmExport()
         {
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Export_16x);
+            chkUsername.Checked = chkUsername.Enabled = CommonRegistrySettings.AllowExportUsernames;
+            chkPassword.Checked = chkPassword.Enabled = CommonRegistrySettings.AllowExportPasswords;
+            var ownedIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Export_16x);
+            Icon = ownedIcon;
+            Disposed += (_, _) => ownedIcon.Dispose();
             FontOverrider.FontOverride(this);
             SelectedFolder = null;
             SelectedConnection = null;

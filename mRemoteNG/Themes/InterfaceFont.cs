@@ -70,6 +70,90 @@ namespace mRemoteNG.Themes
             return text;
         }
 
+        // A control may inherit a shared or system font. Only release the instances
+        // assigned by this helper, after a successful replacement or on disposal.
+        private sealed class FontOwner
+        {
+            private Font? _owned;
+
+            internal FontOwner(System.ComponentModel.Component component)
+            {
+                component.Disposed += (_, _) => Replace(null);
+            }
+
+            internal void Replace(Font? next)
+            {
+                var old = _owned;
+                _owned = next;
+                old?.Dispose();
+            }
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.ComponentModel.Component, FontOwner> Owners = new();
+
+        internal static void AssignOwned(System.ComponentModel.Component target, Font next)
+        {
+            var owner = Owners.GetValue(target, static component => new FontOwner(component));
+            try
+            {
+                if (target is Control control)
+                    control.Font = next;
+                else if (target is ToolStripItem item)
+                    item.Font = next;
+                else
+                    throw new ArgumentException("Expected a control or menu item.", nameof(target));
+            }
+            catch
+            {
+                next.Dispose();
+                throw;
+            }
+            owner.Replace(next);
+        }
+
+        // Bind native controls to their effective font before the parent changes.
+        // This lets ResetFont drop the native handle instead of inheriting a stale one.
+        internal static void PrepareNativeInputs(Control root, bool dark)
+        {
+            foreach (Control child in root.Controls)
+            {
+                if (child is PropertyGrid)
+                    WindowTitleBar.ApplyInputBackground(child, dark);
+                if (child is Label or TextBoxBase or ListBox or ComboBox or ListView)
+                {
+                    WindowTitleBar.ApplyInputBackground(child, dark);
+                    var effective = child.Font;
+                    if (ReferenceEquals(effective, root.Font))
+                        child.Font = effective;
+                }
+                else if (child is not Form && child.HasChildren)
+                    PrepareNativeInputs(child, dark);
+            }
+        }
+
+        // Native child windows keep an HFONT for an explicit font. Drop it after
+        // close, while the parent can still provide the inherited font.
+        internal static void ReleaseNativeFonts(Control root)
+        {
+            if (root.IsDisposed) return;
+            root.ResetFont();
+            ResetNativeChildren(root);
+
+            static void ResetNativeChildren(Control parent)
+            {
+                foreach (Control child in parent.Controls)
+                {
+                    if (child.IsDisposed) continue;
+                    if (child is PropertyGrid or ToolStrip)
+                        child.ResetFont();
+                    if (child is Label or TextBoxBase or ListBox or ComboBox or ListView)
+                        child.ResetFont();
+                    else if (child is not Form && child.HasChildren)
+                        ResetNativeChildren(child);
+                }
+            }
+        }
+
         public static void Apply(Control root, Font font) => Apply(root, font, layoutWhenUnchanged: true);
 
         /// <summary>
@@ -132,7 +216,7 @@ namespace mRemoteNG.Themes
             bool symbol = string.Equals(control.Font.FontFamily.Name, "Marlett", StringComparison.OrdinalIgnoreCase);
             if (!arrow && !symbol && !Same(control.Font, font))
             {
-                control.Font = (Font)font.Clone();
+                AssignOwned(control, (Font)font.Clone());
                 changed = true;
             }
             if (control.ContextMenuStrip != null)
@@ -149,7 +233,7 @@ namespace mRemoteNG.Themes
             bool changed = false;
             if (!Same(strip.Font, font))
             {
-                strip.Font = (Font)font.Clone();
+                AssignOwned(strip, (Font)font.Clone());
                 changed = true;
             }
             foreach (ToolStripItem item in strip.Items)
@@ -162,7 +246,7 @@ namespace mRemoteNG.Themes
             bool changed = false;
             if (!Same(item.Font, font))
             {
-                item.Font = (Font)font.Clone();
+                AssignOwned(item, (Font)font.Clone());
                 changed = true;
             }
             if (item is ToolStripDropDownItem drop)

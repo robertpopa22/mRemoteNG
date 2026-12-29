@@ -59,6 +59,11 @@ namespace mRemoteNG.UI.Window
             WindowType = WindowType.Connection;
             DockPnl = panel;
             InitializeComponent();
+            // The designer assigns the panel's own resource icon. Keep ownership of that instance
+            // even if another icon is assigned later.
+            var panelIcon = Icon;
+            if (panelIcon != null)
+                Disposed += (_, _) => panelIcon.Dispose();
             SetEventHandlers();
             // ReSharper disable once VirtualMemberCallInConstructor
             Text = formText;
@@ -799,14 +804,19 @@ namespace mRemoteNG.UI.Window
 
                 string tabToolTip = BuildTabToolTip(connectionInfo);
 
+                var sessionIcon = ConnectionIcon.FromString(connectionInfo.Icon);
                 ConnectionTab conTab = new()
                 {
                     Tag = connectionInfo,
                     DockAreas = DockAreas.Document | DockAreas.Float,
-                    Icon = ConnectionIcon.FromString(connectionInfo.Icon),
+                    Icon = sessionIcon,
                     TabText = titleText,
                     TabPageContextMenuStrip = cmenTab
                 };
+
+                // FromString opens a private icon for this tab. The form only borrows it.
+                if (sessionIcon != null)
+                    conTab.Disposed += (_, _) => sessionIcon.Dispose();
 
                 conTab.DockHandler.ToolTipText = tabToolTip;
 
@@ -1615,7 +1625,7 @@ namespace mRemoteNG.UI.Window
                 ConnectionTab? selectedTab = GetSelectedTab();
                 if (selectedTab == null) return;
 
-                Image? screenshot = MiscTools.TakeScreenshot(selectedTab);
+                using Image? screenshot = MiscTools.TakeScreenshot(selectedTab);
                 if (screenshot == null) return;
 
                 string connectionName = selectedTab.TabText.Replace("&&", "&", StringComparison.Ordinal);
@@ -1632,7 +1642,6 @@ namespace mRemoteNG.UI.Window
 
                 string filePath = System.IO.Path.Combine(screenshotDir, fileName);
                 screenshot.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
-                screenshot.Dispose();
 
                 Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
                     $"Screenshot saved: {filePath}");

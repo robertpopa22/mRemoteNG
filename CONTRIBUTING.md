@@ -7,10 +7,10 @@ This guide covers the Windows Community Edition. See the [dependency inventory](
 ### Prerequisites
 
 - **Windows 10/11** (mRemoteNG is a Windows-only WinForms application)
-- **Visual Studio 2026 or its Build Tools** with the following workloads:
+- **Visual Studio 2026 or its Build Tools (18.12+)** with the following workloads:
   - .NET desktop development
   - Desktop development with C++  (for COM reference support)
-- **.NET 10 SDK** on the current .NET 10 servicing release
+- **.NET 11 SDK** on the current .NET 11 servicing release
 - **Git for Windows** and **PowerShell 7**
 
 ### Building
@@ -38,6 +38,12 @@ msbuild mRemoteNGTests\mRemoteNGTests.csproj -restore -m "-verbosity:minimal" "-
 # Run tests (use the DLL path, not the .csproj)
 dotnet test "mRemoteNGTests\bin\x64\Release\mRemoteNGTests.dll" --verbosity normal
 ```
+
+### Updating dependencies
+
+When an upgrade removes an API, check the maintainer's migration notes and identify the component that actually calls it. Test the supported replacement against the existing behaviour. For a transitive dependency, check whether the project uses the feature that brought it in. Record the evidence and any remaining compatibility limits in the [dependency inventory](docs/DEPENDENCIES.md).
+
+Build all three Windows targets. Verify the app, native clients and loader DLLs against their target architectures. Run the shipping tests on each matching host. A cross-build alone cannot show whether Windows can start the package or embed a terminal session.
 
 ## Branch Naming Convention
 

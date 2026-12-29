@@ -108,14 +108,15 @@ paths, because a successful no-op rule does not prove that relevant code parsed.
 
 ## Stryker.NET mutation pilot
 
-Requires the .NET 10 SDK and PowerShell. No hosted account or dashboard is used:
+Requires the .NET 11 SDK and PowerShell. No hosted account or dashboard is used:
 
 ```powershell
 pwsh -NoProfile -File ./scripts/run-mutation-tests.ps1 -OutputDirectory "$env:TEMP/mRemoteNG-mutation"
 ```
 
-The local tool manifest pins Stryker.NET 5.2.0. On 24 December 2026 the
-three-module pilot scored **99.18%**. Of 425 generated mutants, 359 were killed,
+The local tool manifest pins Stryker.NET 5.2.0. On 29 December 2026, the
+three-module pilot scored **99.18%** with .NET SDK 11.0.101. Of 425 generated
+mutants, 359 were killed,
 5 timed out and 3 survived. The denominator excludes 36 ignored mutants and
 22 compile errors. No mutants were uncovered. Earlier results below use a
 different tool version and generated set.

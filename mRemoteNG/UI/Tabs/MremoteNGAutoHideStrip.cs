@@ -199,10 +199,10 @@ namespace mRemoteNG.UI.Tabs
             if (rectTabStrip.IsEmpty)
                 return;
 
-            Matrix matrixIdentity = g.Transform;
+            using Matrix matrixIdentity = g.Transform;
             if (dockState == DockState.DockLeftAutoHide || dockState == DockState.DockRightAutoHide)
             {
-                Matrix matrixRotated = new();
+                using Matrix matrixRotated = new();
                 matrixRotated.RotateAt(90, new PointF(rectTabStrip.X + (float)rectTabStrip.Height / 2,
                                                       rectTabStrip.Y + (float)rectTabStrip.Height / 2));
                 g.Transform = matrixRotated;
@@ -323,7 +323,8 @@ namespace mRemoteNG.UI.Tabs
 
                         using (Icon rotatedIcon = new(icon, 16, 16))
                         {
-                            g.DrawImage(rotatedIcon.ToBitmap(), rotationPoints);
+                            using var bitmap = rotatedIcon.ToBitmap();
+                            g.DrawImage(bitmap, rotationPoints);
                         }
                     }
                     else
@@ -340,12 +341,13 @@ namespace mRemoteNG.UI.Tabs
                 rectText = RtlTransform(GetTransformedRectangle(dockState, rectText), dockState);
 
                 Color textColor = DockPanel.Theme.Skin.AutoHideStripSkin.TabGradient.TextColor;
+                using var textBrush = new SolidBrush(textColor);
 
                 if (dockState == DockState.DockLeftAutoHide || dockState == DockState.DockRightAutoHide)
-                    g.DrawString(content.DockHandler.TabText, TextFont, new SolidBrush(textColor), rectText,
+                    g.DrawString(content.DockHandler.TabText, TextFont, textBrush, rectText,
                                  StringFormatTabVertical);
                 else
-                    g.DrawString(content.DockHandler.TabText, TextFont, new SolidBrush(textColor), rectText,
+                    g.DrawString(content.DockHandler.TabText, TextFont, textBrush, rectText,
                                  StringFormatTabHorizontal);
 
                 // Set rotate back

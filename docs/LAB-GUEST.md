@@ -1,4 +1,4 @@
-﻿# Lab guest — running UI scenarios on the isolated VM, step by step
+# Lab guest — running UI scenarios on the isolated VM, step by step
 
 The lab guest is a throwaway Windows VM on the maintainer's Hyper-V host. It exists for the
 checks a developer desktop cannot give an honest answer to: anything that needs a real mouse,
@@ -81,6 +81,21 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File lab-run.ps1 -NoDeploy -Filter "Ful
   a hang.
 
 The exit code is 0 only when every selected scenario passed.
+
+### Resource retention and shutdown
+
+Use a separate run for each explicit stress check. NUnit can omit explicit tests when the filter also selects ordinary tests. Confirm the test name and count in the TRX, including when the runner reports success.
+
+```powershell
+./lab-run.ps1 -NoBuild -Artifacts -Filter 'Name=MainWindowExitsCleanlyOneHundredTimes'
+./lab-run.ps1 -NoBuild -Artifacts -Filter 'Name=Retention_frmTaskDialog'
+./lab-run.ps1 -NoBuild -Artifacts -Filter 'Name=AlternateOpticalGlassAndFontSize'
+./lab-run.ps1 -NoBuild -Artifacts -Filter 'FullyQualifiedName~RdpSessionMemory'
+```
+
+The main-window test checks every process exit code. The other lifetime tests warm the renderer and counters for six cycles and then measure 100 cycles. They record GDI and USER counts before collection and check retained objects, handles and private memory after collection. Keep failed runs alongside any repeat results.
+
+The RDP checks require the Windows target. They compare 14 completed logins per scenario with the Microsoft control, including certificate prompts. The default 130-minute wait accommodates the measured settle intervals. A timeout ends monitoring and can leave the task running. Check the guest before another deployment. The RDP series uses no forced collection or automatic process restart.
 
 ## 4. Read the result
 

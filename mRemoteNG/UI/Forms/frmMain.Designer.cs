@@ -13,6 +13,14 @@ namespace mRemoteNG.UI.Forms
 			{
 				if (disposing)
 				{
+                    if (_themeManager != null)
+                        _themeManager.ThemeChanged -= ApplyTheme;
+                    if (_advancedWindowMenu != null)
+                        Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= _advancedWindowMenu.OnDisplayChanged;
+                    Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+                    Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+                    _autoLockTimer.Dispose();
+                    _runtimeDiagnosticsPulseTimer.Dispose();
                     if(components != null)
                         components.Dispose();
 
@@ -239,7 +247,6 @@ namespace mRemoteNG.UI.Forms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1129, 571);
             this.Controls.Add(this.tsContainer);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.msMain;
             this.MinimumSize = new System.Drawing.Size(400, 400);
@@ -261,6 +268,7 @@ namespace mRemoteNG.UI.Forms
             this.tsContainer.ResumeLayout(false);
             this.tsContainer.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point));
 		}
 
 

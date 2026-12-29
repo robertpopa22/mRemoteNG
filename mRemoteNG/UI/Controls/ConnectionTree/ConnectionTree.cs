@@ -119,6 +119,9 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
         {
             if (disposing)
             {
+                if (_connectionTreeModel != null)
+                    UnregisterModelUpdateHandlers(_connectionTreeModel);
+                _contextMenu?.Dispose();
                 components?.Dispose();
                 _statusImageList?.Dispose();
                 _slowClickRenameHandler?.Dispose();

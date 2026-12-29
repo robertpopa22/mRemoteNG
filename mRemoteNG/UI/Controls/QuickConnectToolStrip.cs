@@ -321,6 +321,7 @@ namespace mRemoteNG.UI.Controls
             try
             {
                 if (!disposing) return;
+                _themeManager.ThemeChanged -= ApplyTheme;
                 components?.Dispose();
             }
             finally

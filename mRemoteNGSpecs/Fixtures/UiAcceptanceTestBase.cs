@@ -303,10 +303,10 @@ namespace mRemoteNGSpecs.Fixtures
         /// surface as a misleading product symptom, an unrecognised dialog fails the test here, with
         /// its own title and message in the failure.
         /// </summary>
-        protected void AnswerExpectedPrompts(TimeSpan? waitFor = null)
+        protected void AnswerExpectedPrompts(TimeSpan? waitFor = null, Action<Support.ModalDialogs.Dialog>? onAnswered = null)
         {
             Support.ModalDialogs.Dialog[] unhandled =
-                Support.ModalDialogs.AnswerExpectedPrompts(Driver, TestContext.Out.WriteLine, waitFor);
+                Support.ModalDialogs.AnswerExpectedPrompts(Driver, TestContext.Out.WriteLine, waitFor, onAnswered);
 
             if (unhandled.Length == 0)
                 return;
@@ -327,7 +327,7 @@ namespace mRemoteNGSpecs.Fixtures
         protected void RestartApplication(bool clickCloseButton = false)
         {
             bool exited = CloseApplicationAndWaitForExit(clickCloseButton: clickCloseButton);
-            Assert.That(exited, Is.True, "the application did not exit, so it never wrote its settings");
+            AssertExitedCleanly(exited, "application restart");
 
             Driver.Dispose();
             Driver = new AppDriver(Deployment.ExecutablePath);

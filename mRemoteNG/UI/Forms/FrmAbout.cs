@@ -23,6 +23,8 @@ namespace mRemoteNG.UI.Forms
         public frmAbout()
         {
             InitializeComponent();
+            foreach (Control control in page.Controls)
+                if (control is Label label) label.UseMnemonic = false;
             SetWindowGlyph(Properties.Resources.UIAboutBox_16x);
             ApplyLanguage();
             ApplyTheme();
@@ -30,8 +32,13 @@ namespace mRemoteNG.UI.Forms
 
         // The live figures below are rewritten mechanically by scripts/sync-readme-metrics.py
         // (the same pass that keeps README.md honest) - do not hand-edit the numbers.
-        private const string LiveStats = "4,240 automated checks · analyzer checks enabled · 121 external reports closed";
+        private const string LiveStats = "4,253 automated checks · analyzer checks enabled · 121 external reports closed";
         private string[] _buildDetails = [];
+
+        private void LogoSizeChanged(object? sender, EventArgs e) => pbLogo.Invalidate();
+
+        private void OpenQodoProgram(object? sender, LinkLabelLinkClickedEventArgs e) =>
+            OpenUrl("https://docs.qodo.ai/open-source-program");
 
         private void ApplyLanguage()
         {
@@ -105,6 +112,12 @@ namespace mRemoteNG.UI.Forms
 
         private Font? _heading;
         private Font? _body;
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            page.Layout -= LayoutPage;
+            base.OnFormClosed(e);
+        }
 
         protected override void Dispose(bool disposing)
         {

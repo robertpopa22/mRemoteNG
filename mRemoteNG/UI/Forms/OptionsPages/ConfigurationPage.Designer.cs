@@ -21,8 +21,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
         }
 
-        private System.ComponentModel.Container components = null;
-
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
@@ -168,5 +166,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private MrngButton btnBrowseExtAppsFile;
         private MrngLabel lblPortableInfo;
         private MrngLabel lblConfigurationRestartRequired;
+
+        private System.ComponentModel.Container components = null;
     }
 }

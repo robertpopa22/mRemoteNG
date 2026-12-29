@@ -1,13 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>annotations</Nullable>
     <IsPackable>false</IsPackable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+  <Import Project="../../tests/NUnit.VSTest.props" />
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" />
-    <PackageReference Include="NUnit3TestAdapter" />
     <ProjectReference Include="Source/mRemoteNGMutationSource.csproj" />
     <!-- Reuse the fixtures without loading the WinForms suite's assembly-wide setup. -->
     <Compile Include="../../mRemoteNGTests/Tools/MainWindowPlacementTests.cs" Link="MainWindowPlacementTests.cs" />

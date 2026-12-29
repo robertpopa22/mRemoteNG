@@ -8,13 +8,6 @@ namespace mRemoteNG.UI.Window
     public partial class ConnectionTreeWindow : BaseWindow
 	{
         #region  Windows Form Designer generated code
-		internal System.Windows.Forms.MenuStrip msMain;
-		internal System.Windows.Forms.ToolStripMenuItem mMenViewExpandAllFolders;
-		internal System.Windows.Forms.ToolStripMenuItem mMenViewCollapseAllFolders;
-		internal System.Windows.Forms.ToolStripMenuItem mMenSort;
-		internal System.Windows.Forms.ToolStripMenuItem mMenAddConnection;
-		internal System.Windows.Forms.ToolStripMenuItem mMenAddFolder;
-		public System.Windows.Forms.TreeView tvConnections;
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -218,7 +211,6 @@ namespace mRemoteNG.UI.Window
             this.Controls.Add(this.ConnectionTree);
             this.Controls.Add(this.searchBoxLayoutPanel);
             this.Controls.Add(this.msMain);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HideOnClose = true;
             this.Name = "ConnectionTreeWindow";
             this.TabText = "Connections";
@@ -232,6 +224,7 @@ namespace mRemoteNG.UI.Window
             this.searchBoxLayoutPanel.ResumeLayout(false);
             this.searchBoxLayoutPanel.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
             this.PerformLayout();
 
 		}
@@ -244,5 +237,13 @@ namespace mRemoteNG.UI.Window
         internal Controls.MrngSearchBox txtSearch;
         public System.Windows.Forms.TableLayoutPanel searchBoxLayoutPanel;
         internal System.Windows.Forms.ToolStripMenuItem mMenFavorites;
+
+		internal System.Windows.Forms.MenuStrip msMain;
+		internal System.Windows.Forms.ToolStripMenuItem mMenViewExpandAllFolders;
+		internal System.Windows.Forms.ToolStripMenuItem mMenViewCollapseAllFolders;
+		internal System.Windows.Forms.ToolStripMenuItem mMenSort;
+		internal System.Windows.Forms.ToolStripMenuItem mMenAddConnection;
+		internal System.Windows.Forms.ToolStripMenuItem mMenAddFolder;
+		public System.Windows.Forms.TreeView tvConnections;
     }
 }

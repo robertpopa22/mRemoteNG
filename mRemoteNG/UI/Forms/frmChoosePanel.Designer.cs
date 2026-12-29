@@ -22,9 +22,6 @@ namespace mRemoteNG.UI.Forms
 			}
 		}
 		
-		//Required by the Windows Form Designer
-		private System.ComponentModel.Container components = null;
-		
 		//NOTE: The following procedure is required by the Windows Form Designer
 		//It can be modified using the Windows Form Designer.
 		//Do not modify it using the code editor.
@@ -89,7 +86,6 @@ namespace mRemoteNG.UI.Forms
             this.Controls.Add(this.btnNew);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.cbPanels);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -99,11 +95,15 @@ namespace mRemoteNG.UI.Forms
             this.Text = "Select Panel";
             this.Load += new System.EventHandler(this.frmChoosePanel_Load);
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
 		internal MrngComboBox cbPanels;
 		internal MrngButton btnOK;
 		internal Controls.MrngLabel lblDescription;
 		internal MrngButton btnNew;
+
+		//Required by the Windows Form Designer
+		private System.ComponentModel.Container components = null;
 	}
 }

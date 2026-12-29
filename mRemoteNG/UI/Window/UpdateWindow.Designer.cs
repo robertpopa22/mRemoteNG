@@ -7,15 +7,6 @@ namespace mRemoteNG.UI.Window
     public partial class UpdateWindow
     {
         #region  Windows Form Designer generated code
-        internal Controls.MrngLabel lblStatus;
-        internal Controls.MrngTextBox txtChangeLog;
-        internal Controls.MrngLabel lblChangeLogLabel;
-        internal Controls.MrngLabel lblLatestVersionLabel;
-        internal Controls.MrngLabel lblInstalledVersionLabel;
-        internal Controls.MrngLabel lblLatestVersion;
-        internal Controls.MrngLabel lblInstalledVersion;
-        internal MrngButton btnCheckForUpdate;
-
         private void InitializeComponent()
         {
             btnCheckForUpdate = new MrngButton();
@@ -176,7 +167,6 @@ namespace mRemoteNG.UI.Window
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             ClientSize = new System.Drawing.Size(734, 418);
             Controls.Add(tableLayoutPanel1);
-            Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             Name = "UpdateWindow";
             TabText = "Update";
             Text = "Update";
@@ -184,10 +174,20 @@ namespace mRemoteNG.UI.Window
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point));
         }
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         internal MrngButton btnDownload;
+
+        internal Controls.MrngLabel lblStatus;
+        internal Controls.MrngTextBox txtChangeLog;
+        internal Controls.MrngLabel lblChangeLogLabel;
+        internal Controls.MrngLabel lblLatestVersionLabel;
+        internal Controls.MrngLabel lblInstalledVersionLabel;
+        internal Controls.MrngLabel lblLatestVersion;
+        internal Controls.MrngLabel lblInstalledVersion;
+        internal MrngButton btnCheckForUpdate;
     }
 }

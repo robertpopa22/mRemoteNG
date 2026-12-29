@@ -1,0 +1,18 @@
+<Project>
+  <!-- We run VSTest against the compiled DLL. Restore NUnit's adapter as a tool,
+       without referencing the optional Microsoft.Testing.Platform bridge or its telemetry.
+       Keep the adapter's own VSTest file list, including its engine assemblies. -->
+  <PropertyGroup>
+    <NUnitAdapterPath>$(NuGetPackageRoot)/nunit3testadapter/$(NUnitAdapterVersion)/build/net8.0</NUnitAdapterPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="NUnit3TestAdapter" Version="[$(NUnitAdapterVersion)]" />
+    <PackageReference Include="Microsoft.TestPlatform.AdapterUtilities" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" PrivateAssets="all" />
+  </ItemGroup>
+  <Import Project="$(NUnitAdapterPath)/NUnit3TestAdapter.props" Condition="Exists('$(NUnitAdapterPath)/NUnit3TestAdapter.props')" />
+  <Import Project="$(NUnitAdapterPath)/NUnit3TestAdapter.targets" Condition="Exists('$(NUnitAdapterPath)/NUnit3TestAdapter.targets')" />
+  <Target Name="CheckNUnitAdapter" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(NUnitAdapterPath)/NUnit3TestAdapter.targets') or !Exists('$(NUnitAdapterPath)/NUnit3TestAdapter.props')" Text="Restore NUnit3TestAdapter and check its VSTest build assets." />
+  </Target>
+</Project>

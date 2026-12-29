@@ -24,9 +24,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
         }
 
-        //Required by the Windows Form Designer
-        private System.ComponentModel.Container components = null;
-
         //NOTE: The following procedure is required by the Windows Form Designer
         //It can be modified using the Windows Form Designer.
         //Do not modify it using the code editor.
@@ -279,5 +276,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         internal MrngCheckBox chkShowPortScan;
         internal MrngCheckBox chkShowPuttySavedSessions;
         internal MrngCheckBox chkRdpNetworkAutoDetect;
+
+        //Required by the Windows Form Designer
+        private System.ComponentModel.Container components = null;
     }
 }

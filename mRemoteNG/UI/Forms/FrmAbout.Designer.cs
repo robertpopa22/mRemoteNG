@@ -5,6 +5,38 @@ namespace mRemoteNG.UI.Forms
 {
     public partial class frmAbout
     {
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScroll = true;
+            ClientSize = new Size(800, 640);
+            Name = "frmAbout";
+            page.Controls.AddRange(new Control[] {
+                pbLogo, lblVersion, lblStats,
+                lblForkHeader, llForkGitHub, llForkReleases, llForkChangelog, lblStory,
+                lblMaintainedBy, llMaintainerWebsite,
+                lblOriginalHeader, llCredits, llChangelog, llLicense, lblCopyright, lblLicense,
+                divider, llStar, llDonate, lblStarAsk
+            });
+
+            pbLogo.Paint += PaintBrand;
+            pbLogo.SizeChanged += LogoSizeChanged;
+            llLicense.LinkClicked += llLicense_LinkClicked;
+            llChangelog.LinkClicked += llChangelog_LinkClicked;
+            llCredits.LinkClicked += llCredits_LinkClicked;
+            llForkGitHub.LinkClicked += llForkGitHub_LinkClicked;
+            llForkReleases.LinkClicked += llForkReleases_LinkClicked;
+            llForkChangelog.LinkClicked += llForkChangelog_LinkClicked;
+            llMaintainerWebsite.LinkClicked += llMaintainerWebsite_LinkClicked;
+            llDonate.LinkClicked += llDonate_LinkClicked;
+            llStar.LinkClicked += llStar_LinkClicked;
+            lblStarAsk.LinkClicked += OpenQodoProgram;
+            Controls.Add(page);
+            ResumeLayout(false);
+        }
+
         private readonly UserControl page = new() { Dock = DockStyle.Top, AutoScaleMode = AutoScaleMode.None };
         private readonly PictureBox pbLogo = new() { Name = nameof(pbLogo), TabStop = false };
         private readonly Label lblVersion = new() { Name = nameof(lblVersion), TextAlign = ContentAlignment.MiddleCenter };
@@ -26,39 +58,5 @@ namespace mRemoteNG.UI.Forms
         private readonly LinkLabel llStar = new() { Name = nameof(llStar) };
         private readonly LinkLabel llDonate = new() { Name = nameof(llDonate) };
         private readonly Panel divider = new() { TabStop = false };
-
-        private void InitializeComponent()
-        {
-            SuspendLayout();
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-            AutoScroll = true;
-            ClientSize = new Size(800, 640);
-            Name = "frmAbout";
-            page.Controls.AddRange([
-                pbLogo, lblVersion, lblStats,
-                lblForkHeader, llForkGitHub, llForkReleases, llForkChangelog, lblStory,
-                lblMaintainedBy, llMaintainerWebsite,
-                lblOriginalHeader, llCredits, llChangelog, llLicense, lblCopyright, lblLicense,
-                divider, llStar, llDonate, lblStarAsk
-            ]);
-            foreach (Control control in page.Controls)
-                if (control is Label label) label.UseMnemonic = false;
-
-            pbLogo.Paint += PaintBrand;
-            pbLogo.SizeChanged += (_, _) => pbLogo.Invalidate();
-            llLicense.LinkClicked += llLicense_LinkClicked;
-            llChangelog.LinkClicked += llChangelog_LinkClicked;
-            llCredits.LinkClicked += llCredits_LinkClicked;
-            llForkGitHub.LinkClicked += llForkGitHub_LinkClicked;
-            llForkReleases.LinkClicked += llForkReleases_LinkClicked;
-            llForkChangelog.LinkClicked += llForkChangelog_LinkClicked;
-            llMaintainerWebsite.LinkClicked += llMaintainerWebsite_LinkClicked;
-            llDonate.LinkClicked += llDonate_LinkClicked;
-            llStar.LinkClicked += llStar_LinkClicked;
-            lblStarAsk.LinkClicked += (_, _) => OpenUrl("https://docs.qodo.ai/open-source-program");
-            Controls.Add(page);
-            ResumeLayout(false);
-        }
     }
 }

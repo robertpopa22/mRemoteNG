@@ -14,6 +14,7 @@ namespace mRemoteNG.UI.Controls
     internal class MrngNumericUpDown : NumericUpDown
     {
         private readonly ThemeManager _themeManager;
+        private Control? _nativeButtons;
         private MrngButton? Up;
         private MrngButton? Down;
 
@@ -26,7 +27,11 @@ namespace mRemoteNG.UI.Controls
         protected override void Dispose(bool disposing)
         {
             if (disposing)
+            {
                 ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+                _nativeButtons?.Dispose();
+                _nativeButtons = null;
+            }
             base.Dispose(disposing);
         }
 
@@ -56,7 +61,12 @@ namespace mRemoteNG.UI.Controls
                 {
                     //Remove those non-themable buttons
                     if (Controls[i].GetType().ToString().Equals("System.Windows.Forms.UpDownBase+UpDownButtons", StringComparison.Ordinal))
-                        Controls.Remove(Controls[i]);
+                    {
+                        // UpDownBase still uses the original buttons for layout while alive.
+                        _nativeButtons = Controls[i];
+                        Controls.RemoveAt(i--);
+                        continue;
+                    }
 
                     /* This is a bit of a hack.
                      * But if we have the buttons that we created already, redraw/return and don't add any more...
@@ -180,10 +190,10 @@ namespace mRemoteNG.UI.Controls
             //Fix Border
             if (BorderStyle != BorderStyle.None)
                 if (_themeManager.ActiveTheme.ExtendedPalette is { } borderPalette)
-                    e.Graphics.DrawRectangle(
-                                             new Pen(borderPalette.getColor("TextBox_Border"),
-                                                     1), 0, 0, Width - 1,
-                                             Height - 1);
+                {
+                    using var border = new Pen(borderPalette.getColor("TextBox_Border"), 1);
+                    e.Graphics.DrawRectangle(border, 0, 0, Width - 1, Height - 1);
+                }
         }
 
         private void InitializeComponent()

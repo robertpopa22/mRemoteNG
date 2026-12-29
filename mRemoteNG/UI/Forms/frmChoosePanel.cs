@@ -16,7 +16,9 @@ namespace mRemoteNG.UI.Forms
         public FrmChoosePanel()
         {
             InitializeComponent();
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Panel_16x);
+            var ownedIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Panel_16x);
+            Icon = ownedIcon;
+            Disposed += (_, _) => ownedIcon.Dispose();
         }
 
         public string Panel

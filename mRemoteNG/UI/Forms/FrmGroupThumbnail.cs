@@ -274,6 +274,7 @@ namespace mRemoteNG.UI.Forms
                 MouseLeave += OnChildMouseLeave;
 
                 LoadIcon();
+                _icon.Disposed += (_, _) => _icon.Image?.Dispose();
                 UpdateStatus();
             }
 
@@ -281,7 +282,7 @@ namespace mRemoteNG.UI.Forms
             {
                 if (!string.IsNullOrEmpty(_connection.Icon))
                 {
-                    var icon = ConnectionIcon.FromString(_connection.Icon);
+                    using var icon = ConnectionIcon.FromString(_connection.Icon);
                     if (icon != null)
                     {
                         _icon.Image = icon.ToBitmap();

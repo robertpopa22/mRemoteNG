@@ -130,7 +130,7 @@ namespace mRemoteNG.UI.Window
             _pGrid.Dock = DockStyle.Fill;
             _pGrid.BrowsableProperties = null!;
             _pGrid.ContextMenuStrip = PropertyGridContextMenu;
-            _pGrid.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, Convert.ToByte(0));
+            InterfaceFont.AssignOwned(_pGrid, new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0));
             _pGrid.HiddenAttributes = null!;
             _pGrid.HiddenProperties = null!;
             _pGrid.Name = "_pGrid";
@@ -248,7 +248,7 @@ namespace mRemoteNG.UI.Window
             Controls.Add(_gridHost);
             _gridHost.ClientSizeChanged += PGrid_Resize;
             _pGrid.FontChanged += PGrid_Resize;
-            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, Convert.ToByte(0));
+            InterfaceFont.AssignOwned(this, new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0));
             HideOnClose = true;
             Name = "ConfigWindow";
             TabText = @"Config";
@@ -498,39 +498,27 @@ namespace mRemoteNG.UI.Window
                 !_pGrid.IsShowingDefaultProperties &&
                 !_pGrid.RootNodeSelected;
 
-            _btnIcon.Image = _btnIcon.Enabled && _pGrid.SelectedConnectionInfo?.Icon != null
-                ? ConnectionIcon
-                    .FromString(_pGrid.SelectedConnectionInfo.Icon)?
-                    .ToBitmap()
-                : null;
+            SetConnectionIcon(_btnIcon.Enabled ? _pGrid.SelectedConnectionInfo?.Icon : null);
+        }
+
+        private Bitmap? _connectionBitmap;
+
+        private bool SetConnectionIcon(string? iconName, bool requireIcon = false)
+        {
+            using Icon? icon = string.IsNullOrEmpty(iconName) ? null : ConnectionIcon.FromString(iconName);
+            if (requireIcon && icon == null) return false;
+            Bitmap? previous = _connectionBitmap;
+            _btnIcon.Image = _connectionBitmap = icon?.ToBitmap();
+            previous?.Dispose();
+            return true;
         }
 
         private void AddToolStripItems()
         {
             try
             {
-                ToolStrip customToolStrip = new();
-                customToolStrip.Items.Add(_btnShowProperties);
-                customToolStrip.Items.Add(_btnShowInheritance);
-                customToolStrip.Items.Add(_btnShowDefaultProperties);
-                customToolStrip.Items.Add(_btnShowDefaultInheritance);
-                customToolStrip.Items.Add(_btnPresets);
-                customToolStrip.Items.Add(_btnHostStatus);
-                customToolStrip.Items.Add(_btnIcon);
-                customToolStrip.Show();
-
-                ToolStrip propertyGridToolStrip = new();
-
-                ToolStrip? toolStrip = null;
-                foreach (Control control in _pGrid.Controls)
-                {
-                    toolStrip = control as ToolStrip;
-                    if (toolStrip == null) continue;
-                    propertyGridToolStrip = toolStrip;
-                    break;
-                }
-
-                if (toolStrip == null)
+                var propertyGridToolStrip = _pGrid.Controls.OfType<ToolStrip>().FirstOrDefault();
+                if (propertyGridToolStrip == null)
                 {
                     Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg,
                                                         Language.CouldNotFindToolStripInFilteredPropertyGrid, true);
@@ -548,10 +536,11 @@ namespace mRemoteNG.UI.Window
                 // Hide the "Property Pages" button
                 propertyGridToolStrip.Items[_originalPropertyGridToolStripItemCount - 1].Visible = false;
 
-                int expectedToolStripItemCount = _originalPropertyGridToolStripItemCount + customToolStrip.Items.Count;
-                if (propertyGridToolStrip.Items.Count == expectedToolStripItemCount) return;
-                propertyGridToolStrip.AllowMerge = true;
-                ToolStripManager.Merge(customToolStrip, propertyGridToolStrip);
+                ToolStripItem[] items = [_btnShowProperties, _btnShowInheritance, _btnShowDefaultProperties,
+                    _btnShowDefaultInheritance, _btnPresets, _btnHostStatus, _btnIcon];
+                foreach (var item in items)
+                    if (!propertyGridToolStrip.Items.Contains(item))
+                        propertyGridToolStrip.Items.Add(item);
             }
             catch (Exception ex)
             {
@@ -805,11 +794,7 @@ namespace mRemoteNG.UI.Window
                 string? changedPropertyName = e.ChangedItem?.PropertyDescriptor?.Name;
                 if (changedPropertyName == nameof(ConnectionInfo.Icon) || e.ChangedItem?.Label == Language.Icon)
                 {
-                    Icon? conIcon = _pGrid.SelectedConnectionInfo != null
-                        ? ConnectionIcon.FromString(_pGrid.SelectedConnectionInfo.Icon)
-                        : null;
-                    if (conIcon != null)
-                        _btnIcon.Image = conIcon.ToBitmap();
+                    SetConnectionIcon(_pGrid.SelectedConnectionInfo?.Icon);
                 }
                 else if (changedPropertyName == nameof(ConnectionInfo.Hostname) || e.ChangedItem?.Label == Language.HostnameIp)
                 {
@@ -895,10 +880,11 @@ namespace mRemoteNG.UI.Window
 
                 foreach (string iStr in ConnectionIcon.Icons)
                 {
+                    using var menuIcon = ConnectionIcon.FromString(iStr);
                     ToolStripMenuItem tI = new()
                     {
                         Text = iStr,
-                        Image = ConnectionIcon.FromString(iStr)?.ToBitmap()
+                        Image = menuIcon?.ToBitmap()
                     };
                     tI.Click += IconMenu_Click;
 
@@ -931,6 +917,8 @@ namespace mRemoteNG.UI.Window
             {
                 _themeManager = null;
                 ClearIconMenuItems();
+                _connectionBitmap?.Dispose();
+                _connectionBitmap = null;
                 _components?.Dispose();
             }
 
@@ -948,10 +936,7 @@ namespace mRemoteNG.UI.Window
                 string? iconName = selectedMenuItem.Text;
                 if (string.IsNullOrEmpty(iconName)) return;
 
-                Icon? connectionIcon = ConnectionIcon.FromString(iconName);
-                if (connectionIcon == null) return;
-
-                _btnIcon.Image = connectionIcon.ToBitmap();
+                if (!SetConnectionIcon(iconName, requireIcon: true)) return;
 
                 // Update ALL selected objects if they are ConnectionInfo
                 var objects = _pGrid.SelectedObjects ?? new[] { _pGrid.SelectedObject };

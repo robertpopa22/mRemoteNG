@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection.PortableExecutable;
+using System.Runtime.InteropServices;
+using mRemoteNG.App.Info;
+using mRemoteNG.App.Update;
 using System.Text.Json;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -36,15 +40,41 @@ namespace mRemoteNGTests.App
             if (dir == null)
                 return null;
 
-            string[] candidates =
-            [
-                Path.Combine(dir.FullName, "mRemoteNG", "bin", "x64", "Release"),
-                Path.Combine(dir.FullName, "mRemoteNG", "bin", "x86", "Release"),
-                Path.Combine(dir.FullName, "mRemoteNG", "bin", "Release"),
-            ];
+            string candidate = Path.Combine(dir.FullName, "mRemoteNG", "bin", GeneralAppInfo.ProcessPlatform, "Release");
+            return File.Exists(Path.Combine(candidate, "mRemoteNG.deps.json")) ? candidate : null;
+        }
 
-            return candidates.FirstOrDefault(
-                c => File.Exists(Path.Combine(c, "mRemoteNG.deps.json")));
+        [TestCase(Architecture.X86, "x86")]
+        [TestCase(Architecture.X64, "x64")]
+        [TestCase(Architecture.Arm64, "arm64")]
+        public void RuntimePrerequisitesMatchProcessArchitecture(Architecture processArchitecture, string expected)
+        {
+            string platform = GeneralAppInfo.PlatformName(processArchitecture);
+            Assert.That(platform, Is.EqualTo(expected));
+            Assert.That(VCppRuntimeCheck.RuntimeKey(platform), Does.EndWith(@"\VC\Runtimes\" + expected));
+            Assert.That(VCppRuntimeCheck.DownloadUrl(platform), Is.EqualTo($"https://aka.ms/vc14/vc_redist.{expected}.exe"));
+        }
+
+        [Test]
+        public void TestHostAndShippedApplicationUseTheSameArchitecture()
+        {
+            string? output = FindApplicationOutput();
+            if (output == null)
+                Assert.Ignore("Application output not found — run build.ps1 first.");
+
+            var expected = RuntimeInformation.ProcessArchitecture switch
+            {
+                Architecture.Arm64 => Machine.Arm64,
+                Architecture.X64 => Machine.Amd64,
+                Architecture.X86 => Machine.I386,
+                _ => throw new PlatformNotSupportedException()
+            };
+            foreach (string file in new[] { "mRemoteNG.exe", "mRemoteNG.dll", "PuTTYNG.exe", Path.Combine("Resources", "PuTTYNG.exe") })
+            {
+                using var stream = File.OpenRead(Path.Combine(output!, file));
+                using var pe = new PEReader(stream);
+                Assert.That(pe.PEHeaders.CoffHeader.Machine, Is.EqualTo(expected), file);
+            }
         }
 
         private static IEnumerable<string> DeclaredRuntimeAssemblies(string depsJsonPath)

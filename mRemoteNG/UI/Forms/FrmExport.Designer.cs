@@ -1,6 +1,5 @@
 ﻿
 using System.Windows.Forms;
-using mRemoteNG.Config.Settings.Registry;
 using mRemoteNG.UI.Controls;
 
 namespace mRemoteNG.UI.Forms
@@ -80,33 +79,23 @@ namespace mRemoteNG.UI.Forms
             // 
             this.chkUsername._mice = MrngCheckBox.MouseState.HOVER;
             this.chkUsername.AutoSize = true;
-            this.chkUsername.Checked = CommonRegistrySettings.AllowExportUsernames;
-            this.chkUsername.CheckState = CommonRegistrySettings.AllowExportUsernames ?
-                              System.Windows.Forms.CheckState.Checked :
-                              System.Windows.Forms.CheckState.Unchecked;
             this.chkUsername.Location = new System.Drawing.Point(15, 32);
             this.chkUsername.Name = "chkUsername";
             this.chkUsername.Size = new System.Drawing.Size(77, 17);
             this.chkUsername.TabIndex = 0;
             this.chkUsername.Text = "Username";
             this.chkUsername.UseVisualStyleBackColor = true;
-            this.chkUsername.Enabled = CommonRegistrySettings.AllowExportUsernames;
             // 
             // chkPassword
             // 
             this.chkPassword._mice = MrngCheckBox.MouseState.HOVER;
             this.chkPassword.AutoSize = true;
-            this.chkPassword.Checked = CommonRegistrySettings.AllowExportPasswords;
-            this.chkPassword.CheckState = CommonRegistrySettings.AllowExportPasswords ?
-                              System.Windows.Forms.CheckState.Checked :
-                              System.Windows.Forms.CheckState.Unchecked;
             this.chkPassword.Location = new System.Drawing.Point(15, 55);
             this.chkPassword.Name = "chkPassword";
             this.chkPassword.Size = new System.Drawing.Size(75, 17);
             this.chkPassword.TabIndex = 1;
             this.chkPassword.Text = "Password";
             this.chkPassword.UseVisualStyleBackColor = true;
-            this.chkPassword.Enabled = CommonRegistrySettings.AllowExportPasswords;
             // 
             // chkDomain
             // 
@@ -370,7 +359,6 @@ namespace mRemoteNG.UI.Forms
             this.Controls.Add(this.grpProperties);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnOK);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -388,6 +376,7 @@ namespace mRemoteNG.UI.Forms
             this.grpEncryption.ResumeLayout(false);
             this.grpEncryption.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
 		private MrngButton btnCancel;

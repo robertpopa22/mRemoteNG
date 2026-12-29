@@ -96,8 +96,6 @@ namespace mRemoteNG.UI.Tabs
         private InertButton? m_buttonOverflow;
         private InertButton? m_buttonWindowList;
         private ToolTip m_toolTip;
-        private Font? m_font;
-        private Font? m_boldFont;
         private int m_startDisplayingTab;
         private bool m_documentTabsOverflow;
         private static string? m_toolTipSelect;
@@ -203,29 +201,6 @@ namespace mRemoteNG.UI.Tabs
 
         public Font TextFont =>
             ConnectionTabAppearanceSettings.GetTabFont(DockPane.DockPanel.Theme.Skin.DockPaneStripSkin.TextFont);
-
-        private Font? BoldFont
-        {
-            get
-            {
-                if (IsDisposed)
-                    return null;
-
-                if (m_boldFont == null)
-                {
-                    m_font = TextFont;
-                    m_boldFont = new Font(TextFont, FontStyle.Bold);
-                }
-                else if (!Equals(m_font, TextFont))
-                {
-                    m_boldFont.Dispose();
-                    m_font = TextFont;
-                    m_boldFont = new Font(TextFont, FontStyle.Bold);
-                }
-
-                return m_boldFont;
-            }
-        }
 
         private int StartDisplayingTab
         {
@@ -376,13 +351,6 @@ namespace mRemoteNG.UI.Tabs
                 ClearWindowListItems();
                 if(Components != null)
                     Components.Dispose();
-
-                if (m_boldFont != null)
-                {
-                    m_boldFont.Dispose();
-                    m_boldFont = null;
-                }
-
             }
 
             base.Dispose(disposing);
@@ -762,7 +730,8 @@ namespace mRemoteNG.UI.Tabs
         {
             IDockContent content = Tabs[index].Content;
             int height = GetTabRectangle_Document(index).Height;
-            Size sizeText = TextRenderer.MeasureText(content.DockHandler.TabText, BoldFont,
+            Font measurementFont = ConnectionTabAppearanceSettings.GetMeasurementFont(TextFont);
+            Size sizeText = TextRenderer.MeasureText(content.DockHandler.TabText, measurementFont,
                                                     new Size(DocumentTabMaxWidth, height), DocumentTextFormat);
 
             int width;

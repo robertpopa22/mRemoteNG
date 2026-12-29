@@ -19,7 +19,7 @@
   <PropertyGroup>
     <SolutionDir Condition="'$(SolutionDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</SolutionDir>
     <HarvestPath Condition="'$(HarvestPath)' == ''">$(SolutionDir)mRemoteNG\bin\x64\Release</HarvestPath>
-    <ProductVersion Condition="'$(ProductVersion)' == ''">1.84.0</ProductVersion>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.85.0</ProductVersion>
     <DefineConstants>HarvestPath=$(HarvestPath);ProductVersion=$(ProductVersion)</DefineConstants>
   </PropertyGroup>
 

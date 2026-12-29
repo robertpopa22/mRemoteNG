@@ -25,9 +25,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
         }
 
-        //Required by the Windows Form Designer
-        private System.ComponentModel.Container components = null;
-
         //NOTE: The following procedure is required by the Windows Form Designer
         //It can be modified using the Windows Form Designer.
         //Do not modify it using the code editor.
@@ -505,5 +502,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private MrngCheckBox chkPinSmartGroupsToTop;
         internal System.Windows.Forms.Panel pnlOptions;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
+
+        //Required by the Windows Form Designer
+        private System.ComponentModel.Container components = null;
     }
 }

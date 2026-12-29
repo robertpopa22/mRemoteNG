@@ -114,7 +114,7 @@ namespace mRemoteNGSpecs.Support
         /// empty result means the screen is clear.
         /// </summary>
         public static Dialog[] AnswerExpectedPrompts(AppDriver driver, Action<string> report,
-                                                     TimeSpan? waitFor = null)
+                                                     TimeSpan? waitFor = null, Action<Dialog>? onAnswered = null)
         {
             List<Dialog> unhandled = [];
 
@@ -152,6 +152,7 @@ namespace mRemoteNGSpecs.Support
                     continue;
                 }
 
+                onAnswered?.Invoke(dialog);
                 report($"answered the {dialog} prompt with '{pressed}'");
                 System.Threading.Thread.Sleep(250);
             }
@@ -161,7 +162,7 @@ namespace mRemoteNGSpecs.Support
             // believed. This is not redundancy: it is the difference between "nothing there" and
             // "could not look", and getting that wrong cost a scenario that failed as #110.
             if (found.Length == 0)
-                unhandled.AddRange(AnswerThroughWin32(driver, report));
+                unhandled.AddRange(AnswerThroughWin32(driver, report, onAnswered));
 
             return [.. unhandled];
         }
@@ -172,7 +173,7 @@ namespace mRemoteNGSpecs.Support
         /// Returns dialogs it could not answer, described the same way, so a caller cannot tell
         /// which route found a problem — only that one exists.
         /// </summary>
-        private static Dialog[] AnswerThroughWin32(AppDriver driver, Action<string> report)
+        private static Dialog[] AnswerThroughWin32(AppDriver driver, Action<string> report, Action<Dialog>? onAnswered)
         {
             List<Dialog> unhandled = [];
 
@@ -196,11 +197,20 @@ namespace mRemoteNGSpecs.Support
                     continue;
                 }
 
+                onAnswered?.Invoke(described);
                 report($"answered the {dialog} prompt with '{pressed}' through Win32");
                 System.Threading.Thread.Sleep(250);
             }
 
             return [.. unhandled];
+        }
+
+        internal static bool IsCertificatePrompt(Dialog dialog)
+        {
+            string haystack = (dialog.Title + " " + dialog.Text).ToUpperInvariant();
+            return haystack.Contains("CERTIFICATE", StringComparison.Ordinal)
+                || haystack.Contains("IDENTITY OF THE REMOTE COMPUTER", StringComparison.Ordinal)
+                || haystack.Contains("CANNOT BE VERIFIED", StringComparison.Ordinal);
         }
 
         /// <summary>
@@ -247,9 +257,7 @@ namespace mRemoteNGSpecs.Support
             // network with no route to anything real, and the alternative — trusting the certificate
             // machine-wide — would weaken the host to make a test pass, which is not a trade this
             // project makes.
-            if (haystack.Contains("CERTIFICATE", StringComparison.Ordinal)
-                || haystack.Contains("IDENTITY OF THE REMOTE COMPUTER", StringComparison.Ordinal)
-                || haystack.Contains("CANNOT BE VERIFIED", StringComparison.Ordinal))
+            if (IsCertificatePrompt(dialog))
                 return ["Yes", "Connect", "OK"];
 
             // PuTTY has not seen the lab host's key before.

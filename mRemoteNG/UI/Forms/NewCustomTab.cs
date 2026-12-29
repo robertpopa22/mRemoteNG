@@ -13,7 +13,9 @@ namespace mRemoteNG.UI.Forms
         {
             HideOnClose = true;
             ShowHint = DockState.DockBottomAutoHide;
-            Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Monitor_16x);
+            var ownedIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Monitor_16x);
+            Icon = ownedIcon;
+            Disposed += (_, _) => ownedIcon.Dispose();
             Text = Language.Screenshots;
             TabText = Language.Screenshots;
         }

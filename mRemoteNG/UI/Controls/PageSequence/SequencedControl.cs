@@ -18,6 +18,13 @@ namespace mRemoteNG.UI.Controls.PageSequence
             InitializeComponent();
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+            base.Dispose(disposing);
+        }
+
         protected virtual void RaiseNextPageEvent()
         {
             Next?.Invoke(this, EventArgs.Empty);

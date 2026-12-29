@@ -60,12 +60,12 @@ namespace mRemoteNG.UI.Window
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(500, 400);
             Controls.Add(_listView);
-            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             HideOnClose = true;
             Name = "KeyboardShortcutsWindow";
             TabText = "Keyboard Shortcuts";
             Text = "Keyboard Shortcuts";
             ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0));
         }
 
         private void PopulateShortcuts()

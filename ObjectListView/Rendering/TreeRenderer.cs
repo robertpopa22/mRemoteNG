@@ -204,7 +204,8 @@ namespace BrightIdeasSoftware {
                 int x = r.X + 4;
                 int y = r.Y + (r.Height / 2) - 4;
 
-                g.DrawRectangle(new Pen(SystemBrushes.ControlDark), x, y, w, h);
+                using var border = new Pen(SystemBrushes.ControlDark);
+                g.DrawRectangle(border, x, y, w, h);
                 g.FillRectangle(Brushes.White, x + 1, y + 1, w - 1, h - 1);
                 g.DrawLine(Pens.Black, x + 2, y + 4, x + w - 2, y + 4);
 

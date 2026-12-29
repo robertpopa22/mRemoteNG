@@ -449,11 +449,9 @@ namespace BrightIdeasSoftware
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Brush BackgroundBrush {
-            get {
-                return new SolidBrush(Color.FromArgb(this.workingTransparency, this.BackColor));
-            }
-        }
+        public Brush BackgroundBrush => CreateBackgroundBrush();
+
+        private SolidBrush CreateBackgroundBrush() => new SolidBrush(Color.FromArgb(this.workingTransparency, this.BackColor));
 
         /// <summary>
         /// Gets or sets the color of the border around the billboard.
@@ -472,11 +470,9 @@ namespace BrightIdeasSoftware
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Pen BorderPen {
-            get {
-                return new Pen(Color.FromArgb(this.workingTransparency, this.BorderColor), this.BorderWidth);
-            }
-        }
+        public Pen BorderPen => CreateBorderPen();
+
+        private Pen CreateBorderPen() => new Pen(Color.FromArgb(this.workingTransparency, this.BorderColor), this.BorderWidth);
 
         /// <summary>
         /// Gets or sets the width of the border around the text
@@ -599,11 +595,9 @@ namespace BrightIdeasSoftware
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Brush TextBrush {
-            get {
-                return new SolidBrush(Color.FromArgb(this.workingTransparency, this.TextColor));
-            }
-        }
+        public Brush TextBrush => CreateTextBrush();
+
+        private SolidBrush CreateTextBrush() => new SolidBrush(Color.FromArgb(this.workingTransparency, this.TextColor));
 
         /// <summary>
         /// Gets or sets the color of the text
@@ -676,15 +670,15 @@ namespace BrightIdeasSoftware
                 using (GraphicsPath path = this.GetRoundedRect(borderRect, this.CornerRounding)) {
                     this.workingTransparency = transparency;
                     if (this.HasBackground) {
-                        using (Brush b = this.BackgroundBrush)
+                        using (Brush b = CreateBackgroundBrush())
                             g.FillPath(b, path);
                     }
 
-                    using (Brush b = this.TextBrush)
+                    using (Brush b = CreateTextBrush())
                         g.DrawString(text, this.FontOrDefault, b, textRect, this.StringFormat);
 
                     if (this.HasBorder) {
-                        using (Pen p = this.BorderPen)
+                        using (Pen p = CreateBorderPen())
                             g.DrawPath(p, path);
                     }
                 }

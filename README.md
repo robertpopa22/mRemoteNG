@@ -66,7 +66,7 @@ The preview above describes the source tree. Check the release notes for the fea
 | Self-contained (~108-150 MB) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x64-selfcontained.zip) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x86-selfcontained.zip) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-arm64-selfcontained.zip) |
 | MSI installer (x64) | [Download](https://github.com/robertpopa22/mRemoteNG/releases/download/v1.84.0/mRemoteNG-v1.84.0-x64.msi) | — | — |
 
-Use a **framework-dependent ZIP** with the current [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for your architecture. A **self-contained ZIP** includes its own runtime. The **x64 MSI** installs for all users and requires administrator rights. Some connection types need a separate client or a Windows feature.
+The v1.84.0 **framework-dependent ZIP** uses the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for your architecture. Builds from the current source use [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0). A **self-contained ZIP** includes its own runtime. The **x64 MSI** installs for all users and requires administrator rights. Some connection types need a separate client or a Windows feature.
 
 ### How releases work
 
@@ -513,7 +513,7 @@ Full details: [CHANGELOG.md](CHANGELOG.md) | [All releases](https://github.com/r
 ## Build from Source
 
 ```powershell
-# Requires Visual Studio 2026 Build Tools, .NET 10 SDK and PowerShell 7
+# Requires Visual Studio 2026 Build Tools 18.12+, .NET 11 SDK and PowerShell 7
 # Full build
 pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1
 
@@ -536,7 +536,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1 -SelfContained
 | 4 | **.NET Analyzers** | `AnalysisLevel=latest-recommended` | Active |
 | 5 | **[Qodo Code Review](https://www.qodo.ai/)** | On-demand AI review | Trial ended, confirmed in the portal on 19 November |
 | 6 | **Semgrep CE** | Local authored C# checks | [Scope and previous results](docs/FREE-VERIFICATION.md#semgrep-community-edition) |
-| 7 | **Stryker.NET** | Three-module pilot | 5.2.0, 99.18% on 24 December 2026 (359 killed, 5 timeouts, 3 survivors) |
+| 7 | **Stryker.NET** | Three-module pilot | 5.2.0, 99.18% on 29 December 2026 (359 killed, 5 timeouts, 3 survivors) |
 | 8 | **CodeRabbit OSS** | Public-repository review | GitHub App installed only on this fork. [Review on PR #245](https://github.com/robertpopa22/mRemoteNG/pull/245#issuecomment-6913568679). CLI authentication is inactive. |
 | 9 | **Greptile OSS** | Public-repository review | Accepted for 100 free credits/month. [Review on PR #245](https://github.com/robertpopa22/mRemoteNG/pull/245#issuecomment-6944500903). |
 
@@ -552,7 +552,7 @@ Hosted reviews follow a [credit budget](docs/FREE-VERIFICATION.md#credit-budget-
 live balance checks before and after use, a 20-credit Greptile reserve and no paid
 overages or automatic top-ups. Trial and OSS credits are not counted twice.
 
-**Compiler and analyzer results, 24 December 2026.** Clean Release builds of the solution produced zero warnings on x64, x86 and ARM64. The cleanup addressed 83 warnings without adding suppressions. The existing `WarningsAsErrors` list (CS0168, CS0219, CS0162 and CS0164) and `.editorconfig` settings are unchanged. See the [verification notes](docs/DEPENDENCIES.md#local-verification) for the separate WiX installer check.
+**Compiler and analyzer results, 29 December 2026.** Clean .NET 11 Release builds of the solution produced zero warnings on x64, x86 and ARM64. The existing `WarningsAsErrors` list (CS0168, CS0219, CS0162 and CS0164) and `.editorconfig` settings are unchanged. See the [verification notes](docs/DEPENDENCIES.md#local-verification) for the separate WiX installer check.
 
 **Qodo Code Review** previously supplied complementary findings, including a SQL INSERT missing 6 columns and a URL scheme injection vulnerability (upstream [#3177](https://github.com/mRemoteNG/mRemoteNG/issues/3177)). Reviews remain paused. The portal still showed **Trial ended** on 19 November 2026. The fork had 79 stars at that check. Qodo requires at least 200 stars on the repository or another public repository in the same GitHub organization. [Qodo OSS eligibility](https://docs.qodo.ai/open-source-program)
 
@@ -571,9 +571,9 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,240 test executions**, 9 groups with up to two running in parallel and two isolated tests. All passed in the local x64 run on 24 December 2026, including a check that the packaged executable prints its version and exits.
+**4,253 test executions**, 9 groups with up to two running in parallel and two isolated tests. All passed in the local x64 run on 29 December 2026, including a check that the packaged executable prints its version and exits.
 
-The same source built for x64, x86 and ARM64. In an isolated Windows x64 guest, all 14 selected UI scenarios passed. They covered startup, SQL Server options, both Optical Glass palettes, large text, Quick Connect and About. The small-window checks used an 800 × 600 application window at 24 pt. The x64 MSI passed installation, same-version upgrade, startup and uninstall in that guest.
+**Earlier .NET 10 verification, 24 December 2026.** In an isolated Windows x64 guest, all 14 selected UI scenarios passed. They covered startup, SQL Server options, both Optical Glass palettes, large text, Quick Connect and About. The small-window checks used an 800 × 600 application window at 24 pt. The x64 MSI passed installation, same-version upgrade, startup and uninstall in that guest.
 
 Multi-process parallelism is required because the production code uses shared mutable singletons — NUnit fixture-level parallelism causes race conditions. Each `dotnet test` process gets isolated static state.
 
@@ -581,14 +581,14 @@ The group filters partition the suite. Totals can differ by environment because 
 
 | Group | Namespace | Tests |
 |-------|-----------|-------|
-| 1 | Connection | 1,493 |
+| 1 | Connection | 1,498 |
 | 2 | Config.Xml | 160 |
-| 3 | Config.Other | 805 |
-| 4 | UI | 527 |
+| 3 | Config.Other | 806 |
+| 4 | UI | 528 |
 | 5 | Tools | 596 |
 | 6 | Security | 180 |
 | 7 | Tree + Container + Credential | 206 |
-| 8 | Remaining | 236 |
+| 8 | Remaining | 242 |
 | 9 | Integration | 27 |
 | Isolated | FrmOptions (GDI handle leak) | 2 |
 
@@ -696,7 +696,7 @@ Submit code via pull request. See the [contribution guide](CONTRIBUTING.md) for 
 
 ## Recent work
 
-**24 December 2026 · Development build.** The [dependency inventory](docs/DEPENDENCIES.md) covers 108 package and tool IDs. Updates include log4net 3.6.0, Microsoft.Data.SqlClient 8.0.0, MySql.Data 26.10.0, SSH.NET 2026.0.1 and the .NET 10.0.16 LTS package set. Optical Glass 2027, automatic icon switching and the revised About page are included in source. See [Testing](#testing) for current local results.
+**29 December 2026 · Development source.** The [dependency inventory](docs/DEPENDENCIES.md) covers 83 package and tool IDs. This branch targets .NET 11 with log4net 3.7.0, AWSSDK.Core 4.1.100.4 and the 11.0.1 platform packages. The NUnit adapter runs under VSTest without the optional Microsoft.Testing.Platform telemetry bridge. See [Testing](#testing) for current local results.
 
 ### Historical snapshot (21 October 2026)
 

@@ -42,6 +42,12 @@ namespace mRemoteNG.UI.Window
 
         #region Private Methods
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) components?.Dispose();
+            base.Dispose(disposing);
+        }
+
         private void ExternalTools_Load(object sender, EventArgs e)
         {
             ApplyLanguage();
@@ -108,9 +114,8 @@ namespace mRemoteNG.UI.Window
             if (!_themeManager.ThemingActive) return;
             var theme = _themeManager.ActiveTheme.Theme;
             if (theme == null) return;
-            vsToolStripExtender.SetStyle(ToolStrip, _themeManager.ActiveTheme.Version, theme);
-            vsToolStripExtender.SetStyle(ToolsContextMenuStrip, _themeManager.ActiveTheme.Version,
-                                         theme);
+            MremoteNGThemeBase.ApplyToTransientToolStrip(theme, ToolStrip);
+            MremoteNGThemeBase.ApplyToTransientToolStrip(theme, ToolsContextMenuStrip);
             //Apply the extended palette
 
             ToolStripContainer.TopToolStripPanel.BackColor =

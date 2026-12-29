@@ -46,7 +46,11 @@ namespace mRemoteNG.UI.Tabs
         public ConnectionTab()
         {
             InitializeComponent();
-            Font = ConnectionTabAppearanceSettings.GetTabFont(Font);
+            // Assign the font after ResumeLayout. Setting it while DPI scaling is
+            // suspended retains a native font per tab until finalization.
+            var defaultTabFont = new Font("Segoe UI", 8.25f, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Disposed += (_, _) => defaultTabFont.Dispose();
+            Font = ConnectionTabAppearanceSettings.GetTabFont(defaultTabFont);
             GotFocus += ConnectionTab_GotFocus;
         }
 

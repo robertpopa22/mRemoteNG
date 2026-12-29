@@ -145,9 +145,12 @@ namespace mRemoteNG.UI.Controls
             TextRenderer.DrawText(e.Graphics, Text, Font, textRect, fore, parentBack,
                                   TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
 
-            g.FillEllipse(new SolidBrush(centerBack), _circle);
-            g.FillEllipse(new SolidBrush(center), _circleSmall);
-            g.DrawEllipse(new Pen(outline), _circle);
+            using var outerBrush = new SolidBrush(centerBack);
+            using var innerBrush = new SolidBrush(center);
+            using var outlinePen = new Pen(outline);
+            g.FillEllipse(outerBrush, _circle);
+            g.FillEllipse(innerBrush, _circleSmall);
+            g.DrawEllipse(outlinePen, _circle);
         }
 
         private void InitializeComponent()

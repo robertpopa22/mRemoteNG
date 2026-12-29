@@ -21,6 +21,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             if (disposing)
             {
                 ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
+                InterfaceFont.ReleaseNativeFonts(this);
+                PageIcon?.Dispose();
+                PageIcon = null;
             }
             base.Dispose(disposing);
         }
@@ -102,9 +105,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Name = "OptionsPage";
             ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0));
         }
 
         /// <summary>

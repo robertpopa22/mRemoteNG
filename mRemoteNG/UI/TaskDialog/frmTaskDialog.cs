@@ -393,6 +393,7 @@ namespace mRemoteNG.UI.TaskDialog
             ClientSize = new Size(ClientSize.Width, formHeight);
 
             _formBuilt = true;
+            ThemeManager.getInstance().ThemeChanged -= ApplyTheme;
             ThemeManager.getInstance().ThemeChanged += ApplyTheme;
             ApplyTheme();
         }
@@ -508,6 +509,7 @@ namespace mRemoteNG.UI.TaskDialog
 
         private static Image ResizeBitmap(Image srcImg, int newWidth, int newHeight)
         {
+            using var source = srcImg;
             float percentWidth = newWidth / (float)srcImg.Width;
             float percentHeight = newHeight / (float)srcImg.Height;
 

@@ -110,7 +110,8 @@ namespace mRemoteNG.UI.Controls
 
             e.DrawBackground();
             Font drawFont = e.Font ?? SystemFonts.DefaultFont;
-            e.Graphics.DrawString(drawString, drawFont, new SolidBrush(e.ForeColor),
+            using var brush = new SolidBrush(e.ForeColor);
+            e.Graphics.DrawString(drawString, drawFont, brush,
                                   new RectangleF(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
             e.DrawFocusRectangle();
         }

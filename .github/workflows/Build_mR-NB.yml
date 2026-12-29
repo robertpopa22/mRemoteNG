@@ -26,12 +26,12 @@ jobs:
       matrix:
         include:
           # Framework-dependent builds (requires .NET runtime on target)
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x86
             arch: x86
             selfcontained: false
             suffix: ""
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x64
             arch: x64
             selfcontained: false
@@ -42,12 +42,12 @@ jobs:
             selfcontained: false
             suffix: ""
           # Self-contained builds (embeds .NET runtime, no install required)
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x86
             arch: x86
             selfcontained: true
             suffix: "-selfcontained"
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x64
             arch: x64
             selfcontained: true
@@ -62,17 +62,19 @@ jobs:
 
     steps:
       - name: (01) Checkout Repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: (02) Setup dotnet
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
+          dotnet-quality: ga
 
       - name: (03) Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
         with:
-          vs-version: ${{ matrix.platform == 'ARM64' && '17.14.12' || '[18.0,19.0)' }}
+          vs-version: "[18.12,19.0)"
+          msbuild-architecture: ${{ matrix.platform == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: (04) Generate AssemblyInfo.cs from T4 template values
         shell: pwsh
@@ -135,23 +137,15 @@ jobs:
           # restore (packages "present") while publish then fails NETSDK1112 because the
           # pack version the NEW SDK wants was never downloaded. Seen live on the arm64
           # leg of the v1.83.0 tag, twice, cache hit both times.
-          key: ${{ runner.os }}-${{ matrix.arch }}-nuget-v2-${{ hashFiles('global.json', '**/*.csproj') }}
+          key: ${{ runner.os }}-${{ matrix.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', 'tests/NUnit.VSTest.props', '**/NuGet.config') }}
           restore-keys: |
-            ${{ runner.os }}-${{ matrix.arch }}-nuget-v2-
+            ${{ runner.os }}-${{ matrix.arch }}-nuget-v3-
 
       - name: (06) Restore NuGet Packages
         shell: pwsh
         run: |
           if ('${{ matrix.selfcontained }}' -eq 'true') {
-            # Self-contained restore goes through THE SAME msbuild the build step uses, with
-            # the same RID-affecting properties. `dotnet restore` here resolves the SDK that
-            # setup-dotnet installed (10.0.4xx), while the build step's VS msbuild resolves
-            # the machine-wide SDK (10.0.1xx on the windows-11-arm image) -- two different
-            # SDKs pin two different runtime-pack versions, so restore downloaded packs the
-            # publish never looked for and the arm64 leg died with NETSDK1112 three times on
-            # the v1.83.0 tag. Proven by the run log: dotnet-install put 10.0.400 on PATH,
-            # the NETSDK1112 error came from ...\dotnet\sdk\10.0.110\Sdks. Same binary for
-            # restore and build makes the SDK split structurally impossible.
+            # Use the same MSBuild for restore and publish so both select the same runtime packs.
             msbuild mRemoteNG.sln -t:Restore -p:Configuration=Release -p:Platform=${{ matrix.platform }} -p:SelfContained=true -p:RuntimeIdentifier=win-${{ matrix.arch }} -p:PublishReadyToRun=true /verbosity:minimal
           } else {
             dotnet restore mRemoteNG.sln
@@ -448,7 +442,7 @@ jobs:
       SIGNPATH_CONFIGURED: ${{ secrets.SIGNPATH_API_TOKEN != '' && secrets.SIGNPATH_ORGANIZATION_ID != '' }}
     steps:
       - name: (01) Checkout Repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: (02) Compute release metadata
         id: meta
@@ -624,7 +618,7 @@ jobs:
           echo "EOF" >> $env:GITHUB_OUTPUT
 
       - name: (07) Create release
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -641,18 +635,14 @@ jobs:
 
             ### Available Downloads
 
-            **Framework-Dependent** - Requires .NET 10 Runtime installed:
-            - Smaller download size (~15-25 MB)
-            - Requires .NET 10 Desktop Runtime on user machine
+            **Framework-dependent ZIPs** require the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0) for the application architecture. Install the x64 Desktop Runtime before installing or upgrading with the x64 MSI.
 
-            **Self-Contained** - Portable, no installation required:
-            - Larger download size (~80-150 MB)
-            - Includes .NET 10 runtime - no installation needed
+            **Self-contained ZIPs** include the .NET 11 Desktop Runtime.
 
-            Both versions are available for **x64**, **x86**, and **ARM64** architectures.
+            Both ZIP variants are available for **x64**, **x86**, and **ARM64**.
 
             > [!IMPORTANT]
-            > **Extract ZIPs into a fresh/empty folder** — do not unpack a framework-dependent build over a folder that previously held a self-contained one (or vice versa). Stale .NET runtime files from the old layout make the app fail to start with a native "You must install .NET" dialog (#130).
+            > Extract the ZIP into an empty folder to avoid stale runtime files (#130). For a portable upgrade, back up your existing `Settings` folder and copy it to the new folder before starting mRemoteNG. Start a new .NET 11 FULL baseline for FULL/MINI updates.
 
             ---
 

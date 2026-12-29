@@ -119,13 +119,38 @@ namespace mRemoteNG.UI.Window
             }
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                if (pbError is { IsDisposed: false }) ReplacePreview(null);
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void ReplacePreview(Bitmap? image)
+        {
+            var previous = pbError.Image;
+            pbError.Image = image;
+            previous?.Dispose();
+        }
+
         private void FillImageList()
         {
             imgListMC.Images.Clear();
-            imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.Test_16x));
-            imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.StatusInformation_16x));
-            imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.LogWarning_16x));
-            imgListMC.Images.Add(_display.ScaleImage(Properties.Resources.LogError_16x));
+            // The native list copies each bitmap immediately once the handle exists.
+            _ = imgListMC.Handle;
+            Add(Properties.Resources.Test_16x);
+            Add(Properties.Resources.StatusInformation_16x);
+            Add(Properties.Resources.LogWarning_16x);
+            Add(Properties.Resources.LogError_16x);
+
+            void Add(Bitmap source)
+            {
+                using var scaled = _display.ScaleImage(source);
+                imgListMC.Images.Add(scaled);
+            }
         }
 
         private void LayoutVertical()
@@ -217,7 +242,7 @@ namespace mRemoteNG.UI.Window
                     txtMsgText.BackColor = palette.getColor("TextBox_Background");
                     lblMsgDate.BackColor = palette.getColor("Dialog_Background");
                 }
-                pbError.Image = null;
+                ReplacePreview(null);
                 txtMsgText.Text = "";
                 lblMsgDate.Text = "";
             }
@@ -270,7 +295,7 @@ namespace mRemoteNG.UI.Window
                 switch (eMsg.Class)
                 {
                     case MessageClass.DebugMsg:
-                        pbError.Image = _display.ScaleImage(Properties.Resources.Test_16x);
+                        ReplacePreview(_display.ScaleImage(Properties.Resources.Test_16x));
                         if (_themeManager.ActiveAndExtended)
                         {
                             var palette = _themeManager.ActiveTheme.ExtendedPalette!;
@@ -281,7 +306,7 @@ namespace mRemoteNG.UI.Window
 
                         break;
                     case MessageClass.InformationMsg:
-                        pbError.Image = _display.ScaleImage(Properties.Resources.StatusInformation_16x);
+                        ReplacePreview(_display.ScaleImage(Properties.Resources.StatusInformation_16x));
                         if (_themeManager.ActiveAndExtended)
                         {
                             var palette = _themeManager.ActiveTheme.ExtendedPalette!;
@@ -292,7 +317,7 @@ namespace mRemoteNG.UI.Window
 
                         break;
                     case MessageClass.WarningMsg:
-                        pbError.Image = _display.ScaleImage(Properties.Resources.LogWarning_16x);
+                        ReplacePreview(_display.ScaleImage(Properties.Resources.LogWarning_16x));
                         if (_themeManager.ActiveAndExtended)
                         {
                             //Inverse colors for dramatic effect
@@ -307,7 +332,7 @@ namespace mRemoteNG.UI.Window
 
                         break;
                     case MessageClass.ErrorMsg:
-                        pbError.Image = _display.ScaleImage(Properties.Resources.LogError_16x);
+                        ReplacePreview(_display.ScaleImage(Properties.Resources.LogError_16x));
                         if (_themeManager.ActiveAndExtended)
                         {
                             var palette = _themeManager.ActiveTheme.ExtendedPalette!;

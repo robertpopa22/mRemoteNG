@@ -25,7 +25,7 @@ reviews:
       instructions: >-
         Review correctness, resource lifetime, cancellation and WinForms thread ownership.
         Preserve certificate validation, host-key checks and credential protection.
-        This application targets .NET 10 with COM interop; its full build uses build.ps1
+        This application targets .NET 11 with COM interop; its full build uses build.ps1
         and Visual Studio MSBuild. Do not equate test compilation with test execution.
     - path: "tests/mutation/**"
       instructions: >-

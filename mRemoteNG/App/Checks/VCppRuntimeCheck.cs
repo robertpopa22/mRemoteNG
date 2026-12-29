@@ -1,42 +1,34 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
-using System.Runtime.Versioning; // Add for SupportedOSPlatform
+using System.Runtime.Versioning;
+using mRemoteNG.App.Info;
 
 namespace mRemoteNG.App.Update
 {
     public static class VCppRuntimeCheck
     {
+        internal static string RuntimeKey(string platform) =>
+            $@"SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\{platform}";
+
+        internal static string DownloadUrl(string platform) => $"https://aka.ms/vc14/vc_redist.{platform}.exe";
+
         [SupportedOSPlatform("windows")]
         public static IList<string> GetInstalledVcRedistVersions()
         {
-            var installedVersions = new List<string>();
-            var baseKeys = new[]
+            // The unified v14 redistributable keeps the 14.0 registry key across VS releases.
+            // Select the registry view explicitly, including for an emulated 32-bit process.
+            string path = RuntimeKey(GeneralAppInfo.ProcessPlatform);
+            foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
             {
-                @"SOFTWARE\Microsoft\VisualStudio",
-                @"SOFTWARE\WOW6432Node\Microsoft\VisualStudio"
-            };
-
-            for (int major = 14; major <= 17; major++) // Covers 2015–2022+
-            {
-                for (int minor = 0; minor <= 3; minor++)
-                {
-                    string version = $"{major}.{minor}";
-                    foreach (var baseKey in baseKeys)
-                    {
-                        string path = $@"{baseKey}\{version}\VC\Runtimes\x64";
-                        using (RegistryKey? key = Registry.LocalMachine.OpenSubKey(path))
-                        {
-                            if (key?.GetValue("Installed") is int installed && installed == 1)
-                            {
-                                installedVersions.Add(version);
-                            }
-                        }
-                    }
-                }
+                if (view == RegistryView.Registry64 && !Environment.Is64BitOperatingSystem) continue;
+                using RegistryKey machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+                using RegistryKey? key = machine.OpenSubKey(path);
+                if (key?.GetValue("Installed") is 1)
+                    return [key.GetValue("Version") as string ?? "14.0"];
             }
 
-            return installedVersions;
+            return [];
         }
     }
 }

@@ -8,26 +8,13 @@ namespace mRemoteNG.UI.Window
 	{
         #region  Windows Form Designer generated code
 				
-		internal Controls.MrngLabel lblStartIP;
-		internal Controls.MrngListView olvHosts;
-		internal BrightIdeasSoftware.OLVColumn clmHostName;
-		internal BrightIdeasSoftware.OLVColumn clmHostIP;
-		internal BrightIdeasSoftware.OLVColumn clmSSH;
-		internal BrightIdeasSoftware.OLVColumn clmTelnet;
-		internal BrightIdeasSoftware.OLVColumn clmHTTP;
-		internal BrightIdeasSoftware.OLVColumn clmHTTPS;
-		internal BrightIdeasSoftware.OLVColumn clmRlogin;
-		internal BrightIdeasSoftware.OLVColumn clmRDP;
-		internal BrightIdeasSoftware.OLVColumn clmVNC;
-		internal BrightIdeasSoftware.OLVColumn clmOpenPorts;
-		internal BrightIdeasSoftware.OLVColumn clmClosedPorts;
-		internal Controls.MrngProgressBar prgBar;
-		internal Controls.MrngLabel lblOnlyImport;
-		internal MrngComboBox cbProtocol;
-		internal MrngButton btnImport;
-		internal MrngIpTextBox txtIpRange;
-				
-		private void InitializeComponent()
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) components?.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PortScanWindow));
@@ -545,7 +532,6 @@ namespace mRemoteNG.UI.Window
             this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(884, 461);
             this.Controls.Add(this.pnlMain);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "PortScanWindow";
             this.TabText = "Port Scan";
             this.Text = "Port Scan";
@@ -564,6 +550,7 @@ namespace mRemoteNG.UI.Window
             this.pnlImport.PerformLayout();
             this.pnlMain.ResumeLayout(false);
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
         #endregion
@@ -593,5 +580,24 @@ namespace mRemoteNG.UI.Window
         internal MrngRadioButton rdoAllPorts;
         internal MrngRadioButton rdoCustomPorts;
         private Controls.MrngTextBox txtCustomPorts;
+
+		internal Controls.MrngLabel lblStartIP;
+		internal Controls.MrngListView olvHosts;
+		internal BrightIdeasSoftware.OLVColumn clmHostName;
+		internal BrightIdeasSoftware.OLVColumn clmHostIP;
+		internal BrightIdeasSoftware.OLVColumn clmSSH;
+		internal BrightIdeasSoftware.OLVColumn clmTelnet;
+		internal BrightIdeasSoftware.OLVColumn clmHTTP;
+		internal BrightIdeasSoftware.OLVColumn clmHTTPS;
+		internal BrightIdeasSoftware.OLVColumn clmRlogin;
+		internal BrightIdeasSoftware.OLVColumn clmRDP;
+		internal BrightIdeasSoftware.OLVColumn clmVNC;
+		internal BrightIdeasSoftware.OLVColumn clmOpenPorts;
+		internal BrightIdeasSoftware.OLVColumn clmClosedPorts;
+		internal Controls.MrngProgressBar prgBar;
+		internal Controls.MrngLabel lblOnlyImport;
+		internal MrngComboBox cbProtocol;
+		internal MrngButton btnImport;
+		internal MrngIpTextBox txtIpRange;
     }
 }

@@ -7,58 +7,6 @@ namespace mRemoteNG.UI.Window
 	public partial class ExternalToolsWindow : BaseWindow
 	{
         #region  Windows Form Designer generated code
-		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn ArgumentsColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn WaitForExitColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
-		internal Controls.MrngTextBox DisplayNameTextBox;
-        internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn CategoryColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn HiddenColumnHeader;
-		internal Controls.MrngLabel DisplayNameLabel;
-		internal Controls.MrngTextBox ArgumentsCheckBox;
-		internal Controls.MrngTextBox FilenameTextBox;
-		internal Controls.MrngLabel ArgumentsLabel;
-		internal Controls.MrngLabel FilenameLabel;
-		internal Controls.MrngLabel IconPathLabel;
-		internal Controls.MrngTextBox IconPathTextBox;
-		internal MrngButton BrowseIconButton; 
-		internal MrngButton BrowseButton; 
-        internal MrngButton VariablesButton;
-		internal System.Windows.Forms.ContextMenuStrip ToolsContextMenuStrip;
-		internal System.Windows.Forms.ToolStripMenuItem NewToolMenuItem;
-		internal System.Windows.Forms.ToolStripMenuItem DeleteToolMenuItem;
-		internal System.Windows.Forms.ToolStripSeparator ToolStripSeparator1;
-		internal System.Windows.Forms.ToolStripMenuItem LaunchToolMenuItem; 
-		internal MrngCheckBox WaitForExitCheckBox;
-		internal Controls.MrngLabel OptionsLabel;
-		internal MrngCheckBox TryToIntegrateCheckBox;
-        internal MrngCheckBox ShowOnToolbarCheckBox;
-        internal Controls.MrngListView ToolsListObjView;
-	    internal Controls.MrngLabel WorkingDirLabel;
-	    internal Controls.MrngTextBox WorkingDirTextBox;
-	    internal MrngButton BrowseWorkingDir;
-	    internal MrngCheckBox RunElevatedCheckBox;
-	    internal MrngCheckBox HiddenCheckBox;
-	    internal Controls.MrngLabel CategoryLabel;
-	    internal Controls.MrngTextBox CategoryTextBox;
-	    internal Controls.MrngLabel HotkeyLabel;
-	    internal Controls.MrngTextBox HotkeyTextBox;
-        internal Controls.MrngLabel AuthenticationTypeLabel;
-        internal Controls.MrngTextBox AuthenticationTypeTextBox;
-        internal Controls.MrngLabel AuthenticationUsernameLabel;
-        internal Controls.MrngTextBox AuthenticationUsernameTextBox;
-        internal Controls.MrngLabel AuthenticationPasswordLabel;
-        internal Controls.MrngTextBox AuthenticationPasswordTextBox;
-        internal Controls.MrngLabel PrivateKeyFileLabel;
-        internal Controls.MrngTextBox PrivateKeyFileTextBox;
-        internal MrngButton BrowsePrivateKeyButton;
-        internal Controls.MrngLabel PassphraseLabel;
-        internal Controls.MrngTextBox PassphraseTextBox;
-
         private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -822,7 +770,6 @@ namespace mRemoteNG.UI.Window
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(827, 577);
             this.Controls.Add(this.ToolStripContainer);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "ExternalToolsWindow";
             this.TabText = "External Applications";
             this.Text = "External Tools";
@@ -841,6 +788,7 @@ namespace mRemoteNG.UI.Window
             this.ToolStrip.ResumeLayout(false);
             this.ToolStrip.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
 		internal System.Windows.Forms.ToolStripContainer ToolStripContainer;
@@ -855,5 +803,57 @@ namespace mRemoteNG.UI.Window
         private System.ComponentModel.IContainer components;
         internal MrngGroupBox PropertiesGroupBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+
+		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn ArgumentsColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn WaitForExitColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
+	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
+	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
+		internal Controls.MrngTextBox DisplayNameTextBox;
+        internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn CategoryColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn HiddenColumnHeader;
+		internal Controls.MrngLabel DisplayNameLabel;
+		internal Controls.MrngTextBox ArgumentsCheckBox;
+		internal Controls.MrngTextBox FilenameTextBox;
+		internal Controls.MrngLabel ArgumentsLabel;
+		internal Controls.MrngLabel FilenameLabel;
+		internal Controls.MrngLabel IconPathLabel;
+		internal Controls.MrngTextBox IconPathTextBox;
+		internal MrngButton BrowseIconButton;
+		internal MrngButton BrowseButton;
+        internal MrngButton VariablesButton;
+		internal System.Windows.Forms.ContextMenuStrip ToolsContextMenuStrip;
+		internal System.Windows.Forms.ToolStripMenuItem NewToolMenuItem;
+		internal System.Windows.Forms.ToolStripMenuItem DeleteToolMenuItem;
+		internal System.Windows.Forms.ToolStripSeparator ToolStripSeparator1;
+		internal System.Windows.Forms.ToolStripMenuItem LaunchToolMenuItem;
+		internal MrngCheckBox WaitForExitCheckBox;
+		internal Controls.MrngLabel OptionsLabel;
+		internal MrngCheckBox TryToIntegrateCheckBox;
+        internal MrngCheckBox ShowOnToolbarCheckBox;
+        internal Controls.MrngListView ToolsListObjView;
+	    internal Controls.MrngLabel WorkingDirLabel;
+	    internal Controls.MrngTextBox WorkingDirTextBox;
+	    internal MrngButton BrowseWorkingDir;
+	    internal MrngCheckBox RunElevatedCheckBox;
+	    internal MrngCheckBox HiddenCheckBox;
+	    internal Controls.MrngLabel CategoryLabel;
+	    internal Controls.MrngTextBox CategoryTextBox;
+	    internal Controls.MrngLabel HotkeyLabel;
+	    internal Controls.MrngTextBox HotkeyTextBox;
+        internal Controls.MrngLabel AuthenticationTypeLabel;
+        internal Controls.MrngTextBox AuthenticationTypeTextBox;
+        internal Controls.MrngLabel AuthenticationUsernameLabel;
+        internal Controls.MrngTextBox AuthenticationUsernameTextBox;
+        internal Controls.MrngLabel AuthenticationPasswordLabel;
+        internal Controls.MrngTextBox AuthenticationPasswordTextBox;
+        internal Controls.MrngLabel PrivateKeyFileLabel;
+        internal Controls.MrngTextBox PrivateKeyFileTextBox;
+        internal MrngButton BrowsePrivateKeyButton;
+        internal Controls.MrngLabel PassphraseLabel;
+        internal Controls.MrngTextBox PassphraseTextBox;
     }
 }

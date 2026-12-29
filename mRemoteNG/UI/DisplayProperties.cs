@@ -103,7 +103,8 @@ namespace mRemoteNG.UI
         {
             ArgumentNullException.ThrowIfNull(icon);
 
-            return ScaleImage(icon.ToBitmap());
+            using var bitmap = icon.ToBitmap();
+            return ScaleImage(bitmap);
         }
 
         /// <summary>

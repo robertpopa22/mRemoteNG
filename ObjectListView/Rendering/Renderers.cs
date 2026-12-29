@@ -615,16 +615,13 @@ namespace BrightIdeasSoftware {
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Brush TextBrush {
-            get {
-                if (textBrush == null)
-                    return new SolidBrush(this.GetForegroundColor());
-                else
-                    return this.textBrush;
-            }
+            get { return this.textBrush ?? CreateTextBrush(); }
             set { textBrush = value; }
         }
 
         private Brush textBrush;
+
+        private SolidBrush CreateTextBrush() => new SolidBrush(this.GetForegroundColor());
 
         /// <summary>
         /// Will this renderer use the custom images from the parent ObjectListView
@@ -1787,7 +1784,9 @@ namespace BrightIdeasSoftware {
                     }
                 }
                 RectangleF rf = r;
-                g.DrawString(txt, f, this.TextBrush, rf, fmt);
+                // Only dispose the fallback. A custom brush is owned by the caller.
+                using (Brush fallback = this.textBrush == null ? CreateTextBrush() : null)
+                    g.DrawString(txt, f, this.textBrush ?? fallback, rf, fmt);
             }
 
             // We should put a focus rectangle around the column 0 text if it's selected --
@@ -2973,16 +2972,13 @@ namespace BrightIdeasSoftware {
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Pen Pen {
-            get {
-                if (this.pen == null && !this.FrameColor.IsEmpty)
-                    return new Pen(this.FrameColor, this.FrameWidth);
-                else
-                    return this.pen;
-            }
+            get { return this.pen ?? CreatePen(); }
             set { this.pen = value; }
         }
 
         private Pen pen;
+
+        private Pen CreatePen() => this.FrameColor.IsEmpty ? null : new Pen(this.FrameColor, this.FrameWidth);
 
         /// <summary>
         /// The brush that will be used to fill the bar
@@ -2990,16 +2986,13 @@ namespace BrightIdeasSoftware {
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Brush Brush {
-            get {
-                if (this.brush == null && !this.FillColor.IsEmpty)
-                    return new SolidBrush(this.FillColor);
-                else
-                    return this.brush;
-            }
+            get { return this.brush ?? CreateBrush(); }
             set { this.brush = value; }
         }
 
         private Brush brush;
+
+        private SolidBrush CreateBrush() => this.FillColor.IsEmpty ? null : new SolidBrush(this.FillColor);
 
         /// <summary>
         /// The brush that will be used to fill the background of the bar
@@ -3007,16 +3000,13 @@ namespace BrightIdeasSoftware {
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Brush BackgroundBrush {
-            get {
-                if (this.backgroundBrush == null && !this.BackgroundColor.IsEmpty)
-                    return new SolidBrush(this.BackgroundColor);
-                else
-                    return this.backgroundBrush;
-            }
+            get { return this.backgroundBrush ?? CreateBackgroundBrush(); }
             set { this.backgroundBrush = value; }
         }
 
         private Brush backgroundBrush;
+
+        private SolidBrush CreateBackgroundBrush() => this.BackgroundColor.IsEmpty ? null : new SolidBrush(this.BackgroundColor);
 
         #endregion
 
@@ -3062,20 +3052,23 @@ namespace BrightIdeasSoftware {
                 ProgressBarRenderer.DrawHorizontalBar(g, frameRect);
                 ProgressBarRenderer.DrawHorizontalChunks(g, fillRect);
             } else {
-                g.FillRectangle(this.BackgroundBrush, frameRect);
+                using (Brush background = this.backgroundBrush == null ? CreateBackgroundBrush() : null)
+                    g.FillRectangle(this.backgroundBrush ?? background, frameRect);
                 if (fillRect.Width > 0) {
                     // FillRectangle fills inside the given rectangle, so expand it a little
                     fillRect.Width++;
                     fillRect.Height++;
                     if (this.GradientStartColor == Color.Empty)
-                        g.FillRectangle(this.Brush, fillRect);
+                        using (Brush fill = this.brush == null ? CreateBrush() : null)
+                            g.FillRectangle(this.brush ?? fill, fillRect);
                     else {
                         using (LinearGradientBrush gradient = new LinearGradientBrush(frameRect, this.GradientStartColor, this.GradientEndColor, LinearGradientMode.Horizontal)) {
                             g.FillRectangle(gradient, fillRect);
                         }
                     }
                 }
-                g.DrawRectangle(this.Pen, frameRect);
+                using (Pen frame = this.pen == null ? CreatePen() : null)
+                    g.DrawRectangle(this.pen ?? frame, frameRect);
             }
         }
 

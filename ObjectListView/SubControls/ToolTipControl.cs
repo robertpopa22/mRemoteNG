@@ -310,15 +310,25 @@ namespace BrightIdeasSoftware
             }
             set {
                 Font newFont = value ?? Control.DefaultFont;
-                if (ReferenceEquals(newFont, this.font))
-                    return;
-
-                this.font = newFont;
-                IntPtr hfont = this.font.ToHfont(); // THINK: When should we delete this hfont?
-                NativeMethods.SendMessage(this.Handle, WM_SETFONT, hfont, 0);
+                IntPtr next = newFont.ToHfont();
+                NativeMethods.SendMessage(this.Handle, WM_SETFONT, next, 0);
+                ReleaseOwnedFont();
+                this.ownedFont = next;
             }
         }
-        private Font font;
+        private IntPtr ownedFont;
+
+        private void ReleaseOwnedFont() {
+            if (ownedFont != IntPtr.Zero)
+                NativeMethods.DeleteObject(ownedFont);
+            ownedFont = IntPtr.Zero;
+        }
+
+        protected override void OnHandleChange() {
+            if (Handle == IntPtr.Zero)
+                ReleaseOwnedFont();
+            base.OnHandleChange();
+        }
 
         /// <summary>
         /// Gets or sets how many milliseconds the tooltip will remain visible while the mouse
@@ -420,7 +430,10 @@ namespace BrightIdeasSoftware
             this.AutoPopDelay = (int)this.settings["AutoPopDelay"];
             this.InitialDelay = (int)this.settings["InitialDelay"];
             this.ReshowDelay = (int)this.settings["ReshowDelay"];
-            this.Font = (Font)this.settings["Font"];
+            Font restored = (Font)this.settings["Font"];
+            this.Font = restored;
+            if (!ReferenceEquals(restored, Control.DefaultFont))
+                restored.Dispose();
 
             this.settings = null;
         }

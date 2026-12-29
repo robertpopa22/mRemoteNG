@@ -28,43 +28,43 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x86
-          - runner: windows-2025-vs2026
+          - runner: windows-2025
             platform: x64
           - runner: windows-11-arm
             platform: ARM64
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup dotnet
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
+          dotnet-quality: ga
 
       - name: Reuse the nightly NuGet cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', '**/NuGet.config') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-nuget-v3-${{ hashFiles('global.json', '**/*.csproj', '**/*.wixproj', '**/Directory.Packages.props', 'tests/NUnit.VSTest.props', '**/NuGet.config') }}
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-nuget-v3-
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
         with:
-          vs-version: ${{ matrix.platform == 'ARM64' && '17.14.12' || '[18.0,19.0)' }}
+          vs-version: "[18.12,19.0)"
+          msbuild-architecture: ${{ matrix.platform == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: Build solution
         shell: pwsh
         run: |
           msbuild "$env:GITHUB_WORKSPACE\mRemoteNG.sln" /restore /m /verbosity:minimal -p:Configuration=Release -p:Platform=${{ matrix.platform }}
 
-      # Release|x86 and Release|x64 build both test projects in the solution.
       - name: Check test and spec outputs
-        if: matrix.platform != 'ARM64'
         shell: pwsh
         run: |
           foreach ($project in 'mRemoteNGTests', 'mRemoteNGSpecs') {
@@ -80,7 +80,7 @@ jobs:
         shell: pwsh
         run: |
           $root = Join-Path ${env:ProgramFiles(x86)} 'dotnet'
-          if (Test-Path "$root/shared/Microsoft.WindowsDesktop.App/10.0.*/PresentationFramework.dll") {
+          if (Test-Path "$root/shared/Microsoft.WindowsDesktop.App/11.0.*/PresentationFramework.dll") {
             "DOTNET_ROOT_X86=$root" >> $env:GITHUB_ENV
             "installed=true" >> $env:GITHUB_OUTPUT
           }
@@ -89,15 +89,25 @@ jobs:
         if: matrix.platform == 'x86' && steps.desktop.outputs.installed != 'true'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
+          dotnet-quality: ga
           architecture: x86
 
-      - name: Smoke test (app starts)
+      - name: Verify the shipped layout and launch the matching executable
         shell: pwsh
         run: |
-          if ('${{ matrix.platform }}' -eq 'x86' -and !$env:DOTNET_ROOT_X86) {
+          $platform = '${{ matrix.platform }}'
+          if ($platform -eq 'x86' -and !$env:DOTNET_ROOT_X86) {
             $env:DOTNET_ROOT_X86 = $env:DOTNET_ROOT
           }
-          $output = & ".\mRemoteNG\bin\${{ matrix.platform }}\Release\mRemoteNG.exe" --version 2>&1
-          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed: exit code $LASTEXITCODE. $output" }
-          Write-Host "Smoke test passed: $output"
+          if ($platform -eq 'ARM64' -and [Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') {
+            throw 'The ARM64 tests require a native Windows on Arm runner'
+          }
+          $dir = Join-Path $env:RUNNER_TEMP 'layout-results'
+          dotnet test "mRemoteNGTests/bin/$platform/Release/mRemoteNGTests.dll" --filter "FullyQualifiedName~ShippedAssemblyLayoutTests" --verbosity normal --logger "trx;LogFileName=layout.trx" --results-directory $dir
+          if ($LASTEXITCODE -ne 0) { throw "Layout tests failed on $platform" }
+          [xml]$result = Get-Content -LiteralPath "$dir/layout.trx" -Raw
+          $counts = $result.TestRun.ResultSummary.Counters
+          if ([int]$counts.passed -lt 7 -or $counts.passed -ne $counts.total) {
+            throw "Incomplete layout validation on $platform ($($counts.passed)/$($counts.total))"
+          }

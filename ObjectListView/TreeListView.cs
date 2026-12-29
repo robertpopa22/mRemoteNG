@@ -1933,28 +1933,30 @@ namespace BrightIdeasSoftware
             /// Gets a list of all the branches that survive filtering
             /// </summary>
             public IList<Branch> FilteredChildBranches {
-                get {
-                    if (!this.IsExpanded && !this.Tree.IsFiltering)
-                        return new List<Branch>();
+                get { return GetFilteredChildBranches(); }
+            }
 
-                    if (this.Tree.IsFiltering && this.CanExpand)
-                        this.FetchChildren();
+            private List<Branch> GetFilteredChildBranches() {
+                if (!this.IsExpanded && !this.Tree.IsFiltering)
+                    return new List<Branch>();
 
-                    if (!this.Tree.IsFiltering)
-                        return this.ChildBranches;
+                if (this.Tree.IsFiltering && this.CanExpand)
+                    this.FetchChildren();
 
-                    List<Branch> filtered = new List<Branch>();
-                    foreach (Branch b in this.ChildBranches) {
-                        if (this.Tree.IncludeModel(b.Model))
+                if (!this.Tree.IsFiltering)
+                    return this.ChildBranches;
+
+                List<Branch> filtered = new List<Branch>();
+                foreach (Branch b in this.ChildBranches) {
+                    if (this.Tree.IncludeModel(b.Model))
+                        filtered.Add(b);
+                    else {
+                        // Also include this branch if it has any filtered branches (yes, its recursive)
+                        if (b.FilteredChildBranches.Count > 0)
                             filtered.Add(b);
-                        else {
-                            // Also include this branch if it has any filtered branches (yes, its recursive)
-                            if (b.FilteredChildBranches.Count > 0)
-                                filtered.Add(b);
-                        }
                     }
-                    return filtered;
                 }
+                return filtered;
             }
 
             /// <summary>

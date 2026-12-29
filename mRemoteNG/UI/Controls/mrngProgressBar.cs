@@ -57,8 +57,10 @@ namespace mRemoteNG.UI.Controls
             Color progressFill = palette.getColor("ProgressBar_Fill");
             Color back = palette.getColor("ProgressBar_Background");
             int doneProgress = (int)(e.ClipRectangle.Width * ((double)Value / Maximum));
-            e.Graphics.FillRectangle(new SolidBrush(progressFill), 0, 0, doneProgress, e.ClipRectangle.Height);
-            e.Graphics.FillRectangle(new SolidBrush(back), doneProgress, 0, e.ClipRectangle.Width,
+            using var fillBrush = new SolidBrush(progressFill);
+            using var backBrush = new SolidBrush(back);
+            e.Graphics.FillRectangle(fillBrush, 0, 0, doneProgress, e.ClipRectangle.Height);
+            e.Graphics.FillRectangle(backBrush, doneProgress, 0, e.ClipRectangle.Width,
                                      e.ClipRectangle.Height);
         }
     }

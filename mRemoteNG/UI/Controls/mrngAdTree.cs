@@ -81,11 +81,18 @@ namespace mRemoteNG.UI.Controls
             tvActiveDirectory.Nodes[0].Expand();
         }
 
+        internal Func<string, string, System.Collections.IDictionary> ReadChildren { get; set; } = ReadDirectory;
+
+        private static System.Collections.IDictionary ReadDirectory(string domain, string path)
+        {
+            AdHelper helper = new(domain);
+            helper.GetChildEntries(path);
+            return helper.Children;
+        }
+
         private void AddTreeNodes(TreeNode tNode)
         {
-            AdHelper adhelper = new(Domain);
-            adhelper.GetChildEntries(tNode.Tag?.ToString() ?? "");
-            System.Collections.IDictionaryEnumerator enumerator = adhelper.Children.GetEnumerator();
+            var enumerator = ReadChildren(Domain, tNode.Tag?.ToString() ?? "").GetEnumerator();
             tvActiveDirectory.BeginUpdate();
             while (enumerator.MoveNext())
             {

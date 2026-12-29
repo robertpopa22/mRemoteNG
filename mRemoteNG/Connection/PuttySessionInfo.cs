@@ -93,10 +93,12 @@ namespace mRemoteNG.Connection
 
         #region IComponent
 
+        private PropertyGridCommandSite? _site;
+
         [Browsable(false)]
         public ISite? Site
         {
-            get => new PropertyGridCommandSite(this);
+            get => _site ??= new PropertyGridCommandSite(this);
             set => throw (new NotImplementedException());
         }
 

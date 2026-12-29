@@ -7,30 +7,6 @@ namespace mRemoteNG.UI.Window
 {
     public partial class ConnectionWindow
     {
-        internal ContextMenuStrip cmenTab;
-        private ToolStripMenuItem cmenTabFullscreen;
-        private ToolStripMenuItem cmenTabTransferFile;
-        private ToolStripMenuItem cmenTabSendSpecialKeys;
-        private ToolStripSeparator cmenTabSep1;
-        private ToolStripSeparator cmenTabSep2;
-        private ToolStripMenuItem cmenTabRenameTab;
-        private ToolStripMenuItem cmenTabDuplicateTab;
-        private ToolStripMenuItem cmenTabDisconnect;
-        private ToolStripMenuItem cmenTabDisconnectOthers;
-        private ToolStripMenuItem cmenTabDisconnectOthersRight;
-        private ToolStripMenuItem cmenTabSmartSize;
-        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlAltDel;
-        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlEsc;
-        private ToolStripMenuItem cmenTabViewOnly;
-        internal ToolStripMenuItem cmenTabReconnect;
-        internal ToolStripMenuItem cmenTabExternalApps;
-        private ToolStripMenuItem cmenTabStartChat;
-        private ToolStripMenuItem cmenTabRefreshScreen;
-        private ToolStripMenuItem cmenTabScreenshot;
-        private ToolStripMenuItem cmenTabCopyAll;
-        private ToolStripMenuItem cmenTabPuttySettings;
-        private ToolStripMenuItem cmenTabStatistics;
-
 
         protected override void Dispose(bool disposing)
         {
@@ -272,7 +248,6 @@ namespace mRemoteNG.UI.Window
             // 
             this.ClientSize = new System.Drawing.Size(632, 453);
             this.Controls.Add(this.connDock);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = global::mRemoteNG.Properties.Resources.mRemoteNG_Icon;
             this.Name = "ConnectionWindow";
             this.TabText = "UI.Window.Connection";
@@ -284,5 +259,29 @@ namespace mRemoteNG.UI.Window
 
          internal WeifenLuo.WinFormsUI.Docking.DockPanel connDock;
          private System.ComponentModel.IContainer components;
+
+        internal ContextMenuStrip cmenTab;
+        private ToolStripMenuItem cmenTabFullscreen;
+        private ToolStripMenuItem cmenTabTransferFile;
+        private ToolStripMenuItem cmenTabSendSpecialKeys;
+        private ToolStripSeparator cmenTabSep1;
+        private ToolStripSeparator cmenTabSep2;
+        private ToolStripMenuItem cmenTabRenameTab;
+        private ToolStripMenuItem cmenTabDuplicateTab;
+        private ToolStripMenuItem cmenTabDisconnect;
+        private ToolStripMenuItem cmenTabDisconnectOthers;
+        private ToolStripMenuItem cmenTabDisconnectOthersRight;
+        private ToolStripMenuItem cmenTabSmartSize;
+        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlAltDel;
+        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlEsc;
+        private ToolStripMenuItem cmenTabViewOnly;
+        internal ToolStripMenuItem cmenTabReconnect;
+        internal ToolStripMenuItem cmenTabExternalApps;
+        private ToolStripMenuItem cmenTabStartChat;
+        private ToolStripMenuItem cmenTabRefreshScreen;
+        private ToolStripMenuItem cmenTabScreenshot;
+        private ToolStripMenuItem cmenTabCopyAll;
+        private ToolStripMenuItem cmenTabPuttySettings;
+        private ToolStripMenuItem cmenTabStatistics;
     }
 }

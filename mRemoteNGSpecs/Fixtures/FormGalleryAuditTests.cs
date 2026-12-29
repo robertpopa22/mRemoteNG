@@ -30,7 +30,7 @@ namespace mRemoteNGSpecs.Fixtures;
 [NonParallelizable]
 [Apartment(ApartmentState.STA)]
 [SupportedOSPlatform("windows")]
-public class FormGalleryAuditTests
+public partial class FormGalleryAuditTests
 {
     private static readonly JsonSerializerOptions IndentedJson = new() { WriteIndented = true };
     [DllImport("user32.dll")]
@@ -204,6 +204,16 @@ public class FormGalleryAuditTests
 
     private object Create(Type type)
     {
+        if (type == typeof(ActiveDirectoryImportWindow))
+        {
+            var window = new ActiveDirectoryImportWindow();
+            var tree = window.Controls.OfType<mRemoteNG.UI.Controls.MrngAdTree>().Single();
+            tree.Domain = "synthetic.invalid";
+            tree.ReadChildren = static (_, path) => path.Length == 0
+                ? new System.Collections.Hashtable { ["OU=Sample"] = "OU=Sample" }
+                : new System.Collections.Hashtable();
+            return window;
+        }
         if (type == typeof(Form)) return new Form();
         if (type == typeof(ConnectionPresetService)) return new ConnectionPresetService(Path.Combine(_directory, "synthetic-presets.xml"));
         if (type == typeof(ConnectionInfo)) return _connection;
@@ -213,8 +223,23 @@ public class FormGalleryAuditTests
         {
             var panel = new DockPanel { Theme = new VS2015LightTheme(), Size = new Size(600, 420) };
             var content = new DockContent { Text = "Synthetic floating panel" };
-            content.Show(panel, DockState.Document);
-            return Activator.CreateInstance(type, panel, content.DockHandler.Pane)!;
+            try
+            {
+                content.Show(panel, DockState.Document);
+                var floating = new mRemoteNG.UI.Tabs.FloatWindowNG(panel, content.DockHandler.Pane);
+                floating.Disposed += (_, _) =>
+                {
+                    content.Dispose();
+                    panel.Dispose();
+                };
+                return floating;
+            }
+            catch
+            {
+                content.Dispose();
+                panel.Dispose();
+                throw;
+            }
         }
         if (type == typeof(FullscreenHandler)) return new FullscreenHandler(new Form());
         if (type == typeof(ConnectionsFileResolver.Candidate)) return new ConnectionsFileResolver.Candidate("synthetic-confCons.xml", DateTime.UtcNow, 1024, "Synthetic profile");

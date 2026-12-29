@@ -6,6 +6,23 @@ namespace mRemoteNG.UI.Tabs
 {
     internal static class ConnectionTabAppearanceSettings
     {
+        // TextRenderer keeps native font handles by instance. Recreating the same bold font
+        // for every short-lived strip grows that cache even after the strip is disposed.
+        [ThreadStatic] private static Font? _measurementFont;
+
+        internal static Font GetMeasurementFont(Font font)
+        {
+            if (_measurementFont is { } cached &&
+                cached.Name == font.Name && cached.Size == font.Size && cached.Unit == font.Unit &&
+                cached.GdiCharSet == font.GdiCharSet && cached.GdiVerticalFont == font.GdiVerticalFont)
+                return cached;
+
+            Font replacement = new(font, FontStyle.Bold);
+            _measurementFont?.Dispose();
+            _measurementFont = replacement;
+            return replacement;
+        }
+
         private static Font? _cachedTabFont;
         private static string _cachedFontKey = string.Empty;
 
@@ -66,6 +83,8 @@ namespace mRemoteNG.UI.Tabs
 
         public static void ResetCache()
         {
+            _measurementFont?.Dispose();
+            _measurementFont = null;
             if (_cachedTabFont != null)
             {
                 _cachedTabFont.Dispose();

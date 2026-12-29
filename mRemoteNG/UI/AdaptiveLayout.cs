@@ -358,6 +358,7 @@ internal static class AdaptiveLayout
     {
         table.AutoSize = false;
         if (table.Dock is DockStyle.Fill or DockStyle.Left or DockStyle.Right) table.Dock = DockStyle.Top;
+        int initialMinimum = table.MinimumSize.Height;
         void Fit()
         {
             int height = table.Padding.Vertical;
@@ -370,6 +371,14 @@ internal static class AdaptiveLayout
                         .Select(c => c.MinimumSize.Height + c.Margin.Vertical).Append(100 * table.DeviceDpi / 96).Max()
                     : table.Controls.Cast<Control>().Where(c => table.GetRow(c) == row && table.GetRowSpan(c) == 1)
                         .Select(c => c.GetPreferredSize(new Size(Math.Max(1, c.Width), 0)).Height + c.Margin.Vertical).DefaultIfEmpty().Max();
+            }
+            // A later docking pass can collapse a top-docked table after a font change.
+            // Keep the content reachable and allow the floor to shrink with the font.
+            if (table.Dock == DockStyle.Top && table.Parent is ScrollableControl { AutoScroll: true })
+            {
+                int minimum = Math.Max(initialMinimum, height);
+                if (table.MinimumSize.Height != minimum)
+                    table.MinimumSize = new Size(table.MinimumSize.Width, minimum);
             }
             int available = table.Parent is { AutoSize: false } parent ? parent.ClientSize.Height : 0;
             int wanted = Math.Max(height, available);

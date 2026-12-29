@@ -89,8 +89,9 @@ namespace mRemoteNG.UI.TaskDialog
         public CommandButton()
         {
             InitializeComponent();
-            Font = new Font("Segoe UI", 11.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Themes.InterfaceFont.AssignOwned(this, new Font("Segoe UI", 11.75F, FontStyle.Regular, GraphicsUnit.Point, 0));
             SmallFont = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Disposed += (_, _) => SmallFont.Dispose();
             _themeManager = ThemeManager.getInstance();
             imgArrow1 = Properties.Resources.GlyphRight_16x; // Initialize imgArrow1
             imgArrow2 = Properties.Resources.GlyphRight_16x; // Initialize imgArrow2
@@ -251,17 +252,13 @@ namespace mRemoteNG.UI.TaskDialog
                 border = palette.getColor("Button_Disabled_Border");
             }
 
-            if (Enabled)
-            {
-                pevent.Graphics.FillRectangle(new SolidBrush(back), newRect);
-                pevent.Graphics.DrawRectangle(new Pen(border, 1), newRect);
-            }
-            else
-            {
-                LinearGradientBrush brush = new(newRect, back, back, mode);
-                pevent.Graphics.FillRectangle(brush, newRect);
-                pevent.Graphics.DrawRectangle(new Pen(border, 1), newRect);
-            }
+            using Brush background = Enabled
+                ? new SolidBrush(back)
+                : new LinearGradientBrush(newRect, back, back, mode);
+            using var borderPen = new Pen(border, 1);
+            using var foreground = new SolidBrush(fore);
+            pevent.Graphics.FillRectangle(background, newRect);
+            pevent.Graphics.DrawRectangle(borderPen, newRect);
 
             string largetext = GetLargeText();
             string smalltext = GetSmallText();
@@ -280,7 +277,7 @@ namespace mRemoteNG.UI.TaskDialog
             if (smalltext != "")
             {
                 SizeF szS = GetSmallTextSizeF();
-                pevent.Graphics.DrawString(smalltext, SmallFont, new SolidBrush(fore),
+                pevent.Graphics.DrawString(smalltext, SmallFont, foreground,
                                       new
                                           RectangleF(new PointF(LEFT_MARGIN + imgArrow1.Width + 8, TOP_MARGIN + (int)szL.Height),
                                                      szS));

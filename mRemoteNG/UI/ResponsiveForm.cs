@@ -13,10 +13,17 @@ public class ResponsiveForm : Form
         AutoScaleDimensions = new System.Drawing.SizeF(96, 96);
     }
 
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        base.OnFormClosed(e);
+        Themes.InterfaceFont.ReleaseNativeFonts(this);
+    }
+
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
         if (Controls.Count == 0) return;
+        Themes.InterfaceFont.PrepareNativeInputs(this, Themes.OsAppTheme.CaptionIsDark(Themes.ThemeManager.getInstance().ActiveTheme));
         bool options = this is Forms.FrmOptions;
         using (var font = Themes.InterfaceFont.Create(Properties.OptionsAppearancePage.Default.UIFontFamily,
             Properties.OptionsAppearancePage.Default.UIFontSize, (System.Drawing.FontStyle)Properties.OptionsAppearancePage.Default.UIFontStyle))

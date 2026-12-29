@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -177,8 +177,8 @@ namespace mRemoteNGSpecs.Fixtures
                 Assert.Ignore("the lab RDP session dropped before the splitter could be dragged "
                               + "(target replaced the session); nothing to measure here.");
 
-            int reconnectsBefore = ReconnectCalls(VerboseLog()).Count;
-            TestContext.Out.WriteLine($"reconnect calls before any drag: {reconnectsBefore}");
+            int resizesBefore = ResizeCalls(VerboseLog()).Count;
+            TestContext.Out.WriteLine($"resize calls before any drag: {resizesBefore}");
 
             // Four drags: tree wider (RDP panel shrinks), back (grows), tree narrower (RDP grows),
             // back (shrinks). Each direction is therefore exercised twice, from different starts.
@@ -195,16 +195,21 @@ namespace mRemoteNGSpecs.Fixtures
             {
                 Point grip = SplitterGrip();
                 int treeWidthBefore = grip.X;
+                int priorCalls = ResizeCalls(VerboseLog()).Count;
                 Drag(grip, dx);
                 Thread.Sleep(TimeSpan.FromSeconds(3));
                 int treeWidthAfter = SplitterGrip().X;
                 Snapshot($"{name}.png");
 
-                List<(int W, int H)> calls = ReconnectCalls(VerboseLog());
-                string line = $"{name}: splitter x {treeWidthBefore} -> {treeWidthAfter}; reconnect calls so far: "
+                List<(int W, int H)> calls = ResizeCalls(VerboseLog());
+                string line = $"{name}: splitter x {treeWidthBefore} -> {treeWidthAfter}; resize calls so far: "
                               + string.Join(", ", calls.Select(c => $"{c.W}x{c.H}"));
                 TestContext.Out.WriteLine(line);
                 observed.Add(line);
+                Assert.That(calls.Count, Is.GreaterThan(priorCalls), name + " did not trigger a resize");
+                Assert.That(Math.Sign(treeWidthAfter - treeWidthBefore), Is.EqualTo(Math.Sign(dx)), name);
+                if (priorCalls > 0)
+                    Assert.That(Math.Sign(calls[^1].W - calls[priorCalls - 1].W), Is.EqualTo(-Math.Sign(dx)), name);
             }
 
             string verbose = VerboseLog();
@@ -215,21 +220,21 @@ namespace mRemoteNGSpecs.Fixtures
             TestContext.Out.WriteLine(resizeTrace);
             File.WriteAllText(Path.Combine(_evidenceDir, "resize-trace.txt"), verbose);
 
-            List<(int W, int H)> all = ReconnectCalls(verbose);
-            Assert.That(all.Count - reconnectsBefore, Is.GreaterThanOrEqualTo(drags.Length),
+            List<(int W, int H)> all = ResizeCalls(verbose);
+            Assert.That(all.Count - resizesBefore, Is.GreaterThanOrEqualTo(drags.Length),
                         "fewer session resizes than splitter drags — at least one drag never reached the RDP session:"
                         + Environment.NewLine + string.Join(Environment.NewLine, observed));
 
             // The last two drags moved the panel by the same amount in opposite directions, so the
             // last two resizes must differ in width: a stale second-to-last width means the
             // shrinking drag was resized to the growing drag's size, or not at all.
-            List<(int W, int H)> after = all.Skip(reconnectsBefore).ToList();
+            List<(int W, int H)> after = all.Skip(resizesBefore).ToList();
             Assert.That(after[^1].W, Is.LessThan(after[^2].W),
                         "the shrinking drag did not produce a narrower session than the growing drag before it");
         }
 
-        private static List<(int W, int H)> ReconnectCalls(string verbose) =>
-            Regex.Matches(verbose, @"Calling Reconnect\((?<width>\d+), (?<height>\d+)\)",
+        private static List<(int W, int H)> ResizeCalls(string verbose) =>
+            Regex.Matches(verbose, @"Calling (?:Reconnect\((?<width>\d+), (?<height>\d+)\)|UpdateSessionDisplaySettings\((?<width>\d+), (?<height>\d+), scale \d+\))",
                  RegexOptions.ExplicitCapture | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2))
                  .Select(m => (int.Parse(m.Groups["width"].Value), int.Parse(m.Groups["height"].Value)))
                  .ToList();

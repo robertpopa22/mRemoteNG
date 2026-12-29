@@ -672,6 +672,9 @@ namespace BrightIdeasSoftware
                 lvbkimage.xOffset = xOffset;
                 lvbkimage.yOffset = yOffset;
                 result = NativeMethods.SendMessageLVBKIMAGE(lv.Handle, LVM_SETBKIMAGE, 0, ref lvbkimage);
+                // Only a successful assignment transfers ownership to the list view.
+                if (result == IntPtr.Zero)
+                    NativeMethods.DeleteObject(lvbkimage.hBmp);
             }
 
             return (result != IntPtr.Zero);

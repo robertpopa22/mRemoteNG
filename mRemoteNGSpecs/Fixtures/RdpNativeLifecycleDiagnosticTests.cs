@@ -36,6 +36,26 @@ public class RdpNativeLifecycleDiagnosticTests
         public void DetachProtocolEvents() => RemoveEventHandlers();
     }
 
+    // Keep every ActiveX operation on the form's owner thread, including after each wait.
+    // The test pumps messages as in MicrosoftRdpControl, so the certificate timer and COM events run.
+    private static void PumpFor(int milliseconds)
+    {
+        long end = Environment.TickCount64 + milliseconds;
+        while (Environment.TickCount64 < end)
+        {
+            Application.DoEvents();
+            Thread.Sleep(20);
+        }
+    }
+
+    private static void RequireEvent(Task signal, int timeoutSeconds, string phase)
+    {
+        long end = Environment.TickCount64 + timeoutSeconds * 1000L;
+        while (!signal.IsCompleted && Environment.TickCount64 < end)
+            PumpFor(20);
+        Assert.That(signal.IsCompletedSuccessfully, Is.True, phase + " event did not complete");
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public void CompareImmediateAndCompletedNativeDisconnectWithoutUiAutomation(bool waitForDisconnect)
@@ -62,9 +82,9 @@ public class RdpNativeLifecycleDiagnosticTests
             }
         };
         certificatePrompt.Start();
-        pump.Shown += async (_, _) =>
+        pump.Shown += (_, _) =>
         {
-            SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
+            int ownerThread = Environment.CurrentManagedThreadId;
             try
             {
                 for (int cycle = 1; cycle <= 3; cycle++)
@@ -93,7 +113,7 @@ public class RdpNativeLifecycleDiagnosticTests
                     endEvent.AddEventHandler(host, endHandler);
                     dynamic native = host.GetOcx()!;
                     Assert.That(protocol.Connect(), Is.True);
-                    await Task.Delay(3000);
+                    PumpFor(3000);
                     using (Bitmap pending = new(pump.Width, pump.Height))
                     {
                         using Graphics graphics = Graphics.FromImage(pending);
@@ -101,22 +121,23 @@ public class RdpNativeLifecycleDiagnosticTests
                         pending.Save(Path.Combine(evidence, $"connecting-{cycle}.png"));
                     }
                     TestContext.Out.WriteLine($"before login wait: connected={native.Connected}, login={login.Task.IsCompleted}, disconnected={disconnected.Task.IsCompleted}");
-                    await login.Task.WaitAsync(TimeSpan.FromSeconds(60));
-                    await Task.Delay(2000);
+                    RequireEvent(login.Task, 60, "login");
+                    PumpFor(2000);
                     using (Bitmap desktop = new(pump.Width, pump.Height))
                     {
                         using Graphics graphics = Graphics.FromImage(desktop);
                         graphics.CopyFromScreen(pump.Location, Point.Empty, desktop.Size);
                         desktop.Save(Path.Combine(evidence, $"desktop-{cycle}.png"));
                     }
+                    Assert.That(Environment.CurrentManagedThreadId, Is.EqualTo(ownerThread));
                     protocol.DetachProtocolEvents();
                     Assert.That(Thread.CurrentThread.GetApartmentState(), Is.EqualTo(ApartmentState.STA));
                     native.Disconnect();
-                    if (waitForDisconnect) await disconnected.Task.WaitAsync(TimeSpan.FromSeconds(20));
+                    if (waitForDisconnect) RequireEvent(disconnected.Task, 20, "disconnect");
                     loginEvent.RemoveEventHandler(host, loggedIn);
                     endEvent.RemoveEventHandler(host, endHandler);
                     parent.Dispose();
-                    await Task.Delay(10000);
+                    PumpFor(10000);
                     using var process = Process.GetCurrentProcess();
                     TestContext.Out.WriteLine($"cycle={cycle}, waited={waitForDisconnect}, nativeEvent={disconnected.Task.IsCompleted}, handles={process.HandleCount}, gdi={GetGuiResources(process.Handle, 0)}");
                     foreach (var message in Runtime.MessageCollector.Messages.Where(x => x.Text.Contains("native references", StringComparison.Ordinal)))

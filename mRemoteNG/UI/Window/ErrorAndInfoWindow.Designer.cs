@@ -6,18 +6,6 @@ namespace mRemoteNG.UI.Window
 {
 	public partial class ErrorAndInfoWindow
 	{
-		internal MrngPictureBox pbError;
-		internal System.Windows.Forms.ListView lvErrorCollector;
-		internal System.Windows.Forms.ColumnHeader clmMessage;
-		internal Controls.MrngTextBox txtMsgText;
-		internal System.Windows.Forms.ImageList imgListMC;
-		internal System.Windows.Forms.ContextMenuStrip cMenMC;
-		internal System.Windows.Forms.ToolStripMenuItem cMenMCCopy;
-		internal System.Windows.Forms.ToolStripMenuItem cMenMCDelete;
-        internal System.Windows.Forms.ToolStrip tsFilter;
-        internal System.Windows.Forms.ToolStripButton tsbSearch;
-        internal System.Windows.Forms.ToolStripTextBox tstbSearch;
-
         private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -186,7 +174,6 @@ namespace mRemoteNG.UI.Window
             this.Controls.Add(this.lvErrorCollector);
             this.Controls.Add(this.pnlErrorMsg);
             this.Controls.Add(this.tsFilter);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HideOnClose = true;
             this.Name = "ErrorAndInfoWindow";
             this.TabText = Language.Notifications;
@@ -200,11 +187,24 @@ namespace mRemoteNG.UI.Window
             this.tsFilter.ResumeLayout(false);
             this.tsFilter.PerformLayout();
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
 
 		}
 
         private System.ComponentModel.IContainer components;
         internal Controls.MrngLabel lblMsgDate;
         internal System.Windows.Forms.Panel pnlErrorMsg;
+
+		internal MrngPictureBox pbError;
+		internal System.Windows.Forms.ListView lvErrorCollector;
+		internal System.Windows.Forms.ColumnHeader clmMessage;
+		internal Controls.MrngTextBox txtMsgText;
+		internal System.Windows.Forms.ImageList imgListMC;
+		internal System.Windows.Forms.ContextMenuStrip cMenMC;
+		internal System.Windows.Forms.ToolStripMenuItem cMenMCCopy;
+		internal System.Windows.Forms.ToolStripMenuItem cMenMCDelete;
+        internal System.Windows.Forms.ToolStrip tsFilter;
+        internal System.Windows.Forms.ToolStripButton tsbSearch;
+        internal System.Windows.Forms.ToolStripTextBox tstbSearch;
     }
 }

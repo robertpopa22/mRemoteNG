@@ -115,11 +115,11 @@ namespace mRemoteNG.UI.Window
             this.Controls.Add(this.txtDomain);
             this.Controls.Add(this.btnChangeDomain);
             this.Controls.Add(this.btnImport);
-            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "ActiveDirectoryImportWindow";
             this.TabText = "Active Directory Import";
             this.Text = "Active Directory Import";
             this.ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))));
             this.PerformLayout();
 
 		}

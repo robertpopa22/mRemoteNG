@@ -575,6 +575,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -693,12 +694,17 @@ namespace BrightIdeasSoftware
             if (!disposing)
                 return;
 
+            // The thread's idle event outlives a view closed before the next idle turn.
+            Application.Idle -= HandleApplicationIdle;
+            Application.Idle -= HandleApplicationIdleResizeColumns;
             foreach (GlassPanelForm glassPanel in this.glassPanels)
             {
                 glassPanel.Unbind();
                 glassPanel.Dispose();
             }
             this.glassPanels.Clear();
+            resizedImageList?.Dispose();
+            resizedImageList = null;
 
             this.UnsubscribeNotifications(null);
         }
@@ -1457,7 +1463,7 @@ namespace BrightIdeasSoftware
                 {
                     columnsInDisplayOrder[col.DisplayIndex] = col;
                 }
-                return new List<OLVColumn>(columnsInDisplayOrder);
+                return columnsInDisplayOrder.ToList();
             }
         }
 
@@ -3397,6 +3403,7 @@ namespace BrightIdeasSoftware
             this.SetupBaseImageList();
         }
         private ImageList shadowedImageList;
+        private ImageList resizedImageList;
 
         /// <summary>
         /// Return the size of the images in the small image list or a reasonable default
@@ -9188,8 +9195,8 @@ namespace BrightIdeasSoftware
         private static Bitmap MakeTriangleBitmap(Size sz, Point[] pts)
         {
             Bitmap bm = new Bitmap(sz.Width, sz.Height);
-            Graphics g = Graphics.FromImage(bm);
-            g.FillPolygon(new SolidBrush(Color.Gray), pts);
+            using Graphics g = Graphics.FromImage(bm);
+            g.FillPolygon(Brushes.Gray, pts);
             return bm;
         }
 
@@ -9718,16 +9725,15 @@ namespace BrightIdeasSoftware
         /// </summary>
         private void SetupBaseImageList()
         {
-            // If a row height hasn't been set, or an image list has been give which is the required size, just assign it
-            if (rowHeight == -1 ||
-                this.View != View.Details ||
-                (this.shadowedImageList != null && this.shadowedImageList.ImageSize.Height == rowHeight))
-                this.BaseSmallImageList = this.shadowedImageList;
-            else
-            {
-                int width = (this.shadowedImageList == null ? 16 : this.shadowedImageList.ImageSize.Width);
-                this.BaseSmallImageList = MakeResizedImageList(width, rowHeight, shadowedImageList);
-            }
+            // The caller owns the source. The list view owns only its resized copy.
+            ImageList next = null;
+            if (rowHeight != -1 && View == View.Details && shadowedImageList?.ImageSize.Height != rowHeight)
+                next = MakeResizedImageList(shadowedImageList?.ImageSize.Width ?? 16, rowHeight, shadowedImageList);
+
+            var previous = resizedImageList;
+            BaseSmallImageList = next ?? shadowedImageList;
+            resizedImageList = next;
+            previous?.Dispose();
         }
 
         /// <summary>
@@ -9753,7 +9759,8 @@ namespace BrightIdeasSoftware
             // Fill the imagelist with resized copies from the source
             for (int i = 0; i < source.Images.Count; i++)
             {
-                Bitmap bm = MakeResizedImage(width, height, source.Images[i], source.TransparentColor);
+                using var original = source.Images[i];
+                Bitmap bm = MakeResizedImage(width, height, original, source.TransparentColor);
                 il.Images.Add(bm);
             }
 
@@ -9777,7 +9784,7 @@ namespace BrightIdeasSoftware
         private static Bitmap MakeResizedImage(int width, int height, Image image, Color transparent)
         {
             Bitmap bm = new Bitmap(width, height);
-            Graphics g = Graphics.FromImage(bm);
+            using Graphics g = Graphics.FromImage(bm);
             g.Clear(transparent);
             int x = Math.Max(0, (bm.Size.Width - image.Size.Width) / 2);
             int y = Math.Max(0, (bm.Size.Height - image.Size.Height) / 2);
@@ -9895,7 +9902,7 @@ namespace BrightIdeasSoftware
         private static void AddCheckStateBitmap(ImageList il, string key, CheckBoxState boxState)
         {
             Bitmap b = new Bitmap(il.ImageSize.Width, il.ImageSize.Height);
-            Graphics g = Graphics.FromImage(b);
+            using Graphics g = Graphics.FromImage(b);
             g.Clear(il.TransparentColor);
             Point location = new Point(b.Width / 2 - 5, b.Height / 2 - 6);
             CheckBoxRenderer.DrawCheckBox(g, location, boxState);

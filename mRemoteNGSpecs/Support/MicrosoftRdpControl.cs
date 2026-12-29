@@ -26,7 +26,7 @@ namespace mRemoteNGSpecs.Support;
 public static class MicrosoftRdpControl
 {
     public sealed record Sample(long PrivateBytes, long Handles, long GdiObjects);
-    public sealed record Series(IReadOnlyList<Sample> Idle, IReadOnlyList<Sample> Closed, int CompletedLogins, string? Failure);
+    public sealed record Series(IReadOnlyList<Sample> Idle, IReadOnlyList<Sample> Closed, int CompletedLogins, string? Failure, int CertificatePrompts = 0);
 
     private static readonly Lazy<Series> Measured = new(() => RunOnStaThread(), LazyThreadSafetyMode.ExecutionAndPublication);
 
@@ -62,7 +62,7 @@ public static class MicrosoftRdpControl
     private static Series Run()
     {
         List<Sample> idle = [], closed = [];
-        int logins = 0;
+        int logins = 0, prompts = 0;
         try
         {
             if (string.IsNullOrEmpty(LabTargets.WindowsPassword))
@@ -70,7 +70,7 @@ public static class MicrosoftRdpControl
 
             using Form form = new() { Width = 1100, Height = 750, StartPosition = FormStartPosition.Manual,
                 Location = new Point(40, 40), Text = "Microsoft RDP control baseline", ShowInTaskbar = false };
-            using System.Windows.Forms.Timer certificate = CertificatePrompt();
+            using System.Windows.Forms.Timer certificate = CertificatePrompt(() => prompts++);
             form.Show();
             for (int i = 0; i < 6; i++)
             {
@@ -98,8 +98,8 @@ public static class MicrosoftRdpControl
                 client.AdvancedSettings2.ClearTextPassword = LabTargets.WindowsPassword;
                 client.AdvancedSettings2.RDPPort = LabTargets.Rdp;
                 client.AdvancedSettings8.EnableCredSspSupport = true;
-                // The host is left on the control's own server-authentication policy. The prompt
-                // below answers this process's certificate warning when one appears.
+                // Match the application default so certificate UI is measured on both sides.
+                client.AdvancedSettings5.AuthenticationLevel = (uint)AuthenticationLevel.WarnOnFailedAuth;
                 client.DesktopWidth = form.ClientSize.Width;
                 client.DesktopHeight = form.ClientSize.Height;
                 client.Connect();
@@ -116,7 +116,7 @@ public static class MicrosoftRdpControl
                 closed.Add(Read());
             }
             form.Close();
-            return new(idle, closed, logins, null);
+            return new(idle, closed, logins, null, prompts);
         }
         catch (Exception ex)
         {
@@ -131,7 +131,7 @@ public static class MicrosoftRdpControl
     }
 
     /// <summary>Confirms only this process's warning for the lab target's own certificate name.</summary>
-    private static System.Windows.Forms.Timer CertificatePrompt()
+    private static System.Windows.Forms.Timer CertificatePrompt(Action onAccepted)
     {
         System.Windows.Forms.Timer timer = new() { Interval = 300 };
         timer.Tick += (_, _) =>
@@ -144,7 +144,10 @@ public static class MicrosoftRdpControl
             IntPtr yes = GetDlgItem(dialog, CertificateYesButton);
             if (length > 0 && yes != IntPtr.Zero &&
                 string.Equals(new string(name, 0, length), LabTargets.WindowsTargetName, StringComparison.Ordinal))
+            {
                 SendMessage(yes, 0x00F5 /* BM_CLICK */, IntPtr.Zero, IntPtr.Zero);
+                onAccepted();
+            }
         };
         timer.Start();
         return timer;

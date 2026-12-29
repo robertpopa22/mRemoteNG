@@ -56,6 +56,18 @@ namespace mRemoteNG.UI.Window
             _isInitialized = true;
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && _optionsForm != null)
+            {
+                _optionsForm.CloseRequested -= OnOptionsFormCloseRequested;
+                if (_optionsForm.Parent == this)
+                    InterfaceFont.ReleaseNativeFonts(_optionsForm);
+                _optionsForm = null;
+            }
+            base.Dispose(disposing);
+        }
+
         private void Options_Shown(object sender, EventArgs e)
         {
             if (_isFontOverrideApplied)

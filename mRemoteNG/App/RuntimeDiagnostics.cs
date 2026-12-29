@@ -85,7 +85,7 @@ namespace mRemoteNG.App
             WriteInfo("process_start",
                 ResourceFields(ProcessResourceSnapshot.Capture(refreshExpensive: true)).Prepend(
                     Number("logical_processors", Environment.ProcessorCount)).Prepend(
-                    Field("arch", Environment.Is64BitProcess ? "x64" : "x86")).Prepend(
+                    Field("arch", GeneralAppInfo.ProcessPlatform)).Prepend(
                     Field("runtime", SafeVersion(Environment.Version.ToString()))).Prepend(
                     Field("edition", Runtime.ShowsAsPortable ? "portable" : "installed")).Prepend(
                     Field("build_id", GeneralAppInfo.BuildId)).Prepend(

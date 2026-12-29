@@ -41,7 +41,9 @@ namespace mRemoteNG.UI.Forms
             using (new OptionsLoadSpan(OptionsLoadStage.FormInit))
             {
                 InitializeComponent();
-                Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Settings_16x);
+                var ownedIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Settings_16x);
+                Icon = ownedIcon;
+                Disposed += (_, _) => ownedIcon.Dispose();
             }
             _pageName = pageName;
             Cursor.Current = Cursors.Default;

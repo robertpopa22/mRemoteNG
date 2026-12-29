@@ -1,0 +1,66 @@
+diff --git a/cmdline.c b/cmdline.c
+index 715b1d4..cd73d1f 100644
+--- a/cmdline.c
++++ b/cmdline.c
+@@ -427,0 +428,9 @@ int cmdline_process_param(CmdlineArg *arg, CmdlineArg *nextarg,
++
++    #ifdef PUTTYNG
++	    if (!stricmp(p, "-hwndparent")) {
++		    RETURN(2);
++		    hwnd_parent = atoi(value);
++		    return 2;
++	    }
++    #endif
++
+diff --git a/putty.h b/putty.h
+index 57668b2..85b0733 100644
+--- a/putty.h
++++ b/putty.h
+@@ -815,0 +816,5 @@ extern const char *const appname;
++    #ifdef PUTTYNG
++    int hwnd_parent;
++    #define IsZoomed(hWnd) TRUE
++    #endif // PUTTYNG
++
+diff --git a/version.h b/version.h
+index a45eef1..3b62d10 100644
+--- a/version.h
++++ b/version.h
+@@ -11,3 +11,3 @@
+-#define TEXTVER "Unidentified build"
+-#define SSHVER "-Unidentified-Local-Build"
+-#define BINARY_VERSION 0,0,0,0
++#define TEXTVER "Release 0.85 mRemoteNG"
++#define SSHVER "-Release-mRemoteNG-Build"
++#define BINARY_VERSION 0,85,0,1
+diff --git a/windows/gss.c b/windows/gss.c
+index 4f21400..1e03f71 100644
+--- a/windows/gss.c
++++ b/windows/gss.c
+@@ -110 +110 @@ static bool library_is_in_never_unload_tree(HMODULE module)
+-    return find234(libraries_to_never_unload, module, NULL);
++    return find234(libraries_to_never_unload, module, NULL) != NULL;
+diff --git a/windows/window.c b/windows/window.c
+index 37a20e8..3cc5cc0 100644
+--- a/windows/window.c
++++ b/windows/window.c
+@@ -1180,2 +1180,7 @@ static void win_seat_connection_fatal(Seat *seat, const char *msg)
+-    show_mouseptr(wgs, true);
+-    MessageBox(wgs->term_hwnd, msg, title, MB_ICONERROR | MB_OK);
++    win_seat_output(seat,true,"\r\n\r\n",4);
++    win_seat_output(seat,0,"------------------- ",20);
++    win_seat_output(seat,0,title,strlen(title));
++    win_seat_output(seat,0," ------------------\r\n",22);
++    win_seat_output(seat,0,"- ",2);
++    win_seat_output(seat,0,msg,strlen(msg));
++    win_seat_output(seat,0,"\r\n\r\n",4);
+@@ -1198,2 +1203,7 @@ static void win_seat_nonfatal(Seat *seat, const char *msg)
+-    show_mouseptr(wgs, true);
+-    MessageBox(wgs->term_hwnd, msg, title, MB_ICONERROR | MB_OK);
++    win_seat_output(seat,true,"\r\n\r\n",4);
++    win_seat_output(seat,0,"------------------- ",20);
++    win_seat_output(seat,0,title,strlen(title));
++    win_seat_output(seat,0," ------------------\r\n",22);
++    win_seat_output(seat,0,"- ",2);
++    win_seat_output(seat,0,msg,strlen(msg));
++    win_seat_output(seat,0,"\r\n\r\n",4);

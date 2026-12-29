@@ -45,6 +45,13 @@ namespace mRemoteNG.UI.Window
             base.Dispose(disposing);
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            if (this is not ConnectionWindow)
+                InterfaceFont.ReleaseNativeFonts(this);
+        }
+
         protected override void OnLoad(System.EventArgs e)
         {
             bool options = this is OptionsWindow;

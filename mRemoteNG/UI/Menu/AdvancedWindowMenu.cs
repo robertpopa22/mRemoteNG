@@ -11,6 +11,9 @@ namespace mRemoteNG.UI.Menu
     // This class creates new menu items to menu that appears when you right click the top of the app (where the window title is)
     public class AdvancedWindowMenu : IDisposable
     {
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool DestroyMenu(IntPtr menu);
+
         private readonly WindowMenu _windowMenu;
         private readonly int[] _sysMenSubItems;
 
@@ -47,16 +50,22 @@ namespace mRemoteNG.UI.Menu
         public void BuildAdditionalMenuItems()
         {
             // option to send main form to another screen
+            if (_windowMenu.SystemMenuHandle == IntPtr.Zero) return;
             IntPtr popMen = WindowMenu.CreatePopupMenuItem();
+            if (popMen == IntPtr.Zero) return;
             for (int i = 0; i <= Screen.AllScreens.Length - 1; i++)
             {
                 _sysMenSubItems[i] = 200 + i;
                 WindowMenu.AppendMenuItem(popMen, WindowMenu.Flags.MF_STRING, new IntPtr(_sysMenSubItems[i]),
                                            Language.Screen + " " + Convert.ToString(i + 1, CultureInfo.InvariantCulture));
             }
-            WindowMenu.InsertMenuItem(_windowMenu.SystemMenuHandle, 0,
+            if (!WindowMenu.InsertMenuItem(_windowMenu.SystemMenuHandle, 0,
                 WindowMenu.Flags.MF_POPUP | WindowMenu.Flags.MF_BYPOSITION, popMen,
-                Language.SendTo);
+                Language.SendTo))
+            {
+                DestroyMenu(popMen);
+                return;
+            }
             // option to show/hide menu strips
             WindowMenu.InsertMenuItem(_windowMenu.SystemMenuHandle, 1,
                 WindowMenu.Flags.MF_BYPOSITION, new IntPtr(0),

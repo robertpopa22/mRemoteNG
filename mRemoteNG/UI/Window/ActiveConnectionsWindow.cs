@@ -183,12 +183,12 @@ namespace mRemoteNG.UI.Window
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(460, 300);
             Controls.Add(_listView);
-            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             HideOnClose = true;
             Name = "ActiveConnectionsWindow";
             TabText = "Active Connections";
             Text = "Active Connections";
             ResumeLayout(false);
+            global::mRemoteNG.Themes.InterfaceFont.AssignOwned(this, new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0));
         }
 
         protected override void Dispose(bool disposing)

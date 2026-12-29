@@ -167,7 +167,9 @@ namespace mRemoteNGSpecs.Fixtures
                 $"rdp-memory-keep-{KeepTabsOpenAfterDisconnect}-panel-{closePanel}");
             Directory.CreateDirectory(evidence);
             List<Sample> idle = [], open = [], closed = [];
-            int logins = 0;
+            int logins = 0, certificatePrompts = 0;
+            int? exitCode = null;
+            long? exitMilliseconds = null;
             string verdict = "incomplete";
             MicrosoftRdpControl.Series? control = null;
             try
@@ -184,7 +186,10 @@ namespace mRemoteNGSpecs.Fixtures
                 for (int cycle = 1; cycle <= Cycles; cycle++)
                 {
                     Win32Mouse.DoubleClick(Row(ConnectionName));
-                    AnswerExpectedPrompts(TimeSpan.FromSeconds(10));
+                    AnswerExpectedPrompts(TimeSpan.FromSeconds(10), dialog =>
+                    {
+                        if (ModalDialogs.IsCertificatePrompt(dialog)) certificatePrompts++;
+                    });
                     int expected = cycle;
                     UiWait.Until(() => CountInLog("phase=login_complete") >= expected,
                         "Windows RDP login completion", TimeSpan.FromSeconds(90));
@@ -216,8 +221,19 @@ namespace mRemoteNGSpecs.Fixtures
                 bool withinBudget = new[] { memory, handles, gdi }.All(x => string.Equals(x.Verdict, "within-budget", StringComparison.Ordinal));
                 verdict = "requires-investigation";
                 TestContext.Out.WriteLine(JsonSerializer.Serialize(new { memory, handles, gdi }));
+
+                // Retain a process handle before sending Close. The PID can disappear before
+                // FlaUI reads the exit code. Record shutdown even if resource growth fails.
+                using Process process = Process.GetProcessById(Driver.Application.ProcessId);
+                _ = process.Handle;
+                Stopwatch elapsed = Stopwatch.StartNew();
+                bool exited = CloseApplicationAndWaitForExit(TimeSpan.FromSeconds(45), true);
+                if (exited && process.WaitForExit(1000)) exitCode = process.ExitCode;
+                exitMilliseconds = elapsed.ElapsedMilliseconds;
+                AssertExitedCleanly(exited, "after 14 Windows sessions");
+                Assert.That(exitCode, Is.EqualTo(0), "the operating system must confirm a clean exit");
+                Assert.That(certificatePrompts, Is.EqualTo(control.CertificatePrompts), "unmatched certificate UI");
                 Assert.That(withinBudget, Is.True, "retention grew or the control was inconclusive");
-                AssertExitedCleanly(CloseApplicationAndWaitForExit(TimeSpan.FromSeconds(45), true), "after 14 Windows sessions");
                 verdict = "within-budget";
             }
             finally
@@ -225,7 +241,7 @@ namespace mRemoteNGSpecs.Fixtures
                 string appDll = Path.Combine(Deployment.Directory, "mRemoteNG.dll");
                 File.WriteAllText(Path.Combine(evidence, "receipt.json"), JsonSerializer.Serialize(new
                 {
-                    schema = 2, verdict, keepTabs = KeepTabsOpenAfterDisconnect, closePanel,
+                    schema = 3, verdict, certificatePrompts, exitCode, exitMilliseconds, keepTabs = KeepTabsOpenAfterDisconnect, closePanel,
                     completedLogins = logins, settleSeconds = RetentionAssessment.RequiredSettleSeconds,
                     appSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(appDll))),
                     os = Environment.OSVersion.ToString(), idle, open, closed, microsoftControl = control,

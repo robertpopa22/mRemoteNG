@@ -12,6 +12,10 @@ namespace mRemoteNG.UI.Forms
     public class FrmSplashScreenNew : Form
     {
         private static FrmSplashScreenNew? instance;
+        // The resource manager deserializes a full-resolution image on each lookup.
+        // Splash and About paint the same immutable artwork, possibly on different UI threads.
+        private static readonly Lazy<Bitmap> Artwork = new(() => Properties.Resources.OpticalGlass);
+        private static readonly System.Threading.Lock ArtworkLock = new();
 
         public FrmSplashScreenNew()
         {
@@ -67,7 +71,8 @@ namespace mRemoteNG.UI.Forms
         {
             if (size.Width <= 0 || size.Height <= 0) return;
 
-            var art = Properties.Resources.OpticalGlass;
+            var art = Artwork.Value;
+            using var artworkScope = ArtworkLock.EnterScope();
             // Keep the glass proportional and crop only the unlit margins above and below it.
             int height = (int)Math.Round((double)art.Height * size.Width / art.Width);
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;

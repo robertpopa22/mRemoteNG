@@ -275,15 +275,23 @@ namespace mRemoteNG.UI.Menu
             if (TsMultiSsh is not null)
                 _mMenViewMultiSshToolbar.Checked = TsMultiSsh.Visible;
 
-            _mMenViewConnectionPanels.DropDownItems.Clear();
+            var items = _mMenViewConnectionPanels.DropDownItems;
+            while (items.Count > 0)
+            {
+                var oldItem = items[0];
+                items.RemoveAt(0);
+                oldItem.Dispose();
+            }
 
             for (int i = 0; i <= Runtime.WindowList.Count - 1; i++)
             {
                 var window = Runtime.WindowList[i];
                 if (window is null) continue;
-                ToolStripMenuItem tItem = new(window.Text, window.Icon?.ToBitmap(), ConnectionPanelMenuItem_Click)
+                var image = window.Icon?.ToBitmap();
+                ToolStripMenuItem tItem = new(window.Text, image, ConnectionPanelMenuItem_Click)
                 { Tag = window };
-                _mMenViewConnectionPanels.DropDownItems.Add(tItem);
+                tItem.Disposed += (_, _) => image?.Dispose();
+                items.Add(tItem);
             }
 
             _mMenViewConnectionPanels.Visible = _mMenViewConnectionPanels.DropDownItems.Count > 0;

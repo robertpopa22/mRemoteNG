@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Runtime.Versioning;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using static System.Environment;
@@ -44,6 +45,18 @@ namespace mRemoteNG.App.Info
         //public static string ReportingFilePath = "";
         private static readonly string puttyPath = HomePath + "\\PuTTYNG.exe";
 
+        // Download links and in-process native components must match the running binary,
+        // including an x86 or x64 build running under emulation on Windows on Arm.
+        public static string ProcessPlatform => PlatformName(RuntimeInformation.ProcessArchitecture);
+
+        internal static string PlatformName(Architecture architecture) => architecture switch
+        {
+            Architecture.Arm64 => "arm64",
+            Architecture.X64 => "x64",
+            Architecture.X86 => "x86",
+            _ => throw new PlatformNotSupportedException($"Unsupported architecture: {architecture}")
+        };
+
         public static string UserAgent
         {
             get
@@ -55,10 +68,7 @@ namespace mRemoteNG.App.Info
                         ? $"Windows NT {OSVersion.Version.Major}.{OSVersion.Version.Minor}"
                         : OSVersion.VersionString
                 ];
-                if (Is64BitProcess)
-                {
-                    details.Add("WOW64");
-                }
+                details.Add(Is64BitOperatingSystem && !Is64BitProcess ? "WOW64" : ProcessPlatform);
 
                 details.Add(Thread.CurrentThread.CurrentUICulture.Name);
                 details.Add($".NET CLR {Environment.Version}");

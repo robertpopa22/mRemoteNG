@@ -1,4 +1,5 @@
 ﻿using mRemoteNG.App.Update;
+using mRemoteNG.App.Info;
 using mRemoteNG.Config.Settings;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.Resources.Language;
@@ -82,9 +83,9 @@ namespace mRemoteNG.App
                 // that never wrote HKLM), wrongly blocking startup.
 
                 // Checking Visual C++ Redistributable version
-                if (VCppRuntimeCheck.GetInstalledVcRedistVersions() == null || VCppRuntimeCheck.GetInstalledVcRedistVersions().Count == 0)
+                if (VCppRuntimeCheck.GetInstalledVcRedistVersions().Count == 0)
                 {
-                    var downloadUrl2 = "https://aka.ms/vs/17/release/vc_redist.x64.exe";
+                    var downloadUrl2 = VCppRuntimeCheck.DownloadUrl(GeneralAppInfo.ProcessPlatform);
                     bool validUrl2 = Uri.TryCreate(downloadUrl2, UriKind.Absolute, out var uri2) && uri2.Scheme == Uri.UriSchemeHttps;
                     try
                     {
@@ -92,7 +93,7 @@ namespace mRemoteNG.App
                             $"A Visual C++ (MSVC) " + Language.MsgRuntimeIsRequired + "\n\n" +
                             Language.MsgDownloadLatestRuntime + "\n" + downloadUrl2 + "\n\n" +
                             Language.MsgExit + "\n\n",
-                            Language.MsgMissingRuntime + " Visual C++ Redistributable x64");
+                            Language.MsgMissingRuntime + " Visual C++ Redistributable " + GeneralAppInfo.ProcessPlatform);
 
                         if (result == DialogResult.OK && InternetConnection.IsPosible())
                         {

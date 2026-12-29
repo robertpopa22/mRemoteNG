@@ -21,6 +21,9 @@
 .PARAMETER Filter
     NUnit filter, e.g. "FullyQualifiedName~SessionLifecycle". Omit to run everything.
 
+.PARAMETER TimeoutMinutes
+    Time to wait for the guest. The RDP series needs over an hour for real logins and settle times.
+
 .PARAMETER NoBuild
     Skip the build and deploy what is already in bin.
 
@@ -44,7 +47,7 @@ param(
     [switch]$Artifacts,
     [string]$VMName = 'mRNG-Lab-WinSrv2025',
     [string]$GuestUser = 'Administrator',
-    [int]$TimeoutMinutes = 45
+    [int]$TimeoutMinutes = 130
 )
 
 $ErrorActionPreference = 'Stop'
@@ -136,7 +139,7 @@ try {
             Test-Path 'C:\mRNG-Lab\_results\done.txt'
         }
         $spin++
-        Write-Host ("    running... {0:mm\:ss}" -f ([TimeSpan]::FromSeconds($spin * 20))) -NoNewline
+        Write-Host ("    running... {0:hh\:mm\:ss}" -f ([TimeSpan]::FromSeconds($spin * 20))) -NoNewline
         Write-Host "`r" -NoNewline
     } while (-not $done -and (Get-Date) -lt $deadline)
     Write-Host ''

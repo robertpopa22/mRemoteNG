@@ -37,6 +37,25 @@ namespace mRemoteNGTests.UI.Tabs
         }
 
         [Test]
+        public void MeasurementFontIsSharedAcrossEquivalentStripsAndReplacedOnSizeChange()
+        {
+            using var first = new Font("Segoe UI", 9f);
+            using var equivalent = (Font)first.Clone();
+            using var large = new Font(first.FontFamily, 24f);
+
+            var measured = ConnectionTabAppearanceSettings.GetMeasurementFont(first);
+            Assert.That(measured.Bold, Is.True);
+            Assert.That(ConnectionTabAppearanceSettings.GetMeasurementFont(equivalent), Is.SameAs(measured));
+
+            var resized = ConnectionTabAppearanceSettings.GetMeasurementFont(large);
+            Assert.That(resized, Is.Not.SameAs(measured));
+            Assert.That(resized.Size, Is.EqualTo(large.Size));
+            ConnectionTabAppearanceSettings.ResetCache();
+            Assert.That(ConnectionTabAppearanceSettings.GetMeasurementFont(large), Is.Not.SameAs(resized));
+            Assert.That(first.Height, Is.Positive, "the caller still owns the original font");
+        }
+
+        [Test]
         public void GetTabColorOverride_ReturnsConnectionColor_WhenProvided()
         {
             OptionsTabsPanelsPage.Default.UseCustomConnectionTabColor = true;

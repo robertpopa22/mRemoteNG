@@ -150,9 +150,17 @@ namespace mRemoteNG.Tools
                 if (sender != null)
                 {
                     Bitmap bmp = new(sender.Width, sender.Height, PixelFormat.Format32bppRgb);
-                    Graphics g = Graphics.FromImage(bmp);
-                    g.CopyFromScreen(sender.PointToScreen(System.Drawing.Point.Empty), System.Drawing.Point.Empty, bmp.Size, CopyPixelOperation.SourceCopy);
-                    return bmp;
+                    try
+                    {
+                        using Graphics g = Graphics.FromImage(bmp);
+                        g.CopyFromScreen(sender.PointToScreen(System.Drawing.Point.Empty), System.Drawing.Point.Empty, bmp.Size, CopyPixelOperation.SourceCopy);
+                        return bmp;
+                    }
+                    catch
+                    {
+                        bmp.Dispose();
+                        throw;
+                    }
                 }
             }
             catch (Exception ex)

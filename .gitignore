@@ -54,6 +54,7 @@ UpgradeLog.XML
 [Rr]eleases/
 x64/
 x86/
+!mRemoteNG/Native/x86/
 bld/
 [Bb]in/
 [Oo]bj/

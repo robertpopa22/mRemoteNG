@@ -1,75 +1,37 @@
 ﻿using Microsoft.Win32;
 using Newtonsoft.Json.Linq;
 using System;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Runtime.InteropServices;
+using mRemoteNG.App.Info;
 
 namespace mRemoteNG.DotNet.Update
 {
     [SupportedOSPlatform("windows")]
     public static class DotNetRuntimeCheck
     {
-        public const string RequiredDotnetVersion = "10.0";
+        public const string RequiredDotnetVersion = "11.0";
         private const string ReleaseFeedUrl = "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json";
 
         #region Installed Version Check
         /// <summary>
-        /// Gets the installed .NET 10 runtime version if present
+        /// Highest registered Windows Desktop runtime for this process and channel.
+        /// This is informational only. A ZIP installation may have no registry entry.
         /// </summary>
-        /// <returns>The version string (e.g., "v10.0.0") or null if not found</returns>
         [SupportedOSPlatform("windows")]
         public static string? GetLatestDotNetRuntimeVersion()
         {
-            string[] registryPaths = new[]
-            {
-                @"SOFTWARE\dotnet\Setup\InstalledVersions\x86",
-                @"SOFTWARE\dotnet\Setup\InstalledVersions\x64",
-                @"SOFTWARE\dotnet\Setup\InstalledVersions\arm64"
-            };
-
-            foreach (string path in registryPaths)
-            {
-                try
-                {
-                    using RegistryKey? key = Registry.LocalMachine.OpenSubKey(path);
-                    if (key == null)
-                    {
-                        continue;
-                    }
-
-                    // Check for the "sharedhost" subkey
-                    using (RegistryKey? sharedHostKey = key.OpenSubKey("sharedhost"))
-                    {
-                        if (sharedHostKey == null) {
-                            continue;
-                        }
-
-                        // Look for the "Version" value in sharedhost
-                        object? versionValue = sharedHostKey.GetValue("Version");
-                        if (versionValue != null)
-                        {
-                            string? version = versionValue.ToString();
-                            if (!string.IsNullOrWhiteSpace(version))
-                            {
-                                return version;
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Error checking registry fallback: {ex.Message}");
-                }
-            }
-
-            return null;
+            using RegistryKey machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
+            using RegistryKey? key = machine.OpenSubKey(
+                $@"SOFTWARE\dotnet\Setup\InstalledVersions\{GeneralAppInfo.ProcessPlatform}\sharedfx\Microsoft.WindowsDesktop.App");
+            return key?.GetValueNames()
+                .Where(name => name.StartsWith(RequiredDotnetVersion + ".", StringComparison.Ordinal))
+                .Select(name => Version.TryParse(name, out var version) ? version : null)
+                .Max()?.ToString();
         }
+
         #endregion Installed Version Check
         #region Latest Online Version Check
         public static async Task<(string latestRuntimeVersion, string downloadUrl)> GetLatestAvailableDotNetVersionAsync()
@@ -88,21 +50,7 @@ namespace mRemoteNG.DotNet.Update
                 if (dotnetEntry != null && dotnetEntry["latest-runtime"] != null)
                 {
                     string? latestRuntimeVersion = dotnetEntry["latest-runtime"]?.ToString();
-                    string arch;
-                    switch (RuntimeInformation.OSArchitecture)
-                    {
-                        case Architecture.Arm64:
-                            arch = "arm64";
-                            break;
-                        case Architecture.X86:
-                            arch = "x86";
-                            break;
-                       case Architecture.X64:
-                           arch = "x64";
-                           break;
-                       default:
-                           throw new NotSupportedException($"Unsupported architecture: {RuntimeInformation.OSArchitecture}");
-                   }
+                    string arch = GeneralAppInfo.ProcessPlatform;
                     if (!string.IsNullOrEmpty(latestRuntimeVersion))
                     {
                         // Construct the download URL using the latest version

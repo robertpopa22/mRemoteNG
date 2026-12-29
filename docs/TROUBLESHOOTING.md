@@ -6,11 +6,9 @@ Common issues and solutions for mRemoteNG.
 
 ### "You must install .NET Desktop Runtime to run this application"
 
-mRemoteNG v1.79 and earlier require .NET 10 Desktop Runtime installed separately.
+Check the major version in the application's runtime configuration. The framework-dependent v1.84.0 release uses [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). Current development builds use [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0).
 
-**Solutions:**
-- Download and install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for your platform (x64, x86, or ARM64)
-- Or use the **self-contained** build (v1.80+) which bundles the runtime — no separate installation needed
+Install the runtime for the application architecture (x64, x86 or ARM64). An x86 build needs the x86 runtime even on a 64-bit machine. A self-contained build includes its own runtime.
 
 ### Application crashes on startup
 

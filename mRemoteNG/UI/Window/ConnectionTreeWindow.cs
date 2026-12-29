@@ -229,9 +229,9 @@ namespace mRemoteNG.UI.Window
                 return;
 
             ThemeInfo activeTheme = _themeManager.ActiveTheme;
-            vsToolStripExtender.SetStyle(msMain, activeTheme.Version, activeTheme.Theme);
-            vsToolStripExtender.SetStyle(ConnectionTree.ContextMenuStrip, activeTheme.Version,
-                activeTheme.Theme);
+            MremoteNGThemeBase.ApplyToTransientToolStrip(activeTheme.Theme, msMain);
+            if (ConnectionTree.ContextMenuStrip is { } menu)
+                MremoteNGThemeBase.ApplyToTransientToolStrip(activeTheme.Theme, menu);
 
             if (!_themeManager.ActiveAndExtended || activeTheme.ExtendedPalette is not { } extendedPalette)
             {

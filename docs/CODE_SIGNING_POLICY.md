@@ -8,7 +8,7 @@ The maintainer signs on a trusted Windows workstation with a Certum Open Source 
 
 ### Maintainer procedure
 
-1. Review the changes on `main`. Confirm that PR validation, Nightly, CodeQL, secret scanning and SonarCloud including its separate quality gate passed for the same SHA. Check out that SHA in a dedicated clean worktree. Use a short path, PowerShell 7.4+, GitHub CLI, .NET 10, WiX as pinned in the installer project, and the x64 Windows SDK 10.0.26100.0 SignTool.
+1. Review the changes on `main`. Confirm that PR validation, Nightly, CodeQL, secret scanning and SonarCloud including its separate quality gate passed for the same SHA. Check out that SHA in a dedicated clean worktree. Use a short path, PowerShell 7.4+, GitHub CLI, .NET 11, WiX as pinned in the installer project, and the x64 Windows SDK 10.0.26100.0 SignTool.
 2. Run [Sign-Nightly.ps1](../scripts/Sign-Nightly.ps1) in inspection mode. The script downloads the named artifact from the verified run and checks the build identity and assembly layout. Compare the ZIP SHA-256 with the Nightly job summary. Review the paths, hashes and existing publishers in `baseline.csv`. Investigate any unexpected binary before continuing.
 3. Connect SimplySign Desktop using the maintainer's account and approve authentication directly on the trusted device. Check the publisher and thumbprint of the issued certificate. Pass the reviewed digest and public thumbprint in a second invocation using a new output directory.
 

@@ -125,8 +125,23 @@ namespace mRemoteNG.UI.Forms
         private static FrmOptions? _optionsForm;
         public static FrmOptions? OptionsForm
         {
-            get => _optionsForm == null || _optionsForm.IsDisposed ? (_optionsForm = new FrmOptions()) : _optionsForm;
-            set => _optionsForm = value;
+            get
+            {
+                if (_optionsForm == null || _optionsForm.IsDisposed)
+                    OptionsForm = new FrmOptions();
+                return _optionsForm;
+            }
+            set
+            {
+                if (_optionsForm != null) _optionsForm.Disposed -= OptionsFormDisposed;
+                _optionsForm = value;
+                if (_optionsForm != null) _optionsForm.Disposed += OptionsFormDisposed;
+            }
+        }
+
+        private static void OptionsFormDisposed(object? sender, EventArgs e)
+        {
+            if (ReferenceEquals(sender, _optionsForm)) OptionsForm = null;
         }
 
         /// <summary>
