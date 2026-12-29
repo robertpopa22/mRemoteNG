@@ -56,6 +56,17 @@ namespace mRemoteNGTests.UI.Tabs
         }
 
         [Test]
+        public void MeasurementFontIgnoresRoundingNoiseButTracksFractionalSizes()
+        {
+            using var original = new Font("Segoe UI", 9f);
+            using var rounded = new Font(original.FontFamily, System.MathF.BitIncrement(9f));
+            using var larger = new Font(original.FontFamily, 9.25f);
+            var measured = ConnectionTabAppearanceSettings.GetMeasurementFont(original);
+            Assert.That(ConnectionTabAppearanceSettings.GetMeasurementFont(rounded), Is.SameAs(measured));
+            Assert.That(ConnectionTabAppearanceSettings.GetMeasurementFont(larger), Is.Not.SameAs(measured));
+        }
+
+        [Test]
         public void GetTabColorOverride_ReturnsConnectionColor_WhenProvided()
         {
             OptionsTabsPanelsPage.Default.UseCustomConnectionTabColor = true;

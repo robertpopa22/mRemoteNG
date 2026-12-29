@@ -21,7 +21,7 @@ NuGet reported no outdated or deprecated direct or transitive packages in the so
 
 ## Local verification
 
-* .NET SDK 11.0.101 and Visual Studio Build Tools 18.13.2 compiled Release for x64, x86 and ARM64. The x64 suite passed 4,253 tests. The seven shipping checks passed with both x64 and x86 processes. The ARM64 build was cross-compiled. A Windows on Arm run remains necessary.
+* .NET SDK 11.0.101 and Visual Studio Build Tools 18.13.2 compiled Release for x64, x86 and ARM64. The x64 suite passed 4,260 tests. The seven shipping checks passed with both x64 and x86 processes. The ARM64 build was cross-compiled. A Windows on Arm run remains necessary.
 * The mutation project passed 67 tests. The [Stryker pilot](FREE-VERIFICATION.md#strykernet-mutation-pilot) scored 99.18% on three modules.
 * WiX 7.0.1 produced an x64 MSI in a packaging trial. The 186 application files and the installed-edition marker matched the source hashes. ICE61 flags the deliberate same-version upgrade policy in [Package.wxs](../mRemoteNGInstaller/Package.wxs). The isolated x64 lab upgraded the signed 1.84.0 nightly to 1.85.0, retained a synthetic settings file, verified one installed product and checked the installed executable with `--version`. This check does not exercise interactive profile loading.
 

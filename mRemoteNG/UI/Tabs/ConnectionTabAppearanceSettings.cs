@@ -13,7 +13,7 @@ namespace mRemoteNG.UI.Tabs
         internal static Font GetMeasurementFont(Font font)
         {
             if (_measurementFont is { } cached &&
-                cached.Name == font.Name && cached.Size == font.Size && cached.Unit == font.Unit &&
+                cached.Name == font.Name && MathF.Abs(cached.Size - font.Size) < 0.001f && cached.Unit == font.Unit &&
                 cached.GdiCharSet == font.GdiCharSet && cached.GdiVerticalFont == font.GdiVerticalFont)
                 return cached;
 

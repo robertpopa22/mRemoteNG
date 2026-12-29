@@ -26,8 +26,12 @@ namespace mRemoteNG.DotNet.Update
             using RegistryKey machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
             using RegistryKey? key = machine.OpenSubKey(
                 $@"SOFTWARE\dotnet\Setup\InstalledVersions\{GeneralAppInfo.ProcessPlatform}\sharedfx\Microsoft.WindowsDesktop.App");
-            return key?.GetValueNames()
-                .Where(name => name.StartsWith(RequiredDotnetVersion + ".", StringComparison.Ordinal))
+            return LatestDesktopVersion(key?.GetValueNames());
+        }
+
+        internal static string? LatestDesktopVersion(string[]? names)
+        {
+            return names?.Where(name => name.StartsWith(RequiredDotnetVersion + ".", StringComparison.Ordinal))
                 .Select(name => Version.TryParse(name, out var version) ? version : null)
                 .Max()?.ToString();
         }

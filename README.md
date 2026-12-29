@@ -571,7 +571,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless
 pwsh -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 -Headless -NoBuild
 ```
 
-**4,253 test executions**, 9 groups with up to two running in parallel and two isolated tests. All passed in the local x64 run on 29 December 2026, including a check that the packaged executable prints its version and exits.
+**4,260 test executions**, 9 groups with up to two running in parallel and two isolated tests. All passed in the local x64 run on 29 December 2026, including a check that the packaged executable prints its version and exits.
 
 **Earlier .NET 10 verification, 24 December 2026.** In an isolated Windows x64 guest, all 14 selected UI scenarios passed. They covered startup, SQL Server options, both Optical Glass palettes, large text, Quick Connect and About. The small-window checks used an 800 × 600 application window at 24 pt. The x64 MSI passed installation, same-version upgrade, startup and uninstall in that guest.
 
