@@ -43,6 +43,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
         private bool _nodeInEditMode;
         private bool _allowEdit;
+        private ConnectionInfo? _editingNode;
         private ISlowClickRenameHandler? _slowClickRenameHandler;
         private ConnectionContextMenu _contextMenu = null!;
         private ConnectionTreeModel? _connectionTreeModel;
@@ -119,6 +120,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
         {
             if (disposing)
             {
+                UnhookClearPendingClickTargetOnIdle();
                 if (_connectionTreeModel != null)
                     UnregisterModelUpdateHandlers(_connectionTreeModel);
                 _contextMenu?.Dispose();
@@ -147,6 +149,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 System.Drawing.Point clientPt = PointToClient(MousePosition);
                 OlvListViewHitTestInfo hit = OlvHitTest(clientPt.X, clientPt.Y);
                 _pendingClickTarget = hit.Item?.RowObject as ConnectionInfo;
+                _pendingClickTargetFromActivate = _pendingClickTarget != null;
                 DevLog.Write($"WM_MOUSEACTIVATE: pendingClickTarget={_pendingClickTarget?.Name}");
 
                 // Freeze painting during the focus battle to avoid visible scroll/selection flicker
@@ -234,6 +237,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             Expanding += OnExpanding;
             SelectionChanged += TvConnections_AfterSelect;
             MouseDown += OnMouse_Down;
+            MouseUp += OnMouse_Up;
             MouseDoubleClick += OnMouse_DoubleClick;
             MouseClick += OnMouse_SingleClick;
             MouseClick += OnMouse_MiddleClick;
@@ -597,8 +601,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
 
                 SelectObject(newFolder, true);
                 EnsureModelVisible(newFolder);
-                _allowEdit = true;
-                SelectedItem.BeginEdit();
+                BeginEditForNode(newFolder);
             }
             catch (Exception ex)
             {
@@ -637,8 +640,17 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             Expand(parent);
             SelectObject(newNode, true);
             EnsureModelVisible(newNode);
+            BeginEditForNode(newNode);
+        }
+
+        private void BeginEditForNode(ConnectionInfo node)
+        {
+            OLVListItem? item = ModelToItem(node) ?? SelectedItem;
+            if (item == null)
+                return;
+
             _allowEdit = true;
-            SelectedItem.BeginEdit();
+            item.BeginEdit();
         }
 
         internal List<ConnectionInfo> GetSelectedNodes()
@@ -757,6 +769,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             if (IsReadOnly) return;
             if (SelectedItem == null) return;
             _slowClickRenameHandler?.Cancel();
+            ClearPendingClickTarget();
             _allowEdit = true;
             SelectedItem.BeginEdit();
         }
@@ -1128,6 +1141,24 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 AutoResizeColumn(Columns[0]);
         }
 
+        public override void SelectObject(object? modelObject, bool setFocus)
+        {
+            ClearPendingClickTarget();
+            base.SelectObject(modelObject, setFocus);
+        }
+
+        public override void SelectObjects(System.Collections.IList? modelObjects)
+        {
+            ClearPendingClickTarget();
+            base.SelectObjects(modelObjects);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            ClearPendingClickTarget();
+            base.OnKeyDown(e);
+        }
+
         private void TvConnections_AfterSelect(object sender, EventArgs e)
         {
             long selectStart = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1142,7 +1173,7 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 if (_pendingClickTarget != null)
                 {
                     var target = _pendingClickTarget;
-                    _pendingClickTarget = null;
+                    ClearPendingClickTarget();
 
                     if (nodes.Count == 0 || (nodes.Count == 1 && nodes[0] != target))
                     {
@@ -1151,10 +1182,6 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                         EnsureModelVisible(target);
                         nodes = [target];
                     }
-                }
-                else
-                {
-                    _pendingClickTarget = null;
                 }
 
                 DevLog.Write($"SelectedNodes={nodes.Count}, First={nodes.FirstOrDefault()?.Name}");
@@ -1175,7 +1202,39 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
         }
 
         private ConnectionInfo? _pendingClickTarget;
+        private bool _pendingClickTargetFromActivate;
+        private bool _clearPendingClickTargetOnIdleHooked;
         private Keys _clickModifiers;
+
+        private void ClearPendingClickTarget()
+        {
+            _pendingClickTarget = null;
+            _pendingClickTargetFromActivate = false;
+            UnhookClearPendingClickTargetOnIdle();
+        }
+
+        private void ScheduleClearPendingClickTargetOnIdle()
+        {
+            if (_clearPendingClickTargetOnIdleHooked || _pendingClickTarget == null)
+                return;
+
+            _clearPendingClickTargetOnIdleHooked = true;
+            Application.Idle += OnIdleClearPendingClickTarget;
+        }
+
+        private void UnhookClearPendingClickTargetOnIdle()
+        {
+            if (!_clearPendingClickTargetOnIdleHooked)
+                return;
+
+            Application.Idle -= OnIdleClearPendingClickTarget;
+            _clearPendingClickTargetOnIdleHooked = false;
+        }
+
+        private void OnIdleClearPendingClickTarget(object? sender, EventArgs e)
+        {
+            ClearPendingClickTarget();
+        }
 
         private void OnMouse_Down(object sender, MouseEventArgs e)
         {
@@ -1190,13 +1249,23 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
                 Focus();
 
             // _pendingClickTarget may already be set by WM_MOUSEACTIVATE (before
-            // the tree scrolled). Only override if not already set (#68).
-            if (_pendingClickTarget == null)
+            // the tree scrolled). Keep that target only for the MouseDown paired
+            // with that activation; otherwise replace it with the current click target (#68).
+            if (_pendingClickTargetFromActivate)
+            {
+                _pendingClickTargetFromActivate = false;
+            }
+            else
             {
                 OlvListViewHitTestInfo hit = OlvHitTest(e.X, e.Y);
                 _pendingClickTarget = hit.Item?.RowObject as ConnectionInfo;
             }
             DevLog.Write($"pendingClickTarget={_pendingClickTarget?.Name}");
+        }
+
+        private void OnMouse_Up(object? sender, MouseEventArgs e)
+        {
+            ScheduleClearPendingClickTargetOnIdle();
         }
 
         private void OnMouse_DoubleClick(object sender, MouseEventArgs mouseEventArgs)
@@ -1299,17 +1368,28 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             }
         }
 
+        private ConnectionInfo? GetLabelEditNode(int itemIndex)
+        {
+            return itemIndex >= 0 && itemIndex < GetItemCount()
+                ? GetModelObject(itemIndex) as ConnectionInfo
+                : null;
+        }
+
         private void OnBeforeLabelEdit(object sender, LabelEditEventArgs e)
         {
             if (_nodeInEditMode || sender is not ConnectionTree)
                 return;
 
-            if (IsReadOnly || !_allowEdit || SelectedNode is PuttySessionInfo || SelectedNode is RootPuttySessionsNodeInfo)
+            ConnectionInfo? nodeToEdit = GetLabelEditNode(e.Item) ?? SelectedNode;
+            if (IsReadOnly || !_allowEdit || nodeToEdit == null || nodeToEdit is PuttySessionInfo || nodeToEdit is RootPuttySessionsNodeInfo)
             {
                 e.CancelEdit = true;
+                _allowEdit = false;
                 return;
             }
 
+            ClearPendingClickTarget();
+            _editingNode = nodeToEdit;
             _nodeInEditMode = true;
             _contextMenu.DisableShortcutKeys();
         }
@@ -1341,17 +1421,22 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             if (!_nodeInEditMode)
                 return;
 
+            ConnectionInfo? editedNode = _editingNode ?? GetLabelEditNode(e.Item) ?? SelectedNode;
+            _nodeInEditMode = false;
+            _allowEdit = false;
+            _editingNode = null;
+
             try
             {
                 _contextMenu.EnableShortcutKeys();
-                mRemoteNG.Tree.ConnectionTreeModel.RenameNode(SelectedNode, e.Label ?? string.Empty);
-                _nodeInEditMode = false;
-                _allowEdit = false;
+                if (editedNode != null && !e.CancelEdit)
+                    mRemoteNG.Tree.ConnectionTreeModel.RenameNode(editedNode, e.Label ?? string.Empty);
                 _slowClickRenameHandler?.Cancel();
                 // ensures that if we are filtering and a new item is added that doesn't match the filter, it will be filtered out
                 _connectionTreeSearchTextFilter.SpecialInclusionList.Clear();
                 UpdateFiltering();
-                AppWindows.ConfigForm.SelectedTreeNode = SelectedNode;
+                if (AppWindows.ConfigForm != null)
+                    AppWindows.ConfigForm.SelectedTreeNode = SelectedNode;
             }
             catch (Exception ex)
             {
