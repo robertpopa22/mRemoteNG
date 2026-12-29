@@ -1,8 +1,10 @@
 using System;
 using System.ComponentModel;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using BrightIdeasSoftware;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Tools.Clipboard;
@@ -568,6 +570,199 @@ namespace mRemoteNGTests.UI.Controls
 			var clipboard = Substitute.For<IClipboard>();
 			tree.CopyHostnameSelectedNode(clipboard);
 			clipboard.DidNotReceiveWithAnyArgs().SetText("");
+		});
+
+		private static void InvokeProtected(object target, string methodName, params object[] args)
+		{
+			Type[] parameterTypes = args.Select(arg => arg.GetType()).ToArray();
+			MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic, null, parameterTypes, null);
+			Assert.That(method, Is.Not.Null, $"Expected method {methodName}");
+			method.Invoke(target, args);
+		}
+
+		private static System.Drawing.Point GetItemClickPoint(OLVListItem item)
+		{
+			int x = item.Bounds.Left + Math.Max(1, Math.Min(20, item.Bounds.Width / 2));
+			int y = item.Bounds.Top + Math.Max(1, item.Bounds.Height / 2);
+			return new System.Drawing.Point(x, y);
+		}
+
+		private static void BeginLabelEditDirect(ConnectionTree tree, int itemIndex)
+		{
+			FieldInfo allowEditField = typeof(ConnectionTree).GetField("_allowEdit", BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.That(allowEditField, Is.Not.Null);
+			allowEditField.SetValue(tree, true);
+			InvokeProtected(tree, "OnBeforeLabelEdit", new LabelEditEventArgs(itemIndex));
+		}
+
+		private static void CommitLabelEdit(ConnectionTree tree, int itemIndex, string newLabel)
+		{
+			FieldInfo nodeInEditModeField = typeof(ConnectionTree).GetField("_nodeInEditMode", BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.That(nodeInEditModeField, Is.Not.Null);
+
+			if (!(bool)nodeInEditModeField.GetValue(tree))
+				BeginLabelEditDirect(tree, itemIndex);
+
+			InvokeProtected(tree, "OnAfterLabelEdit", new LabelEditEventArgs(itemIndex, newLabel));
+		}
+
+		[Test]
+		public void AddingConnectionAfterRightClickingSelectedFolderKeepsNewNodeSelectedAndRenamesIt() => RunWithMessagePump(tree =>
+		{
+			var connectionTreeModel = new ConnectionTreeModel();
+			var root = new RootNodeInfo(RootNodeType.Connection);
+			var folder = new ContainerInfo { Name = "test (1)" };
+			root.AddChild(folder);
+			connectionTreeModel.AddRootNode(root);
+
+			tree.ConnectionTreeModel = connectionTreeModel;
+			Application.DoEvents();
+			tree.ExpandAll();
+			Application.DoEvents();
+
+			tree.SelectedObject = folder;
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			OLVListItem folderItem = tree.ModelToItem(folder);
+			Assert.That(folderItem, Is.Not.Null);
+			System.Drawing.Point clickPoint = GetItemClickPoint(folderItem);
+
+			// Simulate right-clicking the already-selected folder before choosing New -> New Connection
+			InvokeProtected(tree, "OnMouseDown", new MouseEventArgs(MouseButtons.Right, 1, clickPoint.X, clickPoint.Y, 0));
+			InvokeProtected(tree, "OnMouseUp", new MouseEventArgs(MouseButtons.Right, 1, clickPoint.X, clickPoint.Y, 0));
+
+			tree.AddConnection();
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			ConnectionInfo newConnection = folder.Children.Single();
+			Assert.That(tree.SelectedNode, Is.SameAs(newConnection));
+
+			OLVListItem newItem = tree.ModelToItem(newConnection);
+			Assert.That(newItem, Is.Not.Null);
+			CommitLabelEdit(tree, newItem.Index, "My Server");
+
+			Assert.That(newConnection.Name, Is.EqualTo("My Server"));
+			Assert.That(folder.Name, Is.EqualTo("test (1)"));
+		});
+
+		[Test]
+		public void AddingFolderAfterRightClickingSelectedConnectionKeepsNewFolderSelectedAndRenamesIt() => RunWithMessagePump(tree =>
+		{
+			var connectionTreeModel = new ConnectionTreeModel();
+			var root = new RootNodeInfo(RootNodeType.Connection);
+			var folder = new ContainerInfo { Name = "ParentFolder" };
+			var existingCon = new ConnectionInfo { Name = "ExistingCon" };
+			folder.AddChild(existingCon);
+			root.AddChild(folder);
+			connectionTreeModel.AddRootNode(root);
+
+			tree.ConnectionTreeModel = connectionTreeModel;
+			Application.DoEvents();
+			tree.ExpandAll();
+			Application.DoEvents();
+
+			tree.SelectedObject = existingCon;
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			OLVListItem conItem = tree.ModelToItem(existingCon);
+			Assert.That(conItem, Is.Not.Null);
+			System.Drawing.Point clickPoint = GetItemClickPoint(conItem);
+
+			InvokeProtected(tree, "OnMouseDown", new MouseEventArgs(MouseButtons.Right, 1, clickPoint.X, clickPoint.Y, 0));
+			InvokeProtected(tree, "OnMouseUp", new MouseEventArgs(MouseButtons.Right, 1, clickPoint.X, clickPoint.Y, 0));
+
+			tree.AddFolder();
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			ContainerInfo newFolder = folder.Children.OfType<ContainerInfo>().Single();
+			Assert.That(tree.SelectedNode, Is.SameAs(newFolder));
+
+			OLVListItem newItem = tree.ModelToItem(newFolder);
+			Assert.That(newItem, Is.Not.Null);
+			CommitLabelEdit(tree, newItem.Index, "SubFolder");
+
+			Assert.That(newFolder.Name, Is.EqualTo("SubFolder"));
+			Assert.That(existingCon.Name, Is.EqualTo("ExistingCon"));
+			Assert.That(folder.Name, Is.EqualTo("ParentFolder"));
+		});
+
+		[Test]
+		public void AfterLabelEditRenamesEditedNodeEvenIfSelectionChangesBeforeCommit() => RunWithMessagePump(tree =>
+		{
+			var connectionTreeModel = new ConnectionTreeModel();
+			var root = new RootNodeInfo(RootNodeType.Connection);
+			var folder = new ContainerInfo { Name = "FolderA" };
+			var con = new ConnectionInfo { Name = "New Connection" };
+			folder.AddChild(con);
+			root.AddChild(folder);
+			connectionTreeModel.AddRootNode(root);
+
+			tree.ConnectionTreeModel = connectionTreeModel;
+			Application.DoEvents();
+			tree.ExpandAll();
+			Application.DoEvents();
+
+			tree.SelectedObject = con;
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			OLVListItem conItem = tree.ModelToItem(con);
+			Assert.That(conItem, Is.Not.Null);
+			BeginLabelEditDirect(tree, conItem.Index);
+
+			// Selection moves back to the parent folder before the edit commits
+			tree.SelectedObject = folder;
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			InvokeProtected(tree, "OnAfterLabelEdit", new LabelEditEventArgs(conItem.Index, "Renamed Connection"));
+
+			Assert.That(con.Name, Is.EqualTo("Renamed Connection"));
+			Assert.That(folder.Name, Is.EqualTo("FolderA"));
+		});
+
+		[Test]
+		public void ClickingAlreadySelectedNodeDoesNotRevertSubsequentClickToPreviousNode() => RunWithMessagePump(tree =>
+		{
+			var connectionTreeModel = new ConnectionTreeModel();
+			var root = new RootNodeInfo(RootNodeType.Connection);
+			var con1 = new ConnectionInfo { Name = "Con1" };
+			var con2 = new ConnectionInfo { Name = "Con2" };
+			root.AddChildRange(new[] { con1, con2 });
+			connectionTreeModel.AddRootNode(root);
+
+			tree.ConnectionTreeModel = connectionTreeModel;
+			Application.DoEvents();
+			tree.ExpandAll();
+			Application.DoEvents();
+
+			tree.SelectedObject = con1;
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			OLVListItem item1 = tree.ModelToItem(con1);
+			OLVListItem item2 = tree.ModelToItem(con2);
+			Assert.That(item1, Is.Not.Null);
+			Assert.That(item2, Is.Not.Null);
+			System.Drawing.Point point1 = GetItemClickPoint(item1);
+			System.Drawing.Point point2 = GetItemClickPoint(item2);
+
+			// Click already-selected con1 (no SelectionChanged fires)
+			InvokeProtected(tree, "OnMouseDown", new MouseEventArgs(MouseButtons.Left, 1, point1.X, point1.Y, 0));
+			InvokeProtected(tree, "OnMouseUp", new MouseEventArgs(MouseButtons.Left, 1, point1.X, point1.Y, 0));
+
+			// Now click con2 and select it
+			InvokeProtected(tree, "OnMouseDown", new MouseEventArgs(MouseButtons.Left, 1, point2.X, point2.Y, 0));
+			tree.SelectedIndices.Clear();
+			tree.SelectedIndices.Add(item2.Index);
+			Application.DoEvents();
+			Application.RaiseIdle(EventArgs.Empty);
+
+			Assert.That(tree.SelectedNode, Is.SameAs(con2));
 		});
 	}
 }
